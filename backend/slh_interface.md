@@ -32,3 +32,22 @@
 | /api/slh_admin/categories/:id | DELETE（需 token） | 路径 id | `{"code":0,"msg":"删除成功"}` | 2026-12-07 |
 
 > 鉴权说明：所有 `/api/slh_admin/*` 接口统一经过 `slhAuthRequired` 中间件校验 token，未登录/失效返回 `401 {"code":401,"msg":"未登录，请先登录"}`。
+
+---
+
+## AI 智能客服（LLM 调用）
+
+### POST /api/slh_ai_chat
+
+- 用途：二手交易平台智能问答（验货/发货/退款/估价），大模型能力演示
+- 密钥安全：API Key 仅存后端 .env（SLH_AI_KEY），**不暴露前端**；前端只调本接口，后端代调大模型
+- 请求示例：
+```json
+{ "question": "验货靠谱吗" }
+```
+- 响应示例：
+```json
+{ "code": 0, "msg": "ok", "data": { "answer": "转转提供官方验机服务...", "from": "rule" } }
+```
+- 说明：配置 SLH_AI_KEY 后走真实大模型（OpenAI 兼容协议）；未配置时本地规则兜底，保证界面可演示
+- 修改时间：2026-12-07

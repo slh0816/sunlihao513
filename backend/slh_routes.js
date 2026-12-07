@@ -264,4 +264,62 @@ router.delete('/slh_admin/categories/:id', async (req, res) => {
     }
 });
 
+/* ==================== AI 智能客服（LLM 调用） ==================== */
+/*
+  目的：为二手交易平台提供智能问答（售后/验货/发货/估价）
+  实现：密钥仅存后端 .env（SLH_AI_KEY），不暴露前端；
+        前端只调 /api/slh_ai_chat，后端代调大模型；
+        未配置密钥时用本地规则兜底（保证界面可演示）
+*/
+router.post('/slh_ai_chat', async (req, res) => {
+    try {
+        const q = (req.body && req.body.question || '').trim();
+        if (!q) return res.json({ code: 1, msg: '请输入问题', data: {} });
+
+        // 1) 若配置了大模型密钥，则真实调用（OpenAI 兼容协议示例）
+        const AI_KEY = process.env.SLH_AI_KEY;
+        const AI_URL = process.env.SLH_AI_URL || 'https://api.openai.com/v1/chat/completions';
+        if (AI_KEY) {
+            const https = require('https');
+            const payload = JSON.stringify({
+                model: process.env.SLH_AI_MODEL || 'gpt-4o-mini',
+                messages: [
+                    { role: 'system', content: '你是转转二手交易平台的智能客服，回答简短友好，围绕验货、发货、售后、估价。' },
+                    { role: 'user', content: q }
+                ],
+                max_tokens: 200
+            });
+            const aiRes = await new Promise((resolve, reject) => {
+                const u = new URL(AI_URL);
+                const rq = https.request({
+                    hostname: u.hostname, path: u.pathname, method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + AI_KEY }
+                }, (rr) => {
+                    let d = '';
+                    rr.on('data', (c) => d += c);
+                    rr.on('end', () => resolve(d));
+                });
+                rq.on('error', reject);
+                rq.write(payload); rq.end();
+            });
+            const parsed = JSON.parse(aiRes);
+            const answer = parsed.choices && parsed.choices[0] && parsed.choices[0].message.content;
+            if (answer) return res.json({ code: 0, msg: 'ok', data: { answer: answer, from: 'llm' } });
+        }
+
+        // 2) 未配置密钥：本地规则兜底（演示界面）
+        const rules = [
+            { k: ['验货', '验机', '真假'], a: '转转提供官方验机服务，收货后 7 天内可发起复检，假一赔三。' },
+            { k: ['发货', '快递', '物流'], a: '付款后 48 小时内发货，默认顺丰/京东，物流单号会推送至消息中心。' },
+            { k: ['退款', '退货', '售后'], a: '支持 7 天无理由退货（不影响二次销售），退款原路返回，1-3 个工作日到账。' },
+            { k: ['估价', '回收', '值多少钱'], a: '可在"卖闲置"页一键估价，根据成色、型号、市场行情给出参考价。' }
+        ];
+        let hit = rules.find(r => r.k.some(k => q.includes(k)));
+        const answer = hit ? hit.a : '您好，我是转转智能客服小转～您可以问我：验货、发货、退款、估价相关问题，或转人工客服（工作日 9:00-21:00）。';
+        res.json({ code: 0, msg: 'ok', data: { answer, from: 'rule' } });
+    } catch (e) {
+        res.json({ code: 1, msg: '客服繁忙：' + e.message, data: {} });
+    }
+});
+
 module.exports = router;

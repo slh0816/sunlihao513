@@ -63,3 +63,43 @@
 .sun_admin_op button { padding: 4px 10px; font-size: 11px; border-radius: 999px; }
 .sun_admin_toggle { color: var(--sun-primary); border: 1px solid var(--sun-primary); }
 .sun_admin_del { color: var(--sun-danger); border: 1px solid var(--sun-danger); }
+
+/* ===== 标准 table 表格（真实表格形式） ===== */
+.sun_real_table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    background: var(--sun-card);
+    margin: 10px 12px 16px;
+    border-radius: var(--sun-radius);
+    overflow: hidden;
+    box-shadow: var(--sun-shadow);
+}
+.sun_real_table thead th {
+    background: var(--sun-bg);
+    color: var(--sun-sub);
+    font-weight: 600;
+    text-align: left;
+    padding: 10px 8px;
+    border-bottom: 2px solid var(--sun-line);
+    white-space: nowrap;
+}
+.sun_real_table tbody td {
+    padding: 10px 8px;
+    border-bottom: 1px solid var(--sun-line);
+    vertical-align: middle;
+}
+.sun_real_table tbody tr:last-child td { border-bottom: 0; }
+.sun_real_table tbody tr:hover { background: rgba(240, 59, 47, .04); }
+.sun_real_table img.sun_row_img {
+    width: 36px; height: 36px; object-fit: cover; border-radius: 6px; display: block;
+}
+.sun_real_table .sun_cell_title {
+    max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.sun_real_table td.sun_op { white-space: nowrap; }
+.sun_real_table td.sun_op button {
+    padding: 3px 10px; font-size: 11px; border-radius: 999px; margin-right: 6px; cursor: pointer;
+}
+.sun_real_table td.sun_op .btn_toggle { color: var(--sun-primary); border: 1px solid var(--sun-primary); background: #fff; }
+.sun_real_table td.sun_op .btn_del { color: var(--sun-danger); border: 1px solid var(--sun-danger); background: #fff; }
