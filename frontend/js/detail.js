@@ -125,6 +125,19 @@
 
     sunRequest('data/detail.json').then(function (d) {
         item = d.items[id] || d.items['201'];
+
+        /* http(s) 环境下，用后端真实商品数据（按 URL id）覆盖标题/价格/图片 */
+        if (location.protocol === 'http:' || location.protocol === 'https:') {
+            slhApi('slh_product/' + id).then(function (p) {
+                if (p && p.id) {
+                    console.log('[详情页] 已使用后端真实商品:', p);
+                    document.title = '转转二手 · ' + p.title + ' | 24001010513 孙立豪';
+                    $sun('#sunTitle').innerHTML = sunCondBadge(p) + p.title;
+                    sunCountUp($sun('#sunPrice'), p.price);
+                    if (p.img) renderGallery([p.img, p.img, p.img]);
+                }
+            }).catch(function (e) { console.warn('[详情页] 后端单条接口不可用，用本地数据:', e.message); });
+        }
         document.title = '转转二手 · ' + item.title + ' | 24001010513 孙立豪';
 
         $sun('#sunStock').textContent = item.stockTip;

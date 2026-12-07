@@ -236,9 +236,9 @@
         if (!ai) return;
         var dragging = false, moved = 0, sx = 0, sy = 0, ox = 0, oy = 0;
         ai.addEventListener('click', function (e) {
-            e.preventDefault();
-            if (moved > 6) return;
-            sunToast('AI 助手是本期课程项目的演示入口');
+            /* 拖拽松手不触发跳转（moved>6 视为拖动），否则跳转 AI 智能客服页 */
+            if (moved > 6) { e.preventDefault(); return; }
+            window.location.href = 'ai.html';
         });
         ai.addEventListener('pointerdown', function (e) {
             dragging = true;
