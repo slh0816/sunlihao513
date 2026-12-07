@@ -1,0 +1,56 @@
+{
+  "head": { "title": "多种卖法任你选", "sub": "转转累计帮助卖出宝贝", "total": 150374452 },
+  "recycle": {
+    "title": "转转回收",
+    "sub": "转转回收，当面打款",
+    "banners": [
+      { "img": "images/store/staff_manager.png", "tag": "1000+门店", "text": "在您身边" },
+      { "img": "images/store/store_ganjingzi.png", "tag": "上门回收", "text": "30分钟响应" }
+    ],
+    "cats": [
+      { "name": "手机数码", "img": "images/cats/recycle_digital.png" },
+      { "name": "奢品黄金", "img": "images/cats/gold_watch.png" },
+      { "name": "生活家电", "img": "images/cats/home_appliance.png" },
+      { "name": "运动出行", "img": "images/cats/bike.png" },
+      { "name": "更多品类", "img": "", "text": "100+" }
+    ],
+    "btn": "去估价"
+  },
+  "consign": {
+    "title": "平台寄卖",
+    "lines": ["寄放平台·自己定价卖更多", "支持潮玩、奢品、数码等品类"],
+    "img": "images/cats/consignment.png",
+    "btn": "去寄卖"
+  },
+  "selfSell": {
+    "title": "自己卖",
+    "lines": ["拍图定价，自由和买家沟通", "适合急出、同城自提的闲置"],
+    "img": "images/cats/pop_toy.png",
+    "btn": "去发布"
+  },
+  "steps": [
+    { "no": "1", "name": "估价", "desc": "选择品类成色，秒出回收价" },
+    { "no": "2", "name": "上门", "desc": "工程师或快递上门取件" },
+    { "no": "3", "name": "质检", "desc": "官方质检，价格透明可查" },
+    { "no": "4", "name": "打款", "desc": "确认成交后当面打款" }
+  ],
+  "quote": {
+    "model": "iPhone 14 Pro Max",
+    "base": 4380,
+    "options": [
+      { "k": "存储容量", "v": ["128G", "256G", "512G", "1T"], "rates": [0.82, 0.9, 1, 1.12], "def": 1 },
+      { "k": "机身成色", "v": ["全新未拆", "99新", "95新", "9成新", "磕碰划痕"], "rates": [1.15, 1.05, 1, 0.9, 0.72], "def": 2 },
+      { "k": "电池健康", "v": ["100%", "95%以上", "90%以上", "80%-90%", "80%以下"], "rates": [1.06, 1.02, 1, 0.92, 0.8], "def": 2 }
+    ]
+  },
+  "post": {
+    "cats": [
+      { "name": "手机数码", "ref": 3200 },
+      { "name": "电脑办公", "ref": 2600 },
+      { "name": "摄影摄像", "ref": 4200 },
+      { "name": "潮鞋服饰", "ref": 680 },
+      { "name": "奢品包袋", "ref": 5200 },
+      { "name": "生活玩物", "ref": 320 }
+    ]
+  }
+}

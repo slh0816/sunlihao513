@@ -1,0 +1,86 @@
+{
+  "user": { "name": "slh 24001010513", "avatar": "images/avatars/avatar1.png", "id": "ZZ24001010513" },
+  "stats": [
+    { "k": "红包", "v": 14, "link": "#" },
+    { "k": "收藏", "v": 1, "link": "favorite.html?tab=fav" },
+    { "k": "足迹", "v": 1, "link": "favorite.html?tab=foot" },
+    { "k": "购物车", "v": 0, "link": "cart.html" },
+    { "k": "订阅", "v": 0, "link": "favorite.html?tab=sub" }
+  ],
+  "orders": [
+    {
+      "title": "购买",
+      "items": [
+        { "icon": "i-truck", "name": "待发货", "badge": 0 },
+        { "icon": "i-box", "name": "待收货", "badge": 0 },
+        { "icon": "i-return", "name": "退款/售后", "badge": 0 }
+      ]
+    },
+    {
+      "title": "出售",
+      "items": [
+        { "icon": "i-order", "name": "我卖的", "badge": 0 },
+        { "icon": "i-list", "name": "我发布", "badge": 0 }
+      ]
+    }
+  ],
+  "earn": { "icon": "i-edit", "title": "闲置赚钱", "desc": "快速发布，立即赚钱～", "link": "publish.html" },
+  "asset": {
+    "title": "我的资产",
+    "ask": "测一测，手机能卖多少钱？",
+    "goods": { "name": "iPhone 14 Pro Max", "img": "images/products/iphone14pm.png", "corner": "热门", "price": 3185, "label": "最高可卖", "sub": "新人专属补贴 ¥508" },
+    "btn": "测一测"
+  },
+  "quote": {
+    "title": "测一测，你的手机能卖多少钱",
+    "models": [
+      { "name": "iPhone 14 Pro Max", "base": 3185 },
+      { "name": "iPhone 13 128G", "base": 2280 },
+      { "name": "华为 Mate 60", "base": 3680 },
+      { "name": "小米 14", "base": 2080 }
+    ],
+    "conds": [
+      { "name": "99新", "rate": 1 },
+      { "name": "95新", "rate": 0.92 },
+      { "name": "9新", "rate": 0.84 },
+      { "name": "8新", "rate": 0.72 }
+    ],
+    "extras": [
+      { "name": "箱说全", "add": 120 },
+      { "name": "官方在保", "add": 180 },
+      { "name": "无拆无修", "add": 90 }
+    ],
+    "subsidy": 508
+  },
+  "finance": [
+    { "v": "299", "unit": "元起", "k": "分期商城", "icon": "" },
+    { "v": "5", "unit": "万", "k": "借款", "icon": "" },
+    { "v": "1", "unit": "元起", "k": "乐租", "icon": "", "tag": "出游租" },
+    { "v": "0", "unit": "", "k": "余额", "icon": "" },
+    { "v": "", "unit": "", "k": "我的钱包", "icon": "i-card" }
+  ],
+  "bindTip": { "text": "请尽快绑定收款账户，避免影响结算", "btn": "去绑定" },
+  "services": [
+    [
+      { "icon": "i-scan", "name": "上门回收", "dot": true },
+      { "icon": "i-coin", "name": "手机3C招商" },
+      { "icon": "i-card", "name": "租享生活" },
+      { "icon": "i-headset", "name": "客服中心" },
+      { "icon": "i-shield", "name": "安全中心" }
+    ],
+    [
+      { "icon": "i-redpacket", "name": "领券中心" },
+      { "icon": "i-bell", "name": "消息通知" },
+      { "icon": "i-setting", "name": "账号设置" },
+      { "icon": "i-help", "name": "帮助与反馈" },
+      { "icon": "i-grid", "name": "更多服务" }
+    ]
+  ],
+  "recommendTitle": "精选推荐",
+  "recommend": [
+    { "id": 201, "cat": "digital", "img": "images/products/monitor_aoc.png", "cond": "9", "grade": "B", "title": "AOC 24G2 黑红色 23.8英寸", "desc": "分辨率1920*1080｜屏幕刷新率144Hz", "price": 598, "promo": "满398减50", "tags": ["在仓直发", "IPS技术"] },
+    { "id": 206, "cat": "fun", "img": "images/products/telephoto_lens.png", "cond": "9", "grade": "B", "title": "索尼 70-200mm F2.8 GM 二代 长焦镜头", "desc": "对焦次数少｜镜身轻微使用痕迹", "price": 8680, "promo": "满5000减200", "tags": ["在仓直发", "镜头推荐"] },
+    { "id": 212, "cat": "lux", "img": "images/cats/gold_watch.png", "cond": "9", "grade": "A", "title": "劳力士 间金绿圈 自动机械 41mm", "desc": "表扣年份2019｜走时精准", "price": 96800, "promo": "官方验补贴500", "tags": ["一物一验"] },
+    { "id": 209, "cat": "digital", "img": "images/cats/laptop.png", "cond": "95", "grade": "B", "title": "联想拯救者 Y7000P 2025 16G+1T", "desc": "屏幕刷新率240Hz｜RTX5060", "price": 6180, "promo": "满5000减200", "tags": ["在仓直发"] }
+  ]
+}

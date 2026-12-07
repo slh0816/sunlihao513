@@ -1,0 +1,486 @@
+/* ==========================================================================
+   24001010513 孙立豪 —— 辅助页样式 sub.css（搜索页 / 卖闲置页 / 购物车页共用）
+   ========================================================================== */
+
+/* ============================ 搜索页 ============================ */
+.sun_sbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    background: var(--sun-card);
+}
+.sun_scope {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 4px 6px 4px 10px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.sun_scope .sun_icon { width: 13px; height: 13px; color: var(--sun-sub); transition: transform .2s ease; }
+.sun_scope.open .sun_icon { transform: rotate(180deg); }
+.sun_scope_menu {
+    position: absolute;
+    top: 34px;
+    left: 0;
+    z-index: 5;
+    display: none;
+    min-width: 96px;
+    padding: 4px 0;
+    background: var(--sun-card);
+    border-radius: 8px;
+    box-shadow: 0 6px 20px rgba(23, 32, 43, .16);
+}
+.sun_scope.open .sun_scope_menu { display: block; animation: sunFadeUp .18s ease both; }
+.sun_scope_menu li { padding: 8px 14px; font-size: 14px; font-weight: 400; }
+.sun_scope_menu li.on { color: var(--sun-red); font-weight: 700; }
+.sun_sinput {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    height: 36px;
+    padding: 0 12px;
+    background: #f2f3f5;
+    border-radius: 18px;
+}
+.sun_sinput input {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: 0;
+    font-size: 14px;
+    outline: 0;
+}
+.sun_sinput input::placeholder { color: #b6babf; }
+.sun_scancel { font-size: 15px; }
+
+.sun_suggest { padding: 2px 14px 30px; background: var(--sun-card); }
+.sun_sblock { padding: 12px 0 4px; }
+.sun_sblock_head { display: flex; align-items: center; justify-content: space-between; }
+.sun_sblock_head h2, .sun_sblock_title { font-size: 16.5px; font-weight: 800; }
+.sun_sblock_head .sun_iconbtn { width: 24px; height: 24px; color: var(--sun-sub); }
+.sun_sblock_head .sun_iconbtn .sun_icon { width: 17px; height: 17px; }
+.sun_sblock .sun_sblock_title { margin-bottom: 12px; }
+
+.sun_words {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 9px;
+    max-height: 80px;
+    overflow: hidden;
+    transition: max-height .3s ease;
+}
+.sun_words.open { max-height: 600px; }
+.sun_word {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 7px 13px;
+    color: var(--sun-ink);
+    background: #f4f5f7;
+    border-radius: 16px;
+    font-size: 13.5px;
+    transition: background .2s ease;
+}
+.sun_word:active { background: #e8e9ec; }
+.sun_word s { color: #c4c8cc; font-size: 12px; text-decoration: none; }
+.sun_words_2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 8px; max-height: none; }
+.sun_words_2 .sun_word { justify-content: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sun_word_expand {
+    display: flex;
+    width: 44px;
+    height: 32px;
+    align-items: center;
+    justify-content: center;
+    color: var(--sun-sub);
+    background: #f4f5f7;
+    border-radius: 16px;
+}
+.sun_word_expand .sun_icon { width: 15px; height: 15px; transition: transform .25s ease; }
+.sun_words.open + .sun_word_expand .sun_icon { transform: rotate(180deg); }
+
+.sun_board { padding: 16px 0 4px; }
+.sun_board > h2 { margin-bottom: 12px; font-size: 16.5px; font-weight: 800; }
+.sun_board_cards {
+    display: flex;
+    gap: 9px;
+    padding-bottom: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+.sun_board_cards::-webkit-scrollbar { display: none; }
+.sun_board_card {
+    display: flex;
+    width: 92px;
+    flex: none;
+    flex-direction: column;
+    align-items: center;
+    padding: 8px 6px 10px;
+    background: #fbfbfc;
+    border-radius: 10px;
+}
+.sun_board_card i {
+    display: flex;
+    width: 62px;
+    height: 62px;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+.sun_board_card img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.sun_board_card span { margin-top: 6px; font-size: 12.5px; font-weight: 600; }
+
+.sun_result { background: var(--sun-bg); }
+.sun_result_head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px 4px;
+    color: var(--sun-sub);
+    font-size: 12.5px;
+}
+.sun_result_head b { color: var(--sun-ink); font-size: 14px; }
+.sun_filter { display: flex; gap: 8px; padding: 0 10px 10px; }
+.sun_filter button {
+    padding: 4px 12px;
+    color: var(--sun-gray);
+    background: var(--sun-card);
+    border-radius: 14px;
+    font-size: 12.5px;
+}
+.sun_filter button.on { color: var(--sun-red); background: #fdeceb; font-weight: 700; }
+
+/* ============================ 卖闲置页 ============================ */
+.sun_pub { padding: 30px 16px 90px; }
+.sun_pub_head > h1 {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 27px;
+    font-weight: 900;
+    letter-spacing: -.5px;
+}
+.sun_pub_head h1 i {
+    display: flex;
+    width: 19px;
+    height: 19px;
+    align-items: center;
+    justify-content: center;
+    color: var(--sun-gray);
+    border: 1.4px solid currentColor;
+    border-radius: 50%;
+}
+.sun_pub_head h1 .sun_icon { width: 12px; height: 12px; }
+.sun_pub_head p { margin-top: 10px; color: var(--sun-gray); font-size: 15px; }
+.sun_pub_head p b {
+    margin: 0 3px;
+    color: var(--sun-ink);
+    font-family: "Arial Black", sans-serif;
+    font-size: 17px;
+    font-weight: 800;
+}
+.sun_pub_card {
+    margin-top: 16px;
+    padding: 18px 16px;
+    background: linear-gradient(160deg, #f2f6fd, #e7eefb);
+    border-radius: 14px;
+}
+.sun_pub_card.gray { background: #f4f5f7; }
+.sun_pub_card.white {
+    background: var(--sun-card);
+    box-shadow: 0 1px 0 var(--sun-line);
+}
+.sun_pub_card h2 { display: flex; align-items: center; gap: 3px; font-size: 21px; font-weight: 900; }
+.sun_pub_card h2 .sun_icon { width: 15px; height: 15px; color: var(--sun-gray); }
+.sun_pub_card .sun_pub_sub { margin-top: 8px; color: var(--sun-gray); font-size: 14.5px; }
+.sun_pub_cardhead {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+.sun_pub_rail { width: 154px; flex: none; }
+.sun_pub_banner {
+    position: relative;
+    height: 104px;
+    overflow: hidden;
+    border-radius: 10px;
+}
+.sun_pub_banner img { width: 100%; height: 100%; object-fit: cover; }
+.sun_pub_banner em {
+    position: absolute;
+    right: 6px;
+    bottom: 8px;
+    padding: 3px 7px;
+    background: #d8f24a;
+    border-radius: 4px;
+    font-size: 11.5px;
+    font-style: normal;
+}
+.sun_pub_banner em b { font-size: 12.5px; font-weight: 800; }
+.sun_pub_dots { display: flex; justify-content: center; gap: 5px; margin-top: 8px; }
+.sun_pub_dots i { width: 12px; height: 3px; background: #c9d3e2; border-radius: 2px; transition: background .25s ease; }
+.sun_pub_dots i.on { background: var(--sun-ink); }
+.sun_pub_cats { display: flex; justify-content: space-between; margin-bottom: 16px; }
+.sun_pub_cat { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12.5px; }
+.sun_pub_cat i {
+    display: flex;
+    width: 46px;
+    height: 46px;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    color: var(--sun-ink);
+    background: rgba(255, 255, 255, .72);
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 800;
+    transition: all .22s ease;
+}
+.sun_pub_cat.on i { color: var(--sun-red); background: #fff; box-shadow: 0 0 0 1.6px var(--sun-red) inset; }
+.sun_pub_cat.on span { color: var(--sun-red); font-weight: 700; }
+.sun_pub_cat img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.sun_pub_lines { color: var(--sun-gray); font-size: 14px; line-height: 1.7; }
+.sun_pub_mode { cursor: pointer; }
+.sun_pub_mode .sun_pub_more {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    margin-top: 10px;
+    color: var(--sun-ink);
+    font-size: 14px;
+    font-weight: 700;
+}
+.sun_pub_mode .sun_pub_more .sun_icon { width: 13px; height: 13px; }
+
+.sun_pub_steps { display: flex; margin-top: 18px; }
+.sun_pub_step { flex: 1; text-align: center; }
+.sun_pub_step b {
+    display: flex;
+    width: 26px;
+    height: 26px;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 6px;
+    color: #fff;
+    background: var(--sun-ink);
+    border-radius: 50%;
+    font-size: 13px;
+}
+.sun_pub_step strong { font-size: 13.5px; }
+.sun_pub_step p { color: var(--sun-sub); font-size: 11.5px; }
+
+/* 关闭按钮：底部居中圆形 */
+.sun_pub_close {
+    position: fixed;
+    bottom: 26px;
+    left: 50%;
+    z-index: 45;
+    display: flex;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    color: var(--sun-ink);
+    background: #f2f3f5;
+    border-radius: 50%;
+    box-shadow: 0 4px 14px rgba(23, 32, 43, .12);
+    transform: translateX(-50%);
+    transition: transform .2s ease;
+}
+.sun_pub_close:active { transform: translateX(-50%) scale(.9); }
+.sun_pub_close .sun_icon { width: 20px; height: 20px; stroke-width: 2.6; }
+
+.sun_quote { margin-top: 14px; }
+.sun_quote_row { padding: 10px 0; border-top: 1px solid var(--sun-line); }
+.sun_quote_row > label { display: block; margin-bottom: 8px; font-size: 14px; font-weight: 700; }
+.sun_quote_opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.sun_quote_opts button {
+    padding: 5px 14px;
+    background: var(--sun-card);
+    border: 1px solid var(--sun-line);
+    border-radius: 15px;
+    font-size: 13px;
+}
+.sun_quote_opts button.on { color: var(--sun-red); border-color: var(--sun-red); background: #fdeceb; font-weight: 700; }
+.sun_quote_res {
+    margin-top: 14px;
+    padding: 14px;
+    background: #fff8ee;
+    border-radius: 10px;
+    text-align: center;
+}
+.sun_quote_res s { color: var(--sun-gray); font-size: 12.5px; text-decoration: none; }
+
+/* ============================ 购物车页 ============================ */
+.sun_cart_head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    background: var(--sun-card);
+}
+.sun_cart_head h1 { font-size: 17px; font-weight: 800; }
+.sun_cart_tip { padding: 8px 14px; color: var(--sun-gold); background: #fff8ee; font-size: 12.5px; }
+.sun_cart_item {
+    display: flex;
+    gap: 10px;
+    margin: 8px 10px;
+    padding: 12px;
+    background: var(--sun-card);
+    border-radius: var(--sun-radius);
+}
+.sun_cart_check {
+    display: flex;
+    width: 20px;
+    align-items: center;
+    justify-content: center;
+    color: #cfd3d8;
+}
+.sun_cart_check .sun_icon { width: 18px; height: 18px; }
+.sun_cart_item.on .sun_cart_check { color: var(--sun-red); }
+.sun_cart_img {
+    width: 82px;
+    height: 82px;
+    flex: none;
+    overflow: hidden;
+    background: var(--sun-bg);
+    border-radius: 8px;
+}
+.sun_cart_img img { width: 100%; height: 100%; object-fit: contain; }
+.sun_cart_info { display: flex; flex: 1; flex-direction: column; }
+.sun_cart_title {
+    display: -webkit-box;
+    overflow: hidden;
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.4;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+.sun_cart_desc { margin-top: 3px; color: var(--sun-sub); font-size: 11.5px; }
+.sun_cart_meta { display: flex; align-items: center; justify-content: space-between; margin-top: auto; }
+.sun_step {
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--sun-line);
+    border-radius: 13px;
+}
+.sun_step button { width: 25px; height: 24px; color: var(--sun-gray); font-size: 15px; }
+.sun_step span { min-width: 24px; font-size: 13px; text-align: center; }
+.sun_cart_bottom {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    max-width: 480px;
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+    background: var(--sun-card);
+    border-top: 1px solid var(--sun-line);
+    transform: translateX(-50%);
+}
+.sun_cart_bottom .sun_cart_check { width: auto; gap: 5px; font-size: 13px; }
+.sun_cart_bottom .sun_cart_check.on { color: var(--sun-red); }
+.sun_cart_total { flex: 1; text-align: right; }
+.sun_cart_total s { display: block; color: var(--sun-sub); font-size: 11px; text-decoration: none; }
+.sun_cart_del { color: var(--sun-sub); font-size: 13px; }
+
+/* ---------- 改版新增：管理 / 优惠券 / 左滑删除 / 推荐 ---------- */
+.sun_cart_mgr { flex: none; color: var(--sun-ink); font-size: 14.5px; font-weight: 600; }
+.sun_cart_alltxt { font-size: 13px; }
+
+.sun_cart_coupons {
+    display: flex;
+    gap: 8px;
+    padding: 0 12px 10px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+.sun_cart_coupons::-webkit-scrollbar { display: none; }
+.sun_cart_coupon {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 8px 6px 10px;
+    color: var(--sun-promo);
+    background: #fff1f0;
+    border-radius: 8px;
+    font-size: 12.5px;
+}
+.sun_cart_coupon i {
+    width: 15px;
+    height: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    background: var(--sun-red);
+    border-radius: 3px;
+}
+.sun_cart_coupon .sun_icon { width: 10px; height: 10px; stroke-width: 2.6; }
+.sun_cart_coupon button {
+    padding: 2px 9px;
+    color: #fff;
+    background: var(--sun-red);
+    border-radius: 10px;
+    font-size: 11.5px;
+    font-weight: 600;
+}
+.sun_cart_coupon.got { color: var(--sun-sub); background: #f4f5f7; }
+.sun_cart_coupon.got i { background: #c9ccd1; }
+.sun_cart_coupon.got button { color: #fff; background: #c9ccd1; }
+
+.sun_cart_row {
+    position: relative;
+    overflow: hidden;
+    margin: 8px 10px;
+    border-radius: var(--sun-radius);
+}
+.sun_cart_row .sun_cart_item {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    will-change: transform;
+}
+.sun_cart_slide {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    color: #fff;
+    background: var(--sun-red);
+    font-size: 13px;
+}
+.sun_cart_row.removing {
+    max-height: 0;
+    margin: 0 10px;
+    opacity: 0;
+    transition: all .28s ease;
+}
+.sun_cart_ops { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+.sun_cart_ops button {
+    padding: 3px 11px;
+    color: var(--sun-gray);
+    border: 1px solid var(--sun-line);
+    border-radius: 12px;
+    font-size: 12px;
+}
+.sun_cart_list.managing .sun_cart_ops { display: none; }
+
+.sun_cart_rec { margin-top: 20px; }
+.sun_cart_rec h3 { padding: 0 12px 10px; font-size: 16px; font-weight: 800; }

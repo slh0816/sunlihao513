@@ -1,0 +1,27 @@
+{
+  "stats": { "visitors": 1286, "goods": 328, "orders": 86, "turnover": 56230 },
+  "trend": [
+    { "day": "10-09", "views": 820, "deals": 45 },
+    { "day": "10-10", "views": 960, "deals": 52 },
+    { "day": "10-11", "views": 1105, "deals": 61 },
+    { "day": "10-12", "views": 1240, "deals": 58 },
+    { "day": "10-13", "views": 1310, "deals": 72 },
+    { "day": "10-14", "views": 1490, "deals": 80 },
+    { "day": "10-15", "views": 1660, "deals": 86 }
+  ],
+  "pie": [
+    { "name": "手机数码", "value": 36 },
+    { "name": "电脑办公", "value": 22 },
+    { "name": "运动户外", "value": 18 },
+    { "name": "生活玩物", "value": 12 },
+    { "name": "摄影摄像", "value": 12 }
+  ],
+  "products": [
+    { "id": 101, "img": "images/products/phone.png", "title": "iPhone 13 128G", "price": 2680, "stock": 5, "status": "on" },
+    { "id": 106, "img": "images/products/headphones.png", "title": "头戴式降噪耳机", "price": 199, "stock": 12, "status": "on" },
+    { "id": 105, "img": "images/products/sneakers.png", "title": "高帮潮流板鞋", "price": 159, "stock": 8, "status": "on" },
+    { "id": 102, "img": "images/products/laptop.png", "title": "MacBook Air M1", "price": 3980, "stock": 2, "status": "off" },
+    { "id": 109, "img": "images/products/guitar.png", "title": "民谣吉他 41 寸", "price": 320, "stock": 4, "status": "on" },
+    { "id": 110, "img": "images/products/keyboard.png", "title": "机械键盘 87 键茶轴", "price": 89, "stock": 20, "status": "on" }
+  ]
+}

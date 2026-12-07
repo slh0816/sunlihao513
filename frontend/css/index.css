@@ -1,0 +1,316 @@
+/* ==========================================================================
+   24001010513 孙立豪 —— 首页样式 index.css（1:1 还原真机首页 ref_1）
+   顶部搜索 / 一级频道 / 分类宫格 / 转转回收 / 双列瀑布流 + 广告卡
+   ========================================================================== */
+
+/* ---------- 顶部搜索条 ---------- */
+.sun_home_head {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    background: var(--sun-bg);
+}
+.sun_searchbar {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 6px;
+    height: 44px;
+    padding: 0 6px 0 12px;
+    background: var(--sun-card);
+    border-radius: 22px;
+    box-shadow: 0 2px 10px rgba(23, 32, 43, .07);
+}
+.sun_searchbar .sun_icon { width: 19px; height: 19px; color: var(--sun-ink); stroke-width: 2.1; }
+.sun_kw_box {
+    overflow: hidden;
+    flex: 1;
+    height: 22px;
+}
+/* 效果④：搜索热词竖向轮播（transform + transition） */
+.sun_kw {
+    display: block;
+    height: 22px;
+    overflow: hidden;
+    color: var(--sun-sub);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 22px;
+    white-space: nowrap;
+    transition: transform .45s cubic-bezier(.4, 0, .2, 1);
+}
+.sun_kw_split { width: 1px; height: 17px; background: var(--sun-line); }
+.sun_kw_txt { padding: 0 10px; font-size: 15px; font-weight: 700; }
+.sun_head_msg {
+    position: relative;
+    display: flex;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    color: var(--sun-ink);
+    background: var(--sun-card);
+    border-radius: 14px;
+    box-shadow: 0 2px 10px rgba(23, 32, 43, .07);
+}
+.sun_head_msg .sun_icon { width: 22px; height: 22px; }
+.sun_dot {
+    position: absolute;
+    top: 8px;
+    right: 9px;
+    width: 7px;
+    height: 7px;
+    background: var(--sun-red);
+    border-radius: 50%;
+    animation: sunDotPulse 1.8s ease-in-out infinite;
+}
+@keyframes sunDotPulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.35); opacity: .7; }
+}
+
+/* ---------- 一级频道（彩色 3D 图标） ---------- */
+.sun_channel {
+    display: flex;
+    padding: 4px 0 0;
+    background: var(--sun-card);
+    border-bottom: 1px solid var(--sun-line);
+}
+.sun_chan {
+    position: relative;
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    flex-direction: column;
+    align-items: center;
+    padding: 6px 0 10px;
+    color: var(--sun-ink);
+    font-size: 15.5px;
+    font-weight: 600;
+    transition: transform .2s ease;
+}
+.sun_chan img { width: 46px; height: 46px; object-fit: contain; margin-bottom: 4px; }
+.sun_chan:active { transform: scale(.93); }
+.sun_chan::after {
+    position: absolute;
+    bottom: 2px;
+    left: 50%;
+    width: 20px;
+    height: 3px;
+    background: var(--sun-ink);
+    border-radius: 2px;
+    content: "";
+    transform: translateX(-50%) scaleX(0);
+    transition: transform .25s ease;
+}
+.sun_chan.on::after { transform: translateX(-50%) scaleX(1); }
+.sun_chan.on { font-weight: 800; }
+
+/* ---------- 分类宫格（两行六列横向滚动） ---------- */
+.sun_cats {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-rows: repeat(2, 82px);
+    grid-auto-columns: 68px;
+    gap: 6px 0;
+    padding: 12px 10px 14px;
+    overflow-x: auto;
+    background: var(--sun-card);
+    scrollbar-width: none;
+}
+.sun_cats::-webkit-scrollbar { display: none; }
+.sun_cat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 4px;
+    font-size: 12.5px;
+}
+.sun_cat i {
+    display: flex;
+    width: 42px;
+    height: 42px;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #f6f7f8;
+    border-radius: 8px;
+}
+.sun_cat img { max-height: 100%; object-fit: contain; }
+.sun_cat:active i { transform: scale(.9); }
+
+/* ---------- 转转回收卡 ---------- */
+.sun_recycle {
+    margin: 10px;
+    padding: 14px 12px;
+    background: var(--sun-card);
+    border-radius: var(--sun-radius);
+}
+.sun_rc_head {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    margin-bottom: 12px;
+    font-size: 17px;
+    font-weight: 800;
+}
+.sun_rc_head .sun_icon { width: 14px; height: 14px; color: var(--sun-sub); }
+.sun_rc_row { display: flex; gap: 10px; }
+.sun_rc_main {
+    display: flex;
+    flex: 1.5;
+    flex-direction: column;
+}
+.sun_rc_prod { display: flex; align-items: center; gap: 8px; }
+.sun_rc_prod > i {
+    position: relative;
+    display: flex;
+    width: 46px;
+    height: 46px;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 8px;
+}
+.sun_rc_prod img { max-height: 100%; object-fit: contain; }
+.sun_rc_prod b {
+    overflow: hidden;
+    font-size: 14px;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.sun_rc_name { display: flex; align-items: center; gap: 5px; }
+.sun_rc_change {
+    flex: none;
+    padding: 1px 5px;
+    color: var(--sun-gray);
+    font-size: 11px;
+    border: 1px solid var(--sun-line);
+    border-radius: 4px;
+}
+.sun_rc_price { margin-top: 2px; font-size: 20px; }
+.sun_rc_desc { margin-top: 8px; color: var(--sun-sub); font-size: 12.5px; }
+.sun_rc_corner {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    padding: 0 3px;
+    color: #fff;
+    background: rgba(23, 24, 26, .62);
+    font-size: 9px;
+    border-radius: 4px 0 0 0;
+}
+.sun_rc_tile {
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 6px 0;
+    background: #f8f8fa;
+    border-radius: 8px;
+    font-size: 12.5px;
+}
+.sun_rc_tile img { width: 40px; height: 40px; object-fit: contain; }
+.sun_rc_tile em {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    padding: 1px 4px;
+    color: #fff;
+    background: rgba(23, 24, 26, .55);
+    border-radius: 3px;
+    font-size: 9px;
+    font-style: normal;
+}
+
+/* ---------- 双列瀑布流 ---------- */
+.sun_waterfall {
+    padding: 0 10px;
+    column-count: 2;
+    column-gap: 8px;
+}
+.sun_waterfall > * { margin-bottom: 8px; break-inside: avoid; }
+.sun_waterfall .sun_goods_imgwrap { background: #fbfbfc; }
+.sun_waterfall .sun_goods_title { font-weight: 600; }
+
+/* 广告卡（图文混排，真机右侧高卡） */
+.sun_ad {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    background: #f3e4cd;
+    border-radius: var(--sun-radius);
+}
+.sun_ad img { width: 100%; height: 100%; object-fit: cover; }
+.sun_ad_txt { position: absolute; inset: 0; padding: 16px 14px; }
+.sun_ad_txt h3 { font-family: "STKaiti", "KaiTi", serif; font-size: 27px; font-weight: 900; line-height: 1.12; letter-spacing: 1px; }
+.sun_ad_txt .sun_ad_year { margin-top: 6px; color: #6b5a44; font-size: 11px; letter-spacing: 2px; }
+.sun_ad_brand {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 2px 8px;
+    color: #fff;
+    background: rgba(60, 48, 36, .82);
+    font-size: 13px;
+    font-weight: 700;
+    border-radius: 3px;
+}
+.sun_ad_line {
+    display: inline-block;
+    margin-top: 5px;
+    padding: 2px 7px;
+    color: #3a2f22;
+    background: #ffe94d;
+    font-size: 12.5px;
+    font-weight: 700;
+    border-radius: 3px;
+}
+.sun_ad_btn {
+    position: absolute;
+    right: 14px;
+    bottom: 16px;
+    left: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    height: 34px;
+    color: #fff;
+    background: #17181a;
+    border-radius: 17px;
+    font-size: 14px;
+    font-weight: 600;
+}
+.sun_ad_btn .sun_icon { width: 13px; height: 13px; }
+
+/* 效果①：无限滚动哨兵行 */
+.sun_feed_more {
+    padding: 4px 0 12px;
+    color: var(--sun-sub);
+    font-size: 12px;
+    text-align: center;
+}
+.sun_load_more {
+    display: block;
+    width: calc(100% - 20px);
+    margin: 0 10px 14px;
+    padding: 10px 0;
+    color: var(--sun-gray);
+    background: var(--sun-card);
+    border: 1px solid var(--sun-line);
+    border-radius: 20px;
+    font-size: 13px;
+    transition: background .2s ease;
+}
+.sun_load_more:active { background: #f1f2f4; }
+.sun_load_more[disabled] { color: #c4c8cc; }

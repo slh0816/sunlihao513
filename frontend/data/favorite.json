@@ -1,0 +1,28 @@
+{
+  "tabs": ["订阅", "收藏", "足迹"],
+  "favTip": "二手商品均为1件，先付先得哦",
+  "favorites": [
+    { "id": 201, "img": "images/products/monitor_aoc.png", "cond": "9", "grade": "B", "title": "AOC 24G2 黑红色 23.8英寸", "desc": "分辨率1920*1080｜屏幕刷新率144Hz", "price": 598, "promo": "满398减50", "coupon": "领", "tags": ["在仓直发", "IPS技术"], "hot": "人气商品，超500人浏览" }
+  ],
+  "fpFilters": ["全部", "电脑设备"],
+  "footprints": [
+    {
+      "date": "今天",
+      "list": [
+        { "id": 202, "img": "images/products/gpu_zotac.png", "cond": "95", "grade": "C", "title": "索泰 RTX 3070 8GD6 霹雳版 HA 显卡", "desc": "TDP功耗220W｜流处理器数5888", "price": 1948, "tags": ["在仓直发"] },
+        { "id": 201, "img": "images/products/monitor_aoc.png", "cond": "9", "grade": "B", "title": "AOC 24G2 黑红色 23.8英寸", "desc": "分辨率1920*1080｜屏幕刷新率144Hz", "price": 598, "tags": ["在仓直发", "适合游戏电竞", "可调节支架"] }
+      ]
+    }
+  ],
+  "subscribe": [
+    { "name": "显示器 上新提醒", "desc": "今日新增 12 件，最低 ¥388 起", "img": "images/cats/monitor.png" },
+    { "name": "索泰 显卡 降价提醒", "desc": "关注价格 2000 以下", "img": "images/cats/gpu.png" },
+    { "name": "iPhone 14 Pro Max", "desc": "今日新增 5 件官方验商品", "img": "images/cats/phone_purple.png" }
+  ],
+  "recommend": [
+    { "id": 203, "cat": "digital", "img": "images/cats/monitor.png", "cond": "95", "grade": "B", "title": "AOC 27G2SP 黑色 27.0英寸", "desc": "分辨率1920*1080｜屏幕刷新率165Hz", "price": 588, "promo": "满398减50", "tags": ["在仓直发", "适合游戏电竞"] },
+    { "id": 204, "cat": "digital", "img": "images/cats/monitor.png", "cond": "9", "grade": "B", "title": "AOC 27B1H 黑色 27.0英寸", "desc": "分辨率1920*1080｜屏幕刷新率60Hz", "price": 598, "promo": "满398减50", "tags": ["在仓直发", "IPS技术"] },
+    { "id": 207, "cat": "digital", "img": "images/products/iphone17pm.png", "cond": "99", "grade": "S", "title": "iPhone 17 Pro Max 512G 星宇橙色", "desc": "箱说全｜支持以旧换新", "price": 8280, "promo": "国家贴息", "tags": ["在仓直发"] },
+    { "id": 206, "cat": "fun", "img": "images/products/telephoto_lens.png", "cond": "9", "grade": "B", "title": "索尼 70-200mm F2.8 GM 二代 长焦镜头", "desc": "对焦次数少｜镜身轻微使用痕迹", "price": 8680, "promo": "满5000减200", "tags": ["镜头推荐"] }
+  ]
+}

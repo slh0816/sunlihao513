@@ -1,0 +1,16 @@
+{
+  "tip": "购物车内的商品均为二手单品，库存 1 件，下单前请确认成色",
+  "items": [
+    { "id": 201, "img": "images/products/monitor_aoc.png", "cond": "9", "grade": "B", "title": "AOC 24G2 黑红色 23.8英寸", "desc": "分辨率1920*1080｜屏幕刷新率144Hz", "price": 598, "promo": "满398减50", "num": 1, "tags": ["在仓直发", "IPS技术"] },
+    { "id": 202, "img": "images/products/gpu_zotac.png", "cond": "95", "grade": "C", "title": "索泰 RTX 3070 8GD6 霹雳版 HA 显卡", "desc": "TDP功耗220W｜流处理器数5888", "price": 1948, "promo": "满1998减280", "num": 1, "tags": ["在仓直发"] },
+    { "id": 210, "img": "images/cats/sneaker.png", "cond": "9", "grade": "A", "title": "Air Jordan 1 高帮 黑红配色 42.5码", "desc": "正品保障｜附购买凭证", "price": 1280, "promo": "满999减60", "num": 1, "tags": ["一物一验"] }
+  ],
+  "coupons": [
+    { "name": "满398减50", "from": "商品券" },
+    { "name": "满1998减280", "from": "平台券" }
+  ],
+  "recommend": [
+    { "id": 203, "cat": "digital", "img": "images/cats/monitor.png", "cond": "95", "grade": "B", "title": "AOC 27G2SP 黑色 27.0英寸", "desc": "分辨率1920*1080｜屏幕刷新率165Hz", "price": 588, "promo": "满398减50", "tags": ["在仓直发"] },
+    { "id": 204, "cat": "digital", "img": "images/cats/monitor.png", "cond": "9", "grade": "B", "title": "AOC 27B1H 黑色 27.0英寸", "desc": "分辨率1920*1080｜屏幕刷新率60Hz", "price": 598, "promo": "满398减50", "tags": ["IPS技术"] }
+  ]
+}

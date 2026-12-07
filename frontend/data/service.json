@@ -1,0 +1,52 @@
+{
+  "title": "服务",
+  "slogan": ["努力打造二手行业里最好的服务", "做二手行业里最靠谱的平台"],
+  "entries": [
+    { "icon": "i-shop", "name": "门店", "anchor": "sec-store" },
+    { "icon": "i-return", "name": "售后", "anchor": "sec-after" },
+    { "icon": "i-door", "name": "上门", "anchor": "sec-home" }
+  ],
+  "sections": [
+    { "no": "01", "title": "转转品牌店", "sub": "离你最近的门店", "id": "sec-store" },
+    { "no": "02", "title": "售后保障", "sub": "一年质保 · 7天无理由 · 极速退款", "id": "sec-after" },
+    { "no": "03", "title": "上门服务", "sub": "工程师上门，当面打款", "id": "sec-home" }
+  ],
+  "tip": { "avatar": "images/store/staff_manager.png", "text": "专业服务，店长帮选" },
+  "stores": [
+    {
+      "name": "转转甘井子高新万达店",
+      "hours": "10:00-21:30",
+      "dist": "距您3.4km",
+      "addr": "大连市甘井子区黄浦路500号高新万达广场购物中心二层（名创优品斜对面）",
+      "img": "images/store/store_ganjingzi.png"
+    },
+    {
+      "name": "转转中山凯德广场店",
+      "hours": "10:00-22:00",
+      "dist": "距您7.8km",
+      "addr": "大连市中山区天津街100号凯德广场一层中庭",
+      "img": "images/store/store_ganjingzi.png"
+    }
+  ],
+  "storeActs": [
+    { "title": "免费估价", "sub": "当面打款隐私清除", "img": "images/cats/phone_apple.png" },
+    { "title": "热销商品", "sub": "正品保障 现货体验", "img": "images/cats/tablet.png" },
+    { "title": "以旧换“新”", "sub": "一站体验", "img": "images/cats/phone_purple.png" }
+  ],
+  "brandStores": [
+    { "tag": "Super", "name": "大牌集合店", "img": "images/cats/lv_bag.png" },
+    { "tag": "Pro", "name": "数码天堂", "img": "images/cats/consignment.png" },
+    { "tag": "宝藏", "name": "奢品仓库", "img": "images/cats/gold_watch.png" }
+  ],
+  "afterRules": [
+    { "title": "一年质保", "desc": "非人为损坏，凭订单免费维修" },
+    { "title": "7天无理由", "desc": "商品未拆封使用可申请退货" },
+    { "title": "极速退款", "desc": "审核通过后最快 2 小时到账" },
+    { "title": "假一赔三", "desc": "官方鉴定为假货按成交价三倍赔付" }
+  ],
+  "homeServices": [
+    { "title": "上门回收", "desc": "手机数码工程师上门，当面打款", "icon": "i-coin" },
+    { "title": "上门质检", "desc": "官方验商品可预约当面验机", "icon": "i-verify" },
+    { "title": "上门安装", "desc": "家电类商品免费上门安装调试", "icon": "i-truck" }
+  ]
+}

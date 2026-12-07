@@ -1,0 +1,298 @@
+/* ==========================================================================
+   24001010513 孙立豪 —— 商品内容页样式 detail.css（1:1 还原真机详情页）
+   实拍图集轮播 / 到手价与优惠胶囊 / 官方验通栏 / 参数四列 / 底部操作栏 / 领券弹层
+   ========================================================================== */
+.sun_page_dt { padding-bottom: 74px; background: var(--sun-card); }
+
+/* ---------- 悬浮顶栏（滚动后变白底） ---------- */
+.sun_dt_top {
+    position: fixed;
+    top: 0;
+    left: 50%;
+    z-index: 32;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    max-width: 480px;
+    padding: 10px 12px;
+    transform: translateX(-50%);
+    transition: background .25s ease, box-shadow .25s ease;
+}
+.sun_dt_top.sun_stuck { background: var(--sun-card); box-shadow: 0 1px 0 rgba(0, 0, 0, .05); }
+.sun_round {
+    display: flex;
+    width: 32px;
+    height: 32px;
+    align-items: center;
+    justify-content: center;
+    color: var(--sun-ink);
+    background: rgba(255, 255, 255, .92);
+    border-radius: 50%;
+    box-shadow: 0 1px 6px rgba(0, 0, 0, .1);
+}
+.sun_round .sun_icon { width: 18px; height: 18px; }
+.sun_round b { font-size: 15px; font-weight: 700; letter-spacing: -1px; }
+.sun_round_green { color: #fff; background: #2aa54c; }
+.sun_stock {
+    flex: 1;
+    padding: 6px 12px;
+    overflow: hidden;
+    color: #f2f3f5;
+    background: rgba(23, 24, 26, .28);
+    border-radius: 15px;
+    font-size: 12.5px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.sun_dt_ops { display: flex; gap: 7px; }
+
+/* ---------- 实拍图集 ---------- */
+.sun_gallery {
+    position: relative;
+    overflow: hidden;
+    background: #f2f2f3;
+}
+.sun_gal_track {
+    display: flex;
+    transition: transform .34s cubic-bezier(.3, .8, .4, 1);
+    will-change: transform;
+}
+.sun_gal_track img {
+    width: 100%;
+    height: 420px;
+    flex: none;
+    object-fit: cover;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+.sun_gal_index {
+    position: absolute;
+    right: 12px;
+    bottom: 14px;
+    padding: 5px 12px;
+    color: var(--sun-ink);
+    background: rgba(255, 255, 255, .94);
+    border-radius: 14px;
+    font-size: 12.5px;
+    font-weight: 600;
+}
+.sun_gal_tab {
+    position: absolute;
+    right: 104px;
+    bottom: 14px;
+    padding: 5px 12px;
+    color: var(--sun-sub);
+    background: rgba(255, 255, 255, .9);
+    border-radius: 14px;
+    font-size: 12.5px;
+}
+
+/* ---------- 价格与优惠 ---------- */
+.sun_dt_body {
+    position: relative;
+    margin-top: -12px;
+    background: var(--sun-card);
+    border-radius: 14px 14px 0 0;
+}
+.sun_dt_price { padding: 14px 14px 10px; }
+.sun_price_row { display: flex; align-items: baseline; gap: 7px; }
+.sun_final { color: var(--sun-gray); font-size: 13px; text-decoration: none; }
+.sun_help, .sun_arrow { width: 14px; height: 14px; color: #c4c8cc; }
+.sun_promo_row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 9px;
+}
+.sun_promo_row > label { flex: none; color: var(--sun-gray); font-size: 12.5px; }
+.sun_promo_row > span { display: flex; flex-wrap: wrap; gap: 6px; }
+.sun_promo_pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 2px 7px;
+    color: var(--sun-red);
+    background: #fdeceb;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+}
+.sun_promo_pill .sun_icon { width: 12px; height: 12px; }
+
+/* ---------- 标题与卖点 ---------- */
+.sun_dt_title { padding: 4px 14px 12px; border-top: 1px solid var(--sun-line); }
+.sun_dt_title h1 {
+    margin: 10px 0 0;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.42;
+}
+.sun_dt_title .sun_goods_tags { margin-top: 8px; gap: 6px; }
+.sun_dt_title .sun_chip { padding: 3px 7px; font-size: 12px; }
+
+/* ---------- 官方验通栏 ---------- */
+.sun_dt_verify {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 14px;
+    overflow: hidden;
+    background: #eaedf4;
+}
+.sun_dt_verify .sun_vf_logo {
+    display: flex;
+    width: 22px;
+    height: 22px;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    background: var(--sun-red);
+    border-radius: 50%;
+}
+.sun_dt_verify .sun_vf_logo .sun_icon { width: 13px; height: 13px; stroke-width: 2.6; }
+.sun_dt_verify b { font-size: 16px; font-weight: 800; }
+.sun_dt_verify span { flex: 1; color: var(--sun-ink); font-size: 13.5px; font-weight: 600; }
+.sun_dt_verify .sun_arrow { color: var(--sun-sub); }
+.sun_dt_verify em {
+    position: absolute;
+    right: 92px;
+    top: 4px;
+    color: rgba(23, 24, 26, .07);
+    font-size: 30px;
+    font-style: normal;
+    font-weight: 900;
+    transform: rotate(-14deg);
+}
+
+/* ---------- 参数 / 服务 / 配送 ---------- */
+.sun_dt_rows { padding: 2px 14px 0; }
+.sun_dt_row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--sun-line);
+}
+.sun_dt_row > label {
+    width: 34px;
+    flex: none;
+    color: var(--sun-sub);
+    font-size: 13.5px;
+    font-weight: 700;
+}
+.sun_dt_row > .sun_row_body { display: flex; flex: 1; flex-wrap: wrap; gap: 4px 10px; }
+.sun_dt_row .sun_arrow { align-self: center; margin-left: auto; }
+.sun_param_cell { min-width: 74px; }
+.sun_param_cell b { display: block; font-size: 13.5px; font-weight: 600; }
+.sun_param_cell s { color: var(--sun-sub); font-size: 11.5px; text-decoration: none; }
+.sun_srv { font-size: 13.5px; font-weight: 600; }
+.sun_srv s { color: var(--sun-sub); text-decoration: none; }
+.sun_del_note { padding: 8px 0 12px 44px; color: var(--sun-ink); font-size: 13px; }
+.sun_del_badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 1px 6px;
+    color: #2f6f8c;
+    background: #e3eff5;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 700;
+    vertical-align: 1px;
+}
+
+/* ---------- 质检报告折叠面板 ---------- */
+.sun_dt_report { margin: 12px 10px; padding: 0; background: #fbfbfc; }
+.sun_rep_head {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 14px;
+    font-size: 15px;
+    font-weight: 700;
+}
+.sun_rep_head .sun_icon { transition: transform .3s ease; }
+.sun_rep_head.on .sun_icon { transform: rotate(180deg); }
+.sun_rep_body {
+    display: none;
+    padding: 0 14px 12px;
+}
+.sun_rep_body.on { display: block; animation: sunFadeUp .3s ease both; }
+.sun_rep_row {
+    display: flex;
+    justify-content: space-between;
+    padding: 7px 0;
+    border-top: 1px dashed var(--sun-line);
+    font-size: 13px;
+}
+.sun_rep_row i { color: var(--sun-sub); font-style: normal; }
+.sun_rep_row b { font-weight: 600; }
+.sun_rep_row s { display: block; color: var(--sun-sub); font-size: 11.5px; text-align: right; text-decoration: none; }
+
+/* ---------- 卖家 ---------- */
+.sun_seller {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 10px;
+    padding: 12px;
+    background: #fbfbfc;
+    border-radius: var(--sun-radius);
+}
+.sun_seller img { width: 38px; height: 38px; border-radius: 50%; }
+.sun_seller div { flex: 1; }
+.sun_seller b { font-size: 14px; }
+.sun_seller p { color: var(--sun-sub); font-size: 11.5px; }
+.sun_seller .sun_btn { padding: 5px 14px; font-size: 12.5px; }
+
+.sun_dt_sub { margin: 18px 0 10px; font-size: 17px; font-weight: 800; text-align: center; }
+#sunRecommend { margin: 0 10px; }
+
+/* ---------- 底部操作栏 ---------- */
+.sun_dt_bar {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    max-width: 480px;
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+    background: var(--sun-card);
+    border-top: 1px solid var(--sun-line);
+    transform: translateX(-50%);
+}
+.sun_bar_act {
+    display: flex;
+    width: 52px;
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+    color: var(--sun-ink);
+    font-size: 10.5px;
+}
+.sun_bar_act .sun_icon { width: 22px; height: 22px; }
+.sun_bar_act.on { color: var(--sun-red); }
+.sun_bar_act.on .sun_icon { fill: var(--sun-red); stroke: var(--sun-red); }
+.sun_buy { flex: 1; border-radius: 22px; padding: 12px 0; font-size: 15.5px; }
+
+/* ---------- 领券弹层内容（弹层容器见 base.css） ---------- */
+.sun_coupon_list { margin-bottom: 14px; }
+.sun_coupon_list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    padding: 11px 12px;
+    background: #fdeceb;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+}
+.sun_coupon_list li s { color: var(--sun-red); font-size: 12px; font-weight: 500; text-decoration: none; }

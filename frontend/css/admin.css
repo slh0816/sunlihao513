@@ -1,0 +1,65 @@
+/* ==========================================================================
+   24001010513 孙立豪 —— 后台管理样式 admin.css
+   ========================================================================== */
+
+.sun_admin_head { display: flex; align-items: center; gap: 8px; }
+.sun_admin_head .sun_icon { color: var(--sun-primary); }
+.sun_admin_time { margin-left: auto; color: var(--sun-sub); font-size: 12px; }
+
+/* 统计卡 */
+.sun_stat_grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 10px 12px 0; }
+.sun_stat_card { padding: 14px; background: var(--sun-card); border-radius: var(--sun-radius); box-shadow: var(--sun-shadow); }
+.sun_stat_card .sun_icon { width: 20px; height: 20px; color: var(--sun-primary); }
+.sun_stat_num { margin-top: 8px; font-size: 22px; font-weight: 800; }
+.sun_stat_num.sun_price { color: var(--sun-ink); }
+.sun_stat_num.sun_price::after { content: " 元"; font-size: 12px; font-weight: 400; color: var(--sun-sub); }
+.sun_stat_label { color: var(--sun-sub); font-size: 12px; }
+
+/* 图表卡 */
+.sun_chart_card { margin: 10px 12px 0; }
+.sun_chart_card h3 { margin-bottom: 4px; font-size: 15px; }
+.sun_chart_card p { color: var(--sun-sub); font-size: 11px; }
+.sun_chart_box { position: relative; height: 190px; margin-top: 8px; }
+.sun_chart_box canvas { width: 100%; height: 100%; }
+.sun_chart_legend { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.sun_chart_legend span { display: inline-flex; align-items: center; gap: 5px; color: var(--sun-sub); font-size: 11px; }
+.sun_chart_legend i { width: 10px; height: 10px; border-radius: 3px; }
+
+/* 商品管理列表：六列 Grid，避免表格布局 */
+.sun_admin_table_wrap { margin: 10px 12px 0; overflow-x: auto; }
+.sun_admin_grid {
+    display: grid;
+    grid-template-columns: 40px minmax(96px, 1fr) 62px 36px 58px 104px;
+    min-width: 442px;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 8px;
+    font-size: 12px;
+}
+.sun_admin_thead {
+    color: var(--sun-sub);
+    font-weight: 600;
+    background: var(--sun-bg);
+    border-radius: var(--sun-radius) var(--sun-radius) 0 0;
+    white-space: nowrap;
+}
+.sun_admin_rows {
+    background: var(--sun-card);
+    border-radius: 0 0 var(--sun-radius) var(--sun-radius);
+    box-shadow: var(--sun-shadow);
+}
+.sun_admin_rows .sun_admin_grid { border-bottom: 1px solid var(--sun-line); }
+.sun_admin_rows .sun_admin_grid:last-child { border-bottom: 0; }
+.sun_admin_grid img { width: 34px; height: 34px; object-fit: cover; border-radius: 6px; }
+.sun_admin_grid .sun_t_title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.sun_admin_status { display: inline-block; padding: 2px 8px; font-size: 11px; border-radius: 999px; white-space: nowrap; }
+.sun_admin_status.on { color: var(--sun-primary); background: rgba(240, 59, 47, .12); }
+.sun_admin_status.off { color: var(--sun-sub); background: rgba(138, 144, 153, .15); }
+.sun_admin_op { display: flex; gap: 8px; }
+.sun_admin_op button { padding: 4px 10px; font-size: 11px; border-radius: 999px; }
+.sun_admin_toggle { color: var(--sun-primary); border: 1px solid var(--sun-primary); }
+.sun_admin_del { color: var(--sun-danger); border: 1px solid var(--sun-danger); }

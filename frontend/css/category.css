@@ -1,0 +1,169 @@
+/* ==========================================================================
+   24001010513 孙立豪 —— 全部分类页样式 category.css（1:1 还原真机分类页）
+   黑色一物一验通栏 + 左侧一级分类 + 右侧分组网格（左右滚动联动）
+   ========================================================================== */
+
+/* ---------- 黑色通栏 ---------- */
+.sun_cat_banner {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 46px;
+    margin: 8px 10px;
+    padding: 0 10px;
+    color: #fff;
+    background: #17181a;
+    border-radius: 8px;
+    border-bottom: 3px solid var(--sun-red);
+}
+.sun_cat_banner img {
+    width: 46px;
+    height: 46px;
+    flex: none;
+    margin-left: -10px;
+    object-fit: cover;
+    border-radius: 8px 0 0 8px;
+}
+.sun_cat_banner span {
+    flex: 1;
+    font-size: 14.5px;
+    letter-spacing: .5px;
+}
+.sun_cat_banner .sun_icon { width: 14px; height: 14px; color: #8a8d92; }
+
+/* ---------- 左右联动主体 ---------- */
+.sun_cat_body {
+    display: flex;
+    align-items: stretch;
+    height: calc(100vh - 118px);
+    min-height: 420px;
+}
+.sun_cat_side {
+    width: 92px;
+    flex: none;
+    overflow-y: auto;
+    background: var(--sun-bg);
+    scrollbar-width: none;
+}
+.sun_cat_side::-webkit-scrollbar { display: none; }
+.sun_side_item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 58px;
+    padding: 8px 4px;
+    color: var(--sun-gray);
+    background: var(--sun-bg);
+    font-size: 14.5px;
+    text-align: center;
+    transition: background .2s ease, color .2s ease;
+}
+.sun_side_item.on {
+    color: var(--sun-ink);
+    background: var(--sun-card);
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.sun_cat_main {
+    flex: 1;
+    overflow-y: auto;
+    padding: 4px 10px 90px;
+    background: var(--sun-card);
+    scrollbar-width: none;
+}
+.sun_cat_main::-webkit-scrollbar { display: none; }
+.sun_cat_group { padding-top: 12px; }
+.sun_cat_group > h2 {
+    margin-bottom: 10px;
+    font-size: 16px;
+    font-weight: 800;
+}
+.sun_cat_group > h2 + .sun_cat_grid {
+    padding: 12px 6px;
+    background: #fbfbfc;
+    border-radius: 10px;
+}
+.sun_cat_grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px 4px;
+}
+.sun_cat_item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+.sun_cat_item i {
+    display: flex;
+    width: 62px;
+    height: 62px;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+.sun_cat_item img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.sun_cat_item span {
+    color: var(--sun-ink);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.32;
+    text-align: center;
+}
+.sun_cat_item:active i { transform: scale(.9); }
+
+/* ---------- 品牌圆形文字 logo（CSS 渲染，替代带文字的截图素材） ---------- */
+.sun_cat_item i.sun_brand_logo {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--bc);
+    color: var(--bf);
+    font: 800 var(--bs) / 1 -apple-system, "Helvetica Neue", "PingFang SC", sans-serif;
+    font-style: normal;
+    letter-spacing: .3px;
+    white-space: nowrap;
+    box-shadow: 0 2px 6px rgba(17, 18, 20, .1);
+}
+
+/* ---------- 图书竖排书封 ---------- */
+.sun_cat_item i.sun_book_cover {
+    position: relative;
+    width: 44px;
+    height: 60px;
+    padding: 5px 0;
+    border-radius: 3px 6px 6px 3px;
+    background: var(--bc);
+    color: #fff;
+    font-size: 10.5px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: 1px;
+    writing-mode: vertical-rl;
+    box-shadow: 0 2px 7px rgba(17, 18, 20, .16);
+}
+.sun_book_cover::before {
+    position: absolute;
+    inset: 0;
+    border-left: 3px solid rgba(0, 0, 0, .16);
+    background: linear-gradient(115deg, rgba(255, 255, 255, .3), rgba(255, 255, 255, 0) 46%, rgba(0, 0, 0, .2));
+    border-radius: inherit;
+    content: "";
+}
+.sun_book_cover { isolation: isolate; }
+.sun_book_cover::before { z-index: -1; }
+
+/* 底部「上拉继续浏览 品牌」提示 */
+.sun_cat_hint {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 18px 0 6px;
+    color: #c4c8cc;
+    font-size: 13px;
+}
+.sun_cat_hint .sun_icon { width: 16px; height: 16px; }
+.sun_cat_hint b { color: var(--sun-ink); font-weight: 700; }

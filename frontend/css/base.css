@@ -1,0 +1,584 @@
+/* ==========================================================================
+   24001010513 孙立豪 高级网页设计I 期末项目 —— 全局公共样式 base.css
+   转转APP 1:1 还原版：主色 #fd1127、价格黑色粗体、5 项底部导航（官方验/服务/卖闲置/收藏/我的）
+   布局类名统一以 sun_ 开头（孙立豪拼音首字母）
+   ========================================================================== */
+:root {
+    /* —— 真机取色 —— */
+    --sun-red: #fd1127;          /* 主红：领券购买 / 选中态 / 优惠信息 */
+    --sun-red-deep: #ec0525;
+    --sun-coral: #fe483d;        /* 卖闲置悬浮按钮 */
+    --sun-promo: #ae112c;        /* 满减文字 */
+    --sun-orange: #f29248;       /* 橙（角标 / 提示） */
+    --sun-gold: #dd984a;
+    --sun-ink: #17181a;          /* 正文，价格同色 */
+    --sun-sub: #969a9f;          /* 次要文字 */
+    --sun-gray: #6b7075;
+    --sun-line: #f0f0f2;
+    --sun-bg: #f7f7f7;           /* 页面灰底 */
+    --sun-card: #ffffff;
+    --sun-tabbar-bg: #f7f5f8;
+    --sun-radius: 12px;
+    --sun-shadow: 0 2px 12px rgba(23, 32, 43, .06);
+    --sun-tabbar-h: 72px;
+    /* 兼容旧变量名 */
+    --sun-primary: var(--sun-red);
+    --sun-primary-dark: var(--sun-red-deep);
+    --sun-accent: #ffcf3f;
+    --sun-danger: var(--sun-red);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+    font: 14px/1.55 -apple-system, BlinkMacSystemFont, "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", sans-serif;
+    color: var(--sun-ink);
+    background: #dfe1e6;
+}
+
+img { display: block; max-width: 100%; }
+[hidden] { display: none !important; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+ul, ol { list-style: none; }
+input, textarea, select { font: inherit; color: inherit; }
+
+/* ---------- 暗黑模式（我的-设置中切换） ---------- */
+html.sun_dark {
+    --sun-ink: #e8eaef;
+    --sun-sub: #8f959d;
+    --sun-gray: #a8aeb6;
+    --sun-line: #2b2f38;
+    --sun-bg: #14161b;
+    --sun-card: #1d2027;
+    --sun-tabbar-bg: #1a1c21;
+    --sun-shadow: 0 2px 12px rgba(0, 0, 0, .35);
+}
+html.sun_dark body { background: #0d0f13; }
+
+/* ---------- 应用外框：手机端满屏，桌面端居中成手机壳 ---------- */
+.sun_app {
+    position: relative;
+    max-width: 480px;
+    min-height: 100vh;
+    margin: 0 auto;
+    background: var(--sun-bg);
+    box-shadow: 0 0 26px rgba(15, 22, 32, .10);
+}
+.sun_page { padding-bottom: calc(var(--sun-tabbar-h) + env(safe-area-inset-bottom) + 12px); }
+.sun_page_no_tab { padding-bottom: 30px; }
+
+/* ---------- SVG 线性图标 ---------- */
+.sun_icon {
+    width: 22px;
+    height: 22px;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* ---------- 顶部导航条（返回 + 居中标题 + 右侧操作） ---------- */
+.sun_navbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 48px;
+    padding: 0 12px;
+    background: var(--sun-card);
+}
+.sun_navbar_title { flex: 1; font-size: 17px; font-weight: 600; text-align: center; }
+.sun_navbar_gap { width: 30px; flex: none; }
+.sun_iconbtn {
+    display: inline-flex;
+    width: 30px;
+    height: 30px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: var(--sun-ink);
+    transition: background .2s ease;
+}
+.sun_iconbtn:active { background: var(--sun-line); }
+
+/* ---------- 底部标签导航（真机 5 项，中间凸起珊瑚红圆） ---------- */
+.sun_tabbar {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    z-index: 40;
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    max-width: 480px;
+    height: calc(var(--sun-tabbar-h) + env(safe-area-inset-bottom));
+    padding-bottom: env(safe-area-inset-bottom);
+    background: var(--sun-tabbar-bg);
+    border-top: 1px solid rgba(0, 0, 0, .04);
+    transform: translateX(-50%);
+}
+.sun_tab {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 2px;
+    padding-bottom: 17px;
+    color: #9a9ea6;
+    font-size: 10.5px;
+    transition: color .2s ease;
+}
+.sun_tab .sun_icon { width: 25px; height: 25px; stroke-width: 1.6; }
+.sun_tab.on { color: var(--sun-ink); font-weight: 600; }
+.sun_tab.on .sun_icon { stroke-width: 2; }
+
+.sun_tab_sell { position: relative; }
+.sun_tab_sell .sun_sell_btn {
+    position: absolute;
+    top: -17px;
+    left: 50%;
+    display: flex;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    background: var(--sun-coral);
+    border-radius: 50%;
+    box-shadow: 0 4px 12px rgba(254, 72, 61, .38);
+    transform: translateX(-50%);
+    transition: transform .2s ease;
+}
+.sun_tab_sell .sun_sell_btn .sun_icon { width: 25px; height: 25px; stroke-width: 2.6; }
+.sun_tab_sell:active .sun_sell_btn { transform: translateX(-50%) scale(.9); }
+.sun_tab_sell b { font-size: 10.5px; font-weight: 400; color: var(--sun-ink); }
+/* 真机中间下方的 ZHUAN 字标 */
+.sun_zhuan {
+    position: absolute;
+    left: 50%;
+    bottom: 3px;
+    color: var(--sun-ink);
+    font-family: Impact, "Arial Black", sans-serif;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 1.2px;
+    transform: translateX(-50%);
+    white-space: nowrap;
+}
+
+/* ---------- 二级页底部悬浮「闲置换钱」入口 ---------- */
+.sun_float_sell {
+    position: fixed;
+    left: 50%;
+    bottom: 12px;
+    z-index: 38;
+    display: flex;
+    width: 96px;
+    flex-direction: column;
+    align-items: center;
+    transform: translateX(-50%);
+}
+.sun_float_sell .sun_sell_btn {
+    position: relative;
+    display: flex;
+    width: 52px;
+    height: 52px;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    background: var(--sun-coral);
+    border-radius: 50%;
+    box-shadow: 0 6px 16px rgba(254, 72, 61, .4);
+    transition: transform .2s ease;
+}
+.sun_float_sell .sun_sell_btn .sun_icon { width: 27px; height: 27px; stroke-width: 2.6; }
+.sun_float_sell .sun_sell_btn em {
+    position: absolute;
+    bottom: -7px;
+    left: 50%;
+    padding: 0 7px;
+    color: #7a4d00;
+    background: #ffe94d;
+    border-radius: 8px;
+    font-size: 10px;
+    font-style: normal;
+    font-weight: 700;
+    white-space: nowrap;
+    transform: translateX(-50%);
+}
+.sun_float_sell b { margin-top: 11px; color: var(--sun-ink); font-size: 12px; font-weight: 400; }
+.sun_float_sell:active .sun_sell_btn { transform: scale(.9); }
+
+/* ---------- AI 助手悬浮气泡（真机右下角） ---------- */
+.sun_ai {
+    position: fixed;
+    right: calc(50% - 240px + 10px);
+    bottom: calc(var(--sun-tabbar-h) + 74px);
+    z-index: 36;
+    display: flex;
+    width: 62px;
+    height: 62px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    color: var(--sun-ink);
+    background: linear-gradient(150deg, #ffe3ef 0%, #eef1ff 45%, #cdf5f7 100%);
+    border-radius: 16px 16px 16px 4px;
+    box-shadow: 0 6px 18px rgba(120, 90, 160, .18);
+    font-size: 11px;
+    font-weight: 600;
+    transition: transform .25s ease;
+}
+.sun_ai:active { transform: scale(.9); }
+.sun_ai i {
+    display: flex;
+    gap: 4px;
+    font-style: normal;
+}
+.sun_ai i::before, .sun_ai i::after {
+    width: 4px;
+    height: 9px;
+    background: var(--sun-ink);
+    border-radius: 2px;
+    content: "";
+}
+@media (max-width: 480px) { .sun_ai { right: 10px; } }
+
+/* ---------- 成色角标：9新 / 95新（深蓝底）+ A/B/C（橙底） ---------- */
+.sun_cond {
+    display: inline-flex;
+    overflow: hidden;
+    flex: none;
+    height: 15px;
+    border-radius: 3px;
+    margin-right: 4px;
+    font-size: 10px;
+    line-height: 15px;
+    vertical-align: -2px;
+}
+.sun_cond b {
+    min-width: 15px;
+    padding: 0 3px;
+    color: #fff;
+    background: #286e88;
+    font-family: "Arial Black", sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    text-align: center;
+}
+.sun_cond s { padding: 0 3px; color: #fff; background: #4a8ea3; text-decoration: none; }
+.sun_cond em {
+    padding: 0 3px;
+    color: #fff;
+    background: #f58850;
+    font-style: normal;
+    font-weight: 700;
+}
+
+/* ---------- 价格（真机为黑色粗体）与优惠 ---------- */
+.sun_price {
+    color: var(--sun-ink);
+    font-weight: 800;
+}
+.sun_price::before { content: "¥"; margin-right: 1px; font-size: .62em; font-weight: 700; }
+.sun_price_lg { font-size: 26px; letter-spacing: -.5px; }
+.sun_price_md { font-size: 19px; }
+.sun_promo {
+    color: var(--sun-promo);
+    font-size: 12px;
+    font-weight: 600;
+}
+.sun_price_old {
+    color: var(--sun-sub);
+    font-size: 12px;
+    text-decoration: line-through;
+}
+
+/* ---------- 描边小标签：在仓直发 / IPS技术 / 适合游戏电竞 ---------- */
+.sun_chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 1px 5px;
+    color: var(--sun-gray);
+    font-size: 11px;
+    border: 1px solid var(--sun-line);
+    border-radius: 4px;
+}
+.sun_chip_red { color: var(--sun-red); border-color: rgba(253, 17, 39, .35); }
+.sun_chip_fill { color: var(--sun-gray); background: #f4f5f7; border-color: transparent; }
+
+/* ---------- 卡片 / 区块 ---------- */
+.sun_card {
+    margin: 8px 10px;
+    padding: 12px;
+    background: var(--sun-card);
+    border-radius: var(--sun-radius);
+}
+.sun_card_flat { margin: 0; border-radius: 0; }
+.sun_section_head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+.sun_section_head h2 { font-size: 16px; font-weight: 700; }
+.sun_section_head .sun_more {
+    display: inline-flex;
+    align-items: center;
+    color: var(--sun-sub);
+    font-size: 12px;
+}
+.sun_section_head .sun_more .sun_icon { width: 13px; height: 13px; }
+
+/* ---------- 双列商品流（首页瀑布流 / 精选推荐） ---------- */
+.sun_goods_list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin: 0 10px;
+}
+.sun_goods_card {
+    display: block;
+    overflow: hidden;
+    background: var(--sun-card);
+    border-radius: var(--sun-radius);
+    transition: transform .2s ease;
+}
+.sun_goods_card:active { transform: scale(.975); }
+.sun_goods_imgwrap {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    background: var(--sun-bg);
+}
+.sun_goods_imgwrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity .35s ease;
+}
+.sun_goods_imgwrap img.sun_img_on { opacity: 1; }
+.sun_goods_body { padding: 7px 8px 10px; }
+.sun_goods_title {
+    display: -webkit-box;
+    overflow: hidden;
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.42;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+.sun_goods_desc {
+    overflow: hidden;
+    margin-top: 4px;
+    color: var(--sun-sub);
+    font-size: 11.5px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.sun_goods_tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 6px;
+}
+.sun_goods_meta {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+    margin-top: 6px;
+}
+.sun_goods_wants {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    margin-top: 6px;
+    color: var(--sun-sub);
+    font-size: 11px;
+}
+.sun_goods_wants .sun_icon { width: 12px; height: 12px; color: var(--sun-red); }
+
+/* ---------- 骨架屏 / 懒加载 ---------- */
+.sun_sk {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, #f1f2f4 40%, #fff 50%, #f1f2f4 60%);
+    background-size: 200% 100%;
+    animation: sunShimmer 1.3s linear infinite;
+}
+html.sun_dark .sun_sk { background: linear-gradient(100deg, #23262d 40%, #2f333c 50%, #23262d 60%); background-size: 200% 100%; }
+@keyframes sunShimmer {
+    from { background-position: 120% 0; }
+    to { background-position: -80% 0; }
+}
+
+/* ---------- 通用淡入（频道切换 / 列表逐卡错峰入场） ---------- */
+@keyframes sunFadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.sun_fadeup { animation: sunFadeUp .32s ease both; }
+
+/* ---------- 按钮 ---------- */
+.sun_btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 9px 18px;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    background: var(--sun-red);
+    border-radius: 999px;
+    transition: opacity .2s ease, transform .2s ease;
+}
+.sun_btn:active { opacity: .85; transform: scale(.97); }
+.sun_btn_black { background: #17181a; }
+.sun_btn_plain {
+    color: var(--sun-red);
+    background: transparent;
+    border: 1px solid rgba(253, 17, 39, .5);
+    font-weight: 500;
+}
+.sun_btn_block { display: flex; width: 100%; border-radius: 24px; padding: 13px 0; font-size: 16px; }
+
+/* ---------- 空状态 ---------- */
+.sun_empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 42px 0 30px;
+    color: var(--sun-sub);
+    font-size: 13px;
+}
+.sun_empty img { width: 130px; opacity: .9; }
+
+/* ---------- 返回顶部 ---------- */
+.sun_top {
+    position: fixed;
+    right: calc(50% - 240px + 12px);
+    bottom: calc(var(--sun-tabbar-h) + 148px);
+    z-index: 35;
+    display: flex;
+    width: 36px;
+    height: 36px;
+    align-items: center;
+    justify-content: center;
+    color: var(--sun-gray);
+    background: var(--sun-card);
+    border: 1px solid var(--sun-line);
+    border-radius: 50%;
+    box-shadow: var(--sun-shadow);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(10px);
+    transition: opacity .25s ease, transform .25s ease;
+}
+.sun_top.on { opacity: 1; pointer-events: auto; transform: translateY(0); }
+.sun_top .sun_icon { width: 18px; height: 18px; }
+@media (max-width: 480px) { .sun_top { right: 12px; } }
+
+/* ---------- Toast ---------- */
+.sun_toast {
+    position: fixed;
+    top: 44%;
+    left: 50%;
+    z-index: 99;
+    max-width: 70%;
+    padding: 10px 16px;
+    color: #fff;
+    font-size: 13px;
+    line-height: 1.5;
+    text-align: center;
+    background: rgba(17, 20, 25, .86);
+    border-radius: 10px;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, -50%) scale(.94);
+    transition: opacity .22s ease, transform .22s ease;
+}
+.sun_toast.on { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+
+/* ---------- 遮罩 + 底部抽屉弹层（领券 / 设置 / 估价共用） ---------- */
+.sun_mask {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    background: rgba(0, 0, 0, .45);
+}
+.sun_mask.on { display: flex; }
+.sun_sheet {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    padding: 18px 16px calc(20px + env(safe-area-inset-bottom));
+    background: var(--sun-card);
+    border-radius: 16px 16px 0 0;
+    animation: sunSheetUp .28s ease both;
+}
+@keyframes sunSheetUp {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+}
+.sun_sheet h3 { font-size: 17px; font-weight: 800; }
+.sun_sheet_sub { margin: 4px 0 12px; color: var(--sun-sub); font-size: 12.5px; }
+.sun_sheet_close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 28px;
+    height: 28px;
+    color: var(--sun-sub);
+}
+
+/* ---------- 胶囊开关 ---------- */
+.sun_switch {
+    position: relative;
+    flex: none;
+    width: 42px;
+    height: 24px;
+    background: #dcdfe4;
+    border-radius: 999px;
+    transition: background .25s ease;
+}
+.sun_switch i {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 18px;
+    height: 18px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .2);
+    transition: transform .25s cubic-bezier(.4, 1.6, .6, 1);
+}
+.sun_switch.on { background: var(--sun-red); }
+.sun_switch.on i { transform: translateX(18px); }
+
+.sun_loading_row { padding: 26px 0; color: var(--sun-sub); font-size: 13px; text-align: center; }
+.sun_error_row { padding: 26px 12px; color: var(--sun-red); font-size: 13px; text-align: center; }
+
+/* ---------- 横向滚动条隐藏 ---------- */
+.sun_scrollx {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+}
+.sun_scrollx::-webkit-scrollbar { display: none; }

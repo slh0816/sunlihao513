@@ -1,0 +1,332 @@
+/* ==========================================================================
+   24001010513 孙立豪 高级网页设计I 期末项目 —— 服务页样式 service.css
+   真机 1:1：ZHUAN 水印大标题 / 三入口卡 / 01 品牌店 / 店长帮选 /
+   门店卡 / 三项权益 / 品牌店横滑 / 02 售后 / 03 上门
+   ========================================================================== */
+
+/* ---------- 顶部 hero ---------- */
+.sun_svc_hero {
+    position: relative;
+    overflow: hidden;
+    padding: 34px 18px 22px;
+    background: linear-gradient(180deg, #eef0f3 0%, var(--sun-bg) 100%);
+}
+html.sun_dark .sun_svc_hero { background: linear-gradient(180deg, #23262d 0%, var(--sun-bg) 100%); }
+.sun_svc_mark {
+    position: absolute;
+    top: 6px;
+    left: 10px;
+    color: rgba(23, 24, 26, .07);
+    font-family: Impact, "Arial Black", sans-serif;
+    font-size: 54px;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+html.sun_dark .sun_svc_mark { color: rgba(232, 234, 239, .07); }
+.sun_svc_hero h1 {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 34px;
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+.sun_svc_badge {
+    display: flex;
+    width: 26px;
+    height: 26px;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    background: var(--sun-red);
+    border-radius: 50% 50% 50% 4px;
+    transform: rotate(-14deg);
+}
+.sun_svc_badge .sun_icon { width: 15px; height: 15px; stroke-width: 2.4; }
+.sun_svc_hero p {
+    position: relative;
+    margin-top: 10px;
+    color: var(--sun-ink);
+    font-size: 15.5px;
+    line-height: 1.7;
+}
+
+/* ---------- 三入口卡 ---------- */
+.sun_svc_entries {
+    display: flex;
+    gap: 8px;
+    padding: 4px 12px 0;
+}
+.sun_svc_entry {
+    display: flex;
+    flex: 1;
+    height: 96px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    background: var(--sun-card);
+    border-radius: 10px;
+    font-size: 14.5px;
+    transition: box-shadow .22s ease, transform .22s ease;
+}
+.sun_svc_entry .sun_icon { width: 27px; height: 27px; stroke-width: 1.5; }
+.sun_svc_entry.on {
+    box-shadow: 0 0 0 1.6px var(--sun-ink) inset;
+    font-weight: 700;
+    transform: translateY(-2px);
+}
+
+/* ---------- 章节标题 ---------- */
+.sun_svc_sec { padding: 30px 18px 4px; }
+.sun_svc_sec h2 {
+    display: flex;
+    align-items: baseline;
+    font-size: 27px;
+    font-weight: 900;
+    letter-spacing: -.5px;
+}
+.sun_svc_sec h2 i {
+    margin: 0 6px;
+    color: var(--sun-sub);
+    font-size: 22px;
+    font-style: normal;
+    font-weight: 300;
+}
+.sun_svc_sec h2 em { font-style: normal; letter-spacing: -1px; }
+.sun_svc_sec > p { margin-top: 8px; color: var(--sun-gray); font-size: 15px; }
+
+/* ---------- 店长帮选条 ---------- */
+.sun_svc_tip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
+    padding: 13px 16px;
+    background: #f2f3f5;
+}
+html.sun_dark .sun_svc_tip { background: #21242b; }
+.sun_svc_tip img {
+    width: 30px;
+    height: 30px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+.sun_svc_tip span { flex: 1; font-size: 14.5px; font-weight: 600; }
+.sun_svc_tip button { display: flex; width: 26px; height: 26px; align-items: center; justify-content: center; }
+.sun_svc_tip .sun_icon { width: 23px; height: 23px; }
+
+/* ---------- 门店卡 ---------- */
+.sun_svc_store {
+    display: flex;
+    gap: 12px;
+    padding: 16px;
+    background: var(--sun-card);
+}
+.sun_svc_store_img {
+    position: relative;
+    width: 96px;
+    height: 96px;
+    flex: none;
+    overflow: hidden;
+    background: var(--sun-bg);
+    border-radius: 8px;
+}
+.sun_svc_store_img img { width: 100%; height: 100%; object-fit: cover; }
+.sun_svc_store_body { flex: 1; min-width: 0; }
+.sun_svc_store_head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.sun_svc_store_head h3 {
+    overflow: hidden;
+    font-size: 16.5px;
+    font-weight: 800;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.sun_svc_more {
+    display: inline-flex;
+    align-items: center;
+    flex: none;
+    color: var(--sun-ink);
+    font-size: 13.5px;
+}
+.sun_svc_more .sun_icon { width: 13px; height: 13px; color: var(--sun-sub); }
+.sun_svc_store_body p { margin-top: 7px; color: var(--sun-gray); font-size: 13px; }
+.sun_svc_addr {
+    display: -webkit-box;
+    overflow: hidden;
+    color: var(--sun-sub) !important;
+    line-height: 1.5;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+.sun_svc_addr i { margin: 0 5px; color: #dcdfe4; font-style: normal; }
+
+/* ---------- 三项权益 ---------- */
+.sun_svc_acts { display: flex; margin: 0 16px 18px; background: var(--sun-card); border-radius: 8px; }
+.sun_svc_act {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 16px 4px 14px;
+    text-align: center;
+}
+.sun_svc_act + .sun_svc_act { border-left: 1px solid var(--sun-line); }
+.sun_svc_act strong { font-size: 15px; font-weight: 800; }
+.sun_svc_act span { color: var(--sun-sub); font-size: 11.5px; }
+.sun_svc_act img { width: 56px; height: 56px; object-fit: contain; margin-top: 6px; }
+
+/* ---------- 效果④：品牌店横滑拖拽 ---------- */
+.sun_svc_brands {
+    display: flex;
+    overflow-x: auto;
+    gap: 10px;
+    padding: 4px 16px 22px;
+    scroll-snap-type: x mandatory;
+    cursor: grab;
+    scrollbar-width: none;
+}
+.sun_svc_brands::-webkit-scrollbar { display: none; }
+.sun_svc_brands.dragging { cursor: grabbing; scroll-snap-type: none; }
+.sun_svc_brand {
+    position: relative;
+    overflow: hidden;
+    width: 210px;
+    height: 250px;
+    flex: none;
+    background: var(--sun-line);
+    border-radius: 12px;
+    scroll-snap-align: start;
+    user-select: none;
+}
+.sun_svc_brand img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .5s ease;
+}
+.sun_svc_brand:hover img { transform: scale(1.06); }
+.sun_svc_brand b {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    color: #fff;
+    font-family: Impact, "Arial Black", sans-serif;
+    font-size: 34px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, .35);
+}
+.sun_svc_brand em {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    display: flex;
+    width: 24px;
+    height: 24px;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    background: var(--sun-red);
+    border-radius: 50% 50% 50% 4px;
+    transform: rotate(-14deg);
+}
+.sun_svc_brand em .sun_icon { width: 13px; height: 13px; stroke-width: 2.6; }
+.sun_svc_brand s {
+    position: absolute;
+    right: 0;
+    bottom: 20px;
+    left: 0;
+    padding-left: 16px;
+    color: #fff;
+    font-size: 22px;
+    font-weight: 900;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, .4);
+    text-decoration: none;
+}
+.sun_svc_brand::after {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 55%;
+    background: linear-gradient(180deg, transparent, rgba(0, 0, 0, .45));
+    content: "";
+}
+
+/* ---------- 售后规则 ---------- */
+.sun_svc_rules { margin: 12px 16px 0; background: var(--sun-card); border-radius: 12px; }
+.sun_svc_rule {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 14px;
+    border-bottom: 1px solid var(--sun-line);
+}
+.sun_svc_rule:last-child { border-bottom: 0; }
+.sun_svc_rule i {
+    display: flex;
+    width: 34px;
+    height: 34px;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    color: var(--sun-red);
+    background: #fdeceb;
+    border-radius: 9px;
+}
+.sun_svc_rule .sun_icon { width: 19px; height: 19px; }
+.sun_svc_rule div { flex: 1; min-width: 0; }
+.sun_svc_rule strong { display: block; font-size: 15px; font-weight: 700; }
+.sun_svc_rule span { color: var(--sun-sub); font-size: 12.5px; }
+
+/* ---------- 上门服务 ---------- */
+.sun_svc_home { display: flex; gap: 8px; margin: 12px 16px 0; }
+.sun_svc_home_item {
+    flex: 1;
+    padding: 16px 12px;
+    background: var(--sun-card);
+    border-radius: 12px;
+}
+.sun_svc_home_item i {
+    display: flex;
+    width: 36px;
+    height: 36px;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    background: linear-gradient(140deg, var(--sun-red), var(--sun-red-deep));
+    border-radius: 11px;
+}
+.sun_svc_home_item .sun_icon { width: 20px; height: 20px; stroke-width: 1.9; }
+.sun_svc_home_item strong { display: block; margin-top: 12px; font-size: 15px; font-weight: 800; }
+.sun_svc_home_item span {
+    display: block;
+    margin-top: 4px;
+    color: var(--sun-sub);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* ---------- 弹层内门店列表 ---------- */
+.sun_svc_sheet_store {
+    display: flex;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--sun-line);
+}
+.sun_svc_sheet_store:last-child { border-bottom: 0; }
+.sun_svc_sheet_store img {
+    width: 68px;
+    height: 68px;
+    flex: none;
+    object-fit: cover;
+    background: var(--sun-bg);
+    border-radius: 8px;
+}
+.sun_svc_sheet_store div { flex: 1; min-width: 0; }
+.sun_svc_sheet_store strong { display: block; font-size: 15px; font-weight: 700; }
+.sun_svc_sheet_store p { margin-top: 3px; color: var(--sun-sub); font-size: 12px; line-height: 1.5; }

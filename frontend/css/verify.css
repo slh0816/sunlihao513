@@ -1,0 +1,241 @@
+/* ==========================================================================
+   24001010513 孙立豪 高级网页设计I 期末项目 —— 官方验页样式 verify.css
+   深色质检门面 / 流程时间轴 / 质检清单 / 验机报告 / 在售商品
+   ========================================================================== */
+
+/* ---------- 门面 ---------- */
+.sun_vf_hero {
+    position: relative;
+    overflow: hidden;
+    padding: 34px 18px 26px;
+    background: #17181a;
+    color: #fff;
+}
+.sun_vf_hero_bg {
+    position: absolute;
+    inset: 0;
+    opacity: .34;
+}
+.sun_vf_hero_bg img { width: 100%; height: 100%; object-fit: cover; }
+.sun_vf_hero_bg::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, rgba(15, 16, 18, .94) 30%, rgba(15, 16, 18, .35) 100%);
+    content: "";
+}
+.sun_vf_hero_body { position: relative; }
+.sun_vf_hero h1 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 32px;
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+.sun_vf_shield {
+    display: flex;
+    width: 26px;
+    height: 26px;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    background: var(--sun-red);
+    border-radius: 50%;
+}
+.sun_vf_shield .sun_icon { width: 16px; height: 16px; stroke-width: 2.2; }
+.sun_vf_slogan {
+    margin-top: 12px;
+    color: #ffd9dc;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: .5px;
+}
+.sun_vf_desc {
+    margin-top: 8px;
+    max-width: 320px;
+    color: rgba(255, 255, 255, .68);
+    font-size: 12.5px;
+    line-height: 1.65;
+}
+
+/* ---------- 通用小节标题 ---------- */
+.sun_vf_head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+.sun_vf_head h2 { font-size: 18px; font-weight: 800; }
+.sun_vf_head span { color: var(--sun-sub); font-size: 12px; }
+.sun_vf_flow, .sun_vf_checks, .sun_vf_report {
+    margin: 12px 10px;
+    padding: 16px;
+    background: var(--sun-card);
+    border-radius: var(--sun-radius);
+}
+.sun_vf_listhead { margin: 22px 12px 10px; }
+
+/* ---------- 效果③：流程时间轴 ---------- */
+.sun_vf_track {
+    position: relative;
+    height: 3px;
+    margin: 0 6px 14px;
+    background: var(--sun-line);
+    border-radius: 2px;
+}
+.sun_vf_track i {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 100%;
+    background: linear-gradient(90deg, var(--sun-red), var(--sun-orange));
+    border-radius: 2px;
+    transition: width .5s ease;
+}
+.sun_vf_steps { display: flex; }
+.sun_vf_step {
+    flex: 1;
+    min-width: 0;
+    padding-right: 6px;
+    text-align: center;
+}
+.sun_vf_step b {
+    display: block;
+    color: var(--sun-red);
+    font-family: "Arial Black", sans-serif;
+    font-size: 17px;
+    font-weight: 800;
+    opacity: .35;
+    transition: opacity .4s ease;
+}
+.sun_vf_step.on b { opacity: 1; }
+.sun_vf_step strong { display: block; margin-top: 4px; font-size: 13px; font-weight: 700; }
+.sun_vf_step span {
+    display: block;
+    margin-top: 3px;
+    color: var(--sun-sub);
+    font-size: 11px;
+    line-height: 1.45;
+}
+
+/* ---------- 效果①：质检清单 ---------- */
+.sun_vf_tabs { display: flex; gap: 8px; }
+.sun_vf_tab {
+    padding: 6px 14px;
+    color: var(--sun-gray);
+    background: #f4f5f7;
+    border-radius: 999px;
+    font-size: 13.5px;
+    transition: all .22s ease;
+}
+.sun_vf_tab.on {
+    color: #fff;
+    background: var(--sun-ink);
+    font-weight: 700;
+}
+.sun_vf_count { display: flex; align-items: baseline; gap: 6px; margin: 14px 0 6px; }
+.sun_vf_count b { color: var(--sun-red); font-size: 26px; font-weight: 900; }
+.sun_vf_count span { color: var(--sun-sub); font-size: 12.5px; }
+.sun_vf_items { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px 12px; }
+.sun_vf_items li {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity .3s ease, transform .3s ease;
+}
+.sun_vf_items li.in { opacity: 1; transform: none; }
+.sun_vf_items .sun_icon { width: 15px; height: 15px; color: var(--sun-red); stroke-width: 2.4; }
+
+/* ---------- 效果②：验机报告 ---------- */
+.sun_vf_code {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 9px;
+    color: var(--sun-sub);
+    background: #f4f5f7;
+    border-radius: 6px;
+    font-size: 11.5px;
+}
+.sun_vf_goods { display: flex; gap: 12px; margin-bottom: 12px; }
+.sun_vf_goods img {
+    width: 74px;
+    height: 74px;
+    flex: none;
+    object-fit: cover;
+    background: var(--sun-bg);
+    border-radius: 8px;
+}
+.sun_vf_goods_body { flex: 1; min-width: 0; }
+.sun_vf_goods_body h3 {
+    display: -webkit-box;
+    overflow: hidden;
+    font-size: 14.5px;
+    font-weight: 700;
+    line-height: 1.45;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+.sun_vf_goods_body p { margin-top: 4px; color: var(--sun-sub); font-size: 12px; }
+.sun_vf_rows {
+    margin-bottom: 14px;
+    border-top: 1px solid var(--sun-line);
+}
+.sun_vf_rows li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--sun-line);
+    opacity: 0;
+    transform: translateX(-12px);
+    transition: opacity .35s ease, transform .35s ease;
+}
+.sun_vf_rows li.in { opacity: 1; transform: none; }
+.sun_vf_rows i {
+    width: 62px;
+    flex: none;
+    color: var(--sun-sub);
+    font-size: 12.5px;
+    font-style: normal;
+}
+.sun_vf_rows div { flex: 1; min-width: 0; }
+.sun_vf_rows b { display: block; font-size: 13.5px; font-weight: 700; }
+.sun_vf_rows s { color: var(--sun-sub); font-size: 11.5px; text-decoration: none; }
+.sun_vf_pass {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    flex: none;
+    color: #fff;
+    background: #12b76a;
+    border-radius: 50%;
+}
+.sun_vf_pass .sun_icon { width: 12px; height: 12px; stroke-width: 3; }
+
+/* ---------- 效果④：品类筛选 ---------- */
+.sun_vf_filter {
+    display: flex;
+    gap: 8px;
+    margin: 0 12px 10px;
+}
+.sun_vf_chip {
+    padding: 5px 14px;
+    color: var(--sun-gray);
+    background: var(--sun-card);
+    border-radius: 999px;
+    font-size: 13px;
+    transition: all .2s ease;
+}
+.sun_vf_chip.on {
+    color: var(--sun-red);
+    background: #fdeceb;
+    font-weight: 700;
+}

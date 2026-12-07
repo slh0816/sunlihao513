@@ -1,0 +1,58 @@
+{
+  "scopes": ["买二手", "买全新", "同城"],
+  "placeholder": "索泰 显卡",
+  "history": ["显示器", "iphone 12 pro max", "iphone 14 pro max", "苹果 智能手表", "小米空调", "空调", "苹果 耳机", "格力 电风扇", "机械键盘"],
+  "recommend": [
+    "iphone 14 pro max", "apple watch series 11", "iphone 13", "iphone 14",
+    "aoc c32g2e", "aoc c32g1", "大疆 osmoaction6", "联想拯救者y7000p2025"
+  ],
+  "boards": [
+    {
+      "title": "手机数码",
+      "items": [
+        { "name": "手机热销榜", "img": "images/cats/phone_apple.png", "link": "search.html?kw=手机热销榜" },
+        { "name": "笔记本总榜", "img": "images/cats/laptop.png", "link": "search.html?kw=笔记本" },
+        { "name": "平板榜", "img": "images/cats/tablet.png", "link": "search.html?kw=平板" },
+        { "name": "智能手表榜", "img": "images/cats/smart_watch.png", "link": "search.html?kw=智能手表" },
+        { "name": "耳机榜", "img": "images/cats/earbuds.png", "link": "search.html?kw=耳机" }
+      ]
+    },
+    {
+      "title": "摄影摄像",
+      "items": [
+        { "name": "相机热销榜", "img": "images/cats/camera.png", "link": "search.html?kw=相机" },
+        { "name": "天天低价", "img": "images/cats/camera.png", "link": "search.html?kw=相机 低价" },
+        { "name": "限时秒杀", "img": "images/cats/camera.png", "link": "search.html?kw=秒杀" },
+        { "name": "镜头推荐", "img": "images/products/telephoto_lens.png", "link": "detail.html?id=206" },
+        { "name": "教育优惠", "img": "images/cats/camera.png", "link": "search.html?kw=大疆" }
+      ]
+    },
+    {
+      "title": "奢品包袋配饰",
+      "items": [
+        { "name": "女士包袋", "img": "images/cats/lv_bag.png", "link": "detail.html?id=211" },
+        { "name": "1折大牌包", "img": "images/cats/blue_bag.png", "link": "detail.html?id=213" },
+        { "name": "包袋百元捡漏", "img": "images/cats/lv_bag.png", "link": "search.html?kw=包袋" },
+        { "name": "墨镜", "img": "images/cats/pop_toy.png", "link": "search.html?kw=墨镜" },
+        { "name": "腰带", "img": "images/cats/lv_bag.png", "link": "search.html?kw=腰带" }
+      ]
+    },
+    {
+      "title": "腕表首饰",
+      "items": [
+        { "name": "机械腕表", "img": "images/cats/gold_watch.png", "link": "detail.html?id=212" },
+        { "name": "珍珠项链", "img": "images/cats/pearl_necklace.png", "link": "detail.html?id=214" },
+        { "name": "智能手表", "img": "images/cats/smart_watch.png", "link": "search.html?kw=apple watch" },
+        { "name": "黄金饰品", "img": "images/cats/gold_watch.png", "link": "search.html?kw=黄金" }
+      ]
+    }
+  ],
+  "results": [
+    { "id": 201, "cat": "digital", "img": "images/products/monitor_aoc.png", "cond": "9", "grade": "B", "title": "AOC 24G2 黑红色 23.8英寸", "desc": "分辨率1920*1080｜屏幕刷新率144Hz", "price": 598, "promo": "满398减50", "tags": ["在仓直发", "IPS技术"], "hot": "人气商品，超500人浏览" },
+    { "id": 202, "cat": "digital", "img": "images/products/gpu_zotac.png", "cond": "95", "grade": "C", "title": "索泰 RTX 3070 8GD6 霹雳版 HA 显卡", "desc": "TDP功耗220W｜流处理器数5888", "price": 1948, "promo": "满1998减280", "tags": ["在仓直发"] },
+    { "id": 203, "cat": "digital", "img": "images/cats/monitor.png", "cond": "95", "grade": "B", "title": "AOC 27G2SP 黑色 27.0英寸", "desc": "分辨率1920*1080｜屏幕刷新率165Hz", "price": 588, "promo": "满398减50", "tags": ["在仓直发", "适合游戏电竞"] },
+    { "id": 204, "cat": "digital", "img": "images/cats/monitor.png", "cond": "9", "grade": "B", "title": "AOC 27B1H 黑色 27.0英寸", "desc": "分辨率1920*1080｜屏幕刷新率60Hz", "price": 598, "promo": "满398减50", "tags": ["在仓直发", "IPS技术"] },
+    { "id": 207, "cat": "digital", "img": "images/products/iphone17pm.png", "cond": "99", "grade": "S", "title": "iPhone 17 Pro Max 512G 星宇橙色", "desc": "箱说全｜支持以旧换新", "price": 8280, "promo": "国家贴息", "tags": ["在仓直发"] },
+    { "id": 210, "cat": "lux", "img": "images/cats/sneaker.png", "cond": "9", "grade": "A", "title": "Air Jordan 1 高帮 黑红配色 42.5码", "desc": "正品保障｜附购买凭证", "price": 1280, "promo": "满999减60", "tags": ["潮奢大牌"] }
+  ]
+}

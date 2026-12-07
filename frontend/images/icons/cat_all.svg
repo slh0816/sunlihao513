@@ -1,0 +1,14 @@
+<!-- 24001010513 孙立豪 —— 首页宫格「全部分类」入口图标（纯 SVG，无外链） -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+    <rect x="4" y="4" width="12" height="12" rx="3" fill="#fd1127"/>
+    <rect x="18" y="4" width="12" height="12" rx="3" fill="#ff7a86"/>
+    <rect x="32" y="4" width="12" height="12" rx="3" fill="#fd1127"/>
+    <rect x="4" y="18" width="12" height="12" rx="3" fill="#ff7a86"/>
+    <rect x="18" y="18" width="12" height="12" rx="3" fill="#fd1127"/>
+    <rect x="32" y="18" width="12" height="12" rx="3" fill="#ff7a86"/>
+    <rect x="4" y="32" width="12" height="12" rx="3" fill="#fd1127"/>
+    <rect x="18" y="32" width="12" height="12" rx="3" fill="#ff7a86"/>
+    <path d="M34 33.5l4.5 4.5L34 42.5" fill="none" stroke="#fd1127" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M38.5 38h5" fill="none" stroke="#fd1127" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="38.5" cy="38" r="9.5" fill="none" stroke="#fd1127" stroke-width="2.4"/>
+</svg>

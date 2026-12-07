@@ -1,0 +1,353 @@
+/* ==========================================================================
+   24001010513 孙立豪 高级网页设计I 期末项目 —— 我的页样式 mine.css
+   按真机截图 1:1 还原：头像昵称行 / 五列数据 / 购买出售 / 我的资产 /
+   金融服务 / 服务图标分页 / 精选推荐
+   ========================================================================== */
+
+/* ---------- 顶部：头像 + 昵称 + 操作 ---------- */
+.sun_me_head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 14px 14px;
+    background: var(--sun-card);
+}
+.sun_me_avatar {
+    width: 46px;
+    height: 46px;
+    object-fit: cover;
+    background: var(--sun-line);
+    border-radius: 50%;
+}
+.sun_me_nick {
+    flex: 1;
+    overflow: hidden;
+    font-size: 19px;
+    font-weight: 800;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.sun_me_ops { display: flex; align-items: center; gap: 12px; }
+.sun_me_ops .sun_iconbtn { width: 26px; height: 26px; }
+.sun_me_ops .sun_icon { width: 23px; height: 23px; }
+
+/* ---------- 五列数据（红包 / 收藏 / 足迹 / 购物车 / 订阅） ---------- */
+.sun_me_stats {
+    display: flex;
+    margin: 10px;
+    padding: 14px 0;
+    background: var(--sun-card);
+    border-radius: var(--sun-radius);
+}
+.sun_me_stat {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    font-size: 14px;
+    transition: transform .18s ease;
+}
+.sun_me_stat:active { transform: scale(.92); }
+.sun_me_stat b { color: var(--sun-sub); font-size: 14px; font-weight: 400; }
+
+/* ---------- 购买 / 出售 ---------- */
+.sun_me_orders { padding: 14px 4px 10px; }
+.sun_me_ordrow { display: flex; align-items: stretch; }
+.sun_me_ord { display: flex; flex-direction: column; }
+.sun_me_ord_buy { flex: 3; }
+.sun_me_ord_sell {
+    flex: 2;
+    border-left: 1px solid var(--sun-line);
+}
+.sun_me_ord > h2 {
+    padding-left: 12px;
+    font-size: 16px;
+    font-weight: 800;
+}
+.sun_me_ord_list { display: flex; margin-top: 14px; }
+.sun_me_ord_item {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    font-size: 12.5px;
+}
+.sun_me_ord_item i {
+    position: relative;
+    display: flex;
+    width: 34px;
+    height: 34px;
+    align-items: center;
+    justify-content: center;
+    color: var(--sun-ink);
+    background: linear-gradient(160deg, #fff2f1, #ffe3e6 60%, #fff);
+    border: 1.4px solid var(--sun-ink);
+    border-radius: 9px;
+}
+.sun_me_ord_item .sun_icon { width: 19px; height: 19px; stroke-width: 1.6; }
+.sun_me_ord_item em {
+    position: absolute;
+    top: -5px;
+    right: -3px;
+    min-width: 16px;
+    padding: 0 4px;
+    color: #fff;
+    background: var(--sun-red);
+    border-radius: 999px;
+    font-size: 10px;
+    font-style: normal;
+    line-height: 16px;
+}
+.sun_me_earn {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 14px 8px 2px;
+    padding: 11px 12px;
+    background: #f6f7f9;
+    border-radius: 10px;
+}
+html.sun_dark .sun_me_earn { background: #23262d; }
+.sun_me_earn i {
+    display: flex;
+    width: 26px;
+    height: 26px;
+    align-items: center;
+    justify-content: center;
+    color: var(--sun-red);
+    background: linear-gradient(150deg, #ffd9c9, #ffe94d);
+    border-radius: 7px;
+}
+.sun_me_earn .sun_icon { width: 16px; height: 16px; }
+.sun_me_earn strong { font-size: 14.5px; font-weight: 800; }
+.sun_me_earn span {
+    flex: 1;
+    overflow: hidden;
+    color: var(--sun-gray);
+    font-size: 13px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.sun_me_earn .sun_icon { color: var(--sun-sub); }
+.sun_me_earn > .sun_icon { width: 15px; height: 15px; }
+
+/* ---------- 我的资产 ---------- */
+.sun_me_asset { padding: 14px 12px; }
+.sun_me_asset_head { display: flex; align-items: center; gap: 9px; }
+.sun_me_asset_head h2 { font-size: 17px; font-weight: 800; }
+.sun_me_vline { width: 1px; height: 13px; background: var(--sun-line); }
+.sun_me_asset_head span {
+    flex: 1;
+    overflow: hidden;
+    color: var(--sun-gray);
+    font-size: 13.5px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.sun_me_quote { display: flex; align-items: center; gap: 11px; margin-top: 14px; }
+.sun_me_quote_img {
+    position: relative;
+    width: 56px;
+    height: 56px;
+    flex: none;
+    background: var(--sun-bg);
+    border-radius: 8px;
+}
+.sun_me_quote_img img { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; }
+.sun_me_quote_img em {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    padding: 0 5px;
+    color: #fff;
+    background: rgba(23, 24, 26, .72);
+    border-radius: 0 7px 0 8px;
+    font-size: 10px;
+    font-style: normal;
+}
+.sun_me_quote_body { flex: 1; min-width: 0; }
+.sun_me_quote_body p { display: flex; align-items: baseline; gap: 6px; }
+.sun_me_quote_body s { color: var(--sun-ink); font-size: 13px; font-weight: 600; text-decoration: none; }
+.sun_me_quote_name {
+    margin-top: 2px;
+    overflow: hidden;
+    color: var(--sun-gray);
+    font-size: 12.5px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.sun_me_quote_btn {
+    flex: none;
+    padding: 7px 16px;
+    font-size: 13.5px;
+    border: 1px solid var(--sun-line);
+    border-radius: 999px;
+    transition: border-color .2s ease, transform .2s ease;
+}
+.sun_me_quote_btn:active { border-color: var(--sun-ink); transform: scale(.95); }
+
+/* ---------- 金融服务 ---------- */
+.sun_me_fin { padding: 16px 4px 12px; }
+.sun_me_fin_list { display: flex; }
+.sun_me_fin_item {
+    position: relative;
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    font-size: 12.5px;
+}
+.sun_me_fin_item em {
+    position: absolute;
+    top: -13px;
+    left: 50%;
+    padding: 0 5px;
+    color: var(--sun-red);
+    background: #fdeceb;
+    border-radius: 7px 7px 7px 0;
+    font-size: 10px;
+    font-style: normal;
+    transform: translateX(-50%);
+    white-space: nowrap;
+}
+.sun_me_fin_v {
+    display: flex;
+    align-items: baseline;
+    color: var(--sun-ink);
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 800;
+}
+.sun_me_fin_v s { font-size: 12px; font-weight: 600; text-decoration: none; }
+.sun_me_fin_k { color: var(--sun-ink); font-size: 12.5px; }
+.sun_me_fin_item .sun_icon { width: 24px; height: 24px; stroke-width: 1.5; }
+.sun_me_bind {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin: 16px 8px 0;
+    padding: 9px 11px;
+    color: #c8863a;
+    background: #fff8ee;
+    border-radius: 8px;
+    font-size: 12.5px;
+}
+html.sun_dark .sun_me_bind { color: #d9a86c; background: #2a2318; }
+.sun_me_bind .sun_icon { width: 14px; height: 14px; color: #d9a86c; }
+.sun_me_bind span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sun_me_bind b { display: inline-flex; align-items: center; color: #b07428; font-weight: 600; }
+.sun_me_bind b .sun_icon { width: 13px; height: 13px; }
+.sun_me_bind.off { display: none; }
+
+/* ---------- 服务图标分页 ---------- */
+.sun_me_serv { padding: 16px 0 10px; }
+.sun_me_serv_pager {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+.sun_me_serv_pager::-webkit-scrollbar { display: none; }
+.sun_me_serv_page {
+    display: flex;
+    flex: none;
+    width: 100%;
+    scroll-snap-align: start;
+}
+.sun_me_serv_item {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+}
+.sun_me_serv_item i {
+    position: relative;
+    display: flex;
+    width: 30px;
+    height: 30px;
+    align-items: center;
+    justify-content: center;
+}
+.sun_me_serv_item .sun_icon { width: 25px; height: 25px; stroke-width: 1.5; }
+.sun_me_serv_item i em {
+    position: absolute;
+    top: -2px;
+    right: -4px;
+    width: 7px;
+    height: 7px;
+    background: var(--sun-red);
+    border-radius: 50%;
+}
+.sun_me_dots { display: flex; justify-content: center; gap: 5px; margin-top: 14px; }
+.sun_me_dots i {
+    width: 12px;
+    height: 3px;
+    background: #dcdfe4;
+    border-radius: 2px;
+    transition: background .25s ease;
+}
+.sun_me_dots i.on { background: var(--sun-ink); }
+
+/* ---------- 精选推荐 ---------- */
+.sun_me_rectitle {
+    margin: 18px 0 12px;
+    font-size: 19px;
+    font-weight: 800;
+    text-align: center;
+}
+
+/* ---------- 设置抽屉 ---------- */
+.sun_set_list { margin-top: 6px; }
+.sun_set_list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--sun-line);
+    font-size: 15px;
+}
+.sun_set_list li:last-child { border-bottom: 0; }
+.sun_set_list span { display: flex; align-items: center; gap: 9px; }
+.sun_set_list .sun_icon { width: 19px; height: 19px; color: var(--sun-gray); }
+.sun_set_arrow { width: 15px !important; height: 15px !important; color: var(--sun-sub); }
+.sun_sheet_note { margin-top: 14px; color: var(--sun-sub); font-size: 11.5px; text-align: center; }
+
+/* ---------- 估价弹层 ---------- */
+.sun_quote_row { padding: 12px 0 2px; }
+.sun_quote_row > label { display: block; margin-bottom: 9px; font-size: 14px; font-weight: 700; }
+.sun_quote_opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.sun_quote_opts button {
+    padding: 6px 13px;
+    color: var(--sun-gray);
+    background: #f4f5f7;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-size: 13px;
+    transition: all .2s ease;
+}
+.sun_quote_opts button.on {
+    color: var(--sun-red);
+    background: #fdeceb;
+    border-color: rgba(253, 17, 39, .4);
+    font-weight: 700;
+}
+.sun_quote_res {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin: 16px 0;
+    padding: 13px 14px;
+    background: #f4f5f7;
+    border-radius: 10px;
+    font-size: 13px;
+}
+.sun_quote_res s { color: var(--sun-sub); font-size: 11.5px; text-decoration: none; }

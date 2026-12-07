@@ -1,0 +1,429 @@
+{
+  "banner": {
+    "img": "images/store/staff_manager.png",
+    "text": "一物一验 · 正品保障 · 7天无理由"
+  },
+  "side": [
+    { "id": "pick", "name": "精选" },
+    { "id": "brand", "name": "品牌" },
+    { "id": "phone", "name": "手机" },
+    { "id": "pad", "name": "平板" },
+    { "id": "notebook", "name": "笔记本" },
+    { "id": "watch", "name": "手表" },
+    { "id": "earphone", "name": "耳机" },
+    { "id": "appliance", "name": "家电" },
+    { "id": "office", "name": "电脑办公" },
+    { "id": "game", "name": "游戏娱乐" },
+    { "id": "av", "name": "数码影音" },
+    { "id": "camera", "name": "摄影摄像" },
+    { "id": "book", "name": "图书" },
+    { "id": "goldwatch", "name": "腕表" },
+    { "id": "bag", "name": "包袋" },
+    { "id": "jewel", "name": "饰品" }
+  ],
+  "groups": {
+    "pick": [
+      {
+        "title": "售卖",
+        "items": [
+          { "name": "闪电回收", "img": "images/cats/recycle_digital.png", "link": "publish.html" },
+          { "name": "平台寄卖", "img": "images/cats/consignment.png", "link": "publish.html" }
+        ]
+      },
+      {
+        "title": "热卖",
+        "items": [
+          { "name": "iPhone 17 Pro Max", "img": "images/cats/phone_orange.png", "link": "detail.html?id=207" },
+          { "name": "华为 Mate80", "img": "images/cats/phone_navy.png", "link": "detail.html?id=205" },
+          { "name": "小米 17 Pro", "img": "images/cats/phone_green.png", "link": "detail.html?id=207" },
+          { "name": "红米 K50", "img": "images/cats/phone_purple.png", "link": "detail.html?id=205" },
+          { "name": "iPad 8 (2020) 10.2", "img": "images/cats/pad_gray.png", "link": "detail.html?id=203" },
+          { "name": "20年13寸 Air (M1)", "img": "images/cats/laptop_silver.png", "link": "detail.html?id=209" },
+          { "name": "Apple Watch", "img": "images/cats/watch_sq_black.png", "link": "detail.html?id=205" },
+          { "name": "华为 FreeBuds 3", "img": "images/cats/buds_white_case.png", "link": "detail.html?id=208" },
+          { "name": "卡西欧 CASIO", "img": "images/cats/watch_round_steel.png", "link": "detail.html?id=212" },
+          { "name": "乐器", "img": "images/cats/guitar.png", "link": "detail.html?id=218" },
+          { "name": "摄影", "img": "images/cats/camera_mirrorless.png", "link": "detail.html?id=206" },
+          { "name": "戴森 dyson", "img": "images/cats/vacuum_stick.png", "link": "detail.html?id=215" },
+          { "name": "SKG", "img": "images/cats/watch_rect_silver.png", "link": "search.html?kw=skg" }
+        ]
+      },
+      {
+        "title": "潮奢大牌",
+        "items": [
+          { "name": "腕表", "img": "images/cats/gold_watch.png", "link": "detail.html?id=212" },
+          { "name": "单肩包", "img": "images/cats/blue_bag.png", "link": "detail.html?id=213" },
+          { "name": "项链", "img": "images/cats/pearl_necklace.png", "link": "detail.html?id=214" },
+          { "name": "羽绒服", "img": "images/cats/puffer_jacket.png", "link": "detail.html?id=219" },
+          { "name": "卫衣", "img": "images/cats/hoodie.png", "link": "detail.html?id=220" },
+          { "name": "运动鞋", "img": "images/cats/sneaker_bw.png", "link": "detail.html?id=210" }
+        ]
+      }
+    ],
+    "brand": [
+      {
+        "title": "手机数码",
+        "items": [
+          { "name": "苹果", "type": "brand", "logo": "Apple", "fs": 11, "bg": "#f2f3f5", "fg": "#1d1d1f", "link": "search.html?kw=apple" },
+          { "name": "华为", "type": "brand", "logo": "HUAWEI", "fs": 10, "bg": "#fdf0f0", "fg": "#c1121f", "link": "search.html?kw=华为" },
+          { "name": "小米", "type": "brand", "logo": "小米", "fs": 15, "bg": "#ff6900", "fg": "#ffffff", "link": "search.html?kw=小米" },
+          { "name": "荣耀", "type": "brand", "logo": "HONOR", "fs": 10, "bg": "#eaf2ff", "fg": "#1b6ef5", "link": "search.html?kw=荣耀" },
+          { "name": "VIVO", "type": "brand", "logo": "vivo", "fs": 13, "bg": "#415fff", "fg": "#ffffff", "link": "search.html?kw=vivo" },
+          { "name": "OPPO", "type": "brand", "logo": "OPPO", "fs": 11, "bg": "#0f8a4d", "fg": "#ffffff", "link": "search.html?kw=oppo" },
+          { "name": "一加", "type": "brand", "logo": "1+", "fs": 17, "bg": "#eb0028", "fg": "#ffffff", "link": "search.html?kw=一加" },
+          { "name": "三星", "type": "brand", "logo": "SAMSUNG", "fs": 9, "bg": "#0b3a86", "fg": "#ffffff", "link": "search.html?kw=三星" },
+          { "name": "佳能", "type": "brand", "logo": "Canon", "fs": 11, "bg": "#d0021b", "fg": "#ffffff", "link": "search.html?kw=佳能" }
+        ]
+      },
+      {
+        "title": "品牌家电",
+        "items": [
+          { "name": "小米", "type": "brand", "logo": "小米", "fs": 15, "bg": "#ff6900", "fg": "#ffffff", "link": "search.html?kw=小米家电" },
+          { "name": "米家", "type": "brand", "logo": "米家", "fs": 15, "bg": "#ff8a00", "fg": "#ffffff", "link": "search.html?kw=米家" },
+          { "name": "康佳", "type": "brand", "logo": "KONKA", "fs": 10, "bg": "#0b57a4", "fg": "#ffffff", "link": "search.html?kw=康佳" },
+          { "name": "创维", "type": "brand", "logo": "创维", "fs": 15, "bg": "#0057b8", "fg": "#ffffff", "link": "search.html?kw=创维" },
+          { "name": "海尔", "type": "brand", "logo": "Haier", "fs": 11, "bg": "#0066b3", "fg": "#ffffff", "link": "search.html?kw=海尔" },
+          { "name": "小天鹅", "type": "brand", "logo": "小天鹅", "fs": 13, "bg": "#0f7ec4", "fg": "#ffffff", "link": "search.html?kw=小天鹅" },
+          { "name": "dyson", "type": "brand", "logo": "dyson", "fs": 12, "bg": "#17181a", "fg": "#ffffff", "link": "search.html?kw=戴森" },
+          { "name": "SKG", "type": "brand", "logo": "SKG", "fs": 13, "bg": "#c9a06a", "fg": "#ffffff", "link": "search.html?kw=skg" }
+        ]
+      }
+    ],
+    "phone": [
+      {
+        "title": "旗舰热销",
+        "items": [
+          { "name": "iPhone 17 Pro Max", "img": "images/cats/phone_orange.png", "link": "detail.html?id=207" },
+          { "name": "iPhone 17 Pro", "img": "images/cats/phone_titanium.png", "link": "detail.html?id=207" },
+          { "name": "小米 17 Pro Max", "img": "images/cats/phone_green.png", "link": "search.html?kw=小米17" },
+          { "name": "华为 Mate80", "img": "images/cats/phone_navy.png", "link": "search.html?kw=华为mate80" },
+          { "name": "vivo X300 Pro", "img": "images/cats/phone_purple.png", "link": "search.html?kw=vivo x300" },
+          { "name": "OPPO Find X9 Pro", "img": "images/cats/phone_gold_pair.png", "link": "search.html?kw=find x9" },
+          { "name": "一加 15", "img": "images/cats/phone_apple.png", "link": "search.html?kw=一加15" },
+          { "name": "华为 Pura", "img": "images/cats/phone_purple.png", "link": "search.html?kw=华为pura" },
+          { "name": "vivo iQOO", "img": "images/cats/phone_green.png", "link": "search.html?kw=iqoo" },
+          { "name": "vivo iQOO Neo 10 Pro", "img": "images/cats/phone_navy.png", "link": "search.html?kw=iqoo neo10" },
+          { "name": "vivo iQOO Z10 Turbo", "img": "images/cats/phone_orange.png", "link": "search.html?kw=iqoo z10" },
+          { "name": "华为 Mate X6", "img": "images/cats/phone_titanium.png", "link": "search.html?kw=mate x6" }
+        ]
+      },
+      {
+        "title": "游戏畅玩",
+        "items": [
+          { "name": "iPhone 16 Pro Max", "img": "images/cats/phone_navy.png", "link": "search.html?kw=iphone 16 pro max" },
+          { "name": "iPhone 16 Pro", "img": "images/cats/phone_titanium.png", "link": "search.html?kw=iphone 16 pro" },
+          { "name": "红米 K80", "img": "images/cats/phone_green.png", "link": "search.html?kw=红米k80" },
+          { "name": "iQOO 13", "img": "images/cats/phone_orange.png", "link": "search.html?kw=iqoo 13" },
+          { "name": "一加 Ace 5", "img": "images/cats/phone_gold_pair.png", "link": "search.html?kw=ace5" },
+          { "name": "真我 GT7 Pro", "img": "images/cats/phone_purple.png", "link": "search.html?kw=gt7" }
+        ]
+      }
+    ],
+    "pad": [
+      {
+        "title": "安卓平板",
+        "items": [
+          { "name": "荣耀平板", "img": "images/cats/pad_purple.png", "link": "search.html?kw=荣耀平板" },
+          { "name": "小米平板", "img": "images/cats/pad_gray.png", "link": "search.html?kw=小米平板" },
+          { "name": "VIVO平板", "img": "images/cats/pad_purple.png", "link": "search.html?kw=vivo平板" },
+          { "name": "oppo平板", "img": "images/cats/pad_gray.png", "link": "search.html?kw=oppo平板" }
+        ]
+      },
+      {
+        "title": "高端旗舰",
+        "items": [
+          { "name": "iPad Air5", "img": "images/cats/tablet.png", "link": "search.html?kw=ipad air5" },
+          { "name": "iPad Pro 22款", "img": "images/cats/pad_gray.png", "link": "search.html?kw=ipad pro 2022" },
+          { "name": "iPad Pro 21款", "img": "images/cats/tablet.png", "link": "search.html?kw=ipad pro 2021" },
+          { "name": "iPad mini6", "img": "images/cats/pad_purple.png", "link": "search.html?kw=ipad mini6" },
+          { "name": "iPad 10", "img": "images/cats/pad_gray.png", "link": "search.html?kw=ipad 10" }
+        ]
+      },
+      {
+        "title": "学习办公",
+        "items": [
+          { "name": "MatePad", "img": "images/cats/tablet.png", "link": "search.html?kw=matepad" },
+          { "name": "vivo iQOO Pad", "img": "images/cats/pad_purple.png", "link": "search.html?kw=iqoo pad" },
+          { "name": "联想 小新平板", "img": "images/cats/pad_gray.png", "link": "search.html?kw=小新平板" },
+          { "name": "儿童学习平板", "img": "images/cats/pad_kid.png", "link": "search.html?kw=学习机" }
+        ]
+      }
+    ],
+    "notebook": [
+      {
+        "title": "热销品牌",
+        "items": [
+          { "name": "神舟", "img": "images/cats/laptop_red_hex.png", "link": "search.html?kw=神舟" },
+          { "name": "机械革命", "img": "images/cats/laptop_nebula.png", "link": "search.html?kw=机械革命" },
+          { "name": "荣耀", "img": "images/cats/laptop_silver.png", "link": "search.html?kw=荣耀笔记本" },
+          { "name": "联想", "img": "images/cats/laptop_dragon.png", "link": "search.html?kw=联想" },
+          { "name": "华硕", "img": "images/cats/laptop_tiger.png", "link": "search.html?kw=华硕" },
+          { "name": "惠普", "img": "images/cats/laptop_lion.png", "link": "search.html?kw=惠普" }
+        ]
+      },
+      {
+        "title": "游戏本",
+        "items": [
+          { "name": "拯救者 R9000P 21", "img": "images/cats/laptop_dragon.png", "link": "search.html?kw=r9000p" },
+          { "name": "拯救者 Y9000P 22", "img": "images/cats/laptop_tiger.png", "link": "search.html?kw=y9000p" },
+          { "name": "拯救者 Y7000P", "img": "images/cats/laptop_lion.png", "link": "detail.html?id=209" },
+          { "name": "华硕 天选 3", "img": "images/cats/laptop_anime_teal.png", "link": "search.html?kw=天选3" },
+          { "name": "华硕 天选 4", "img": "images/cats/laptop_anime_white.png", "link": "search.html?kw=天选4" },
+          { "name": "华硕 天选 2", "img": "images/cats/laptop_anime_teal.png", "link": "search.html?kw=天选2" },
+          { "name": "机械革命 极光 Pro", "img": "images/cats/laptop_nebula.png", "link": "search.html?kw=极光pro" },
+          { "name": "机械革命 极光 X", "img": "images/cats/laptop_red_hex.png", "link": "search.html?kw=极光x" },
+          { "name": "机械革命 蛟龙 16Pro", "img": "images/cats/laptop_dragon.png", "link": "search.html?kw=蛟龙16pro" },
+          { "name": "Redmi G 2022", "img": "images/cats/laptop_silver.png", "link": "search.html?kw=redmi g" },
+          { "name": "七彩虹 将星 X15", "img": "images/cats/laptop_tiger.png", "link": "search.html?kw=将星x15" }
+        ]
+      }
+    ],
+    "watch": [
+      {
+        "title": "智能手表",
+        "items": [
+          { "name": "苹果手表 S10", "img": "images/cats/watch_sq_black.png", "link": "search.html?kw=苹果手表s10" },
+          { "name": "华为 WATCH GT 5", "img": "images/cats/watch_round_steel.png", "link": "search.html?kw=watch gt5" },
+          { "name": "华为 WATCH 4 Pro", "img": "images/cats/watch_round_blue.png", "link": "search.html?kw=watch 4 pro" },
+          { "name": "OPPO Watch X2", "img": "images/cats/watch_sq_black.png", "link": "search.html?kw=oppo watch x2" },
+          { "name": "小米手表 S3", "img": "images/cats/watch_round_beige.png", "link": "search.html?kw=小米手表s3" },
+          { "name": "苹果手表 Ultra 2", "img": "images/cats/watch_ultra_orange.png", "link": "search.html?kw=ultra 2" }
+        ]
+      },
+      {
+        "title": "运动手表",
+        "items": [
+          { "name": "Apple Watch", "img": "images/cats/watch_sq_black.png", "link": "detail.html?id=205" },
+          { "name": "华为 WATCH 2", "img": "images/cats/watch_round_steel.png", "link": "search.html?kw=华为watch2" },
+          { "name": "OPPO Watch 2", "img": "images/cats/watch_sport_ring.png", "link": "search.html?kw=oppo watch2" },
+          { "name": "小米手表", "img": "images/cats/watch_round_beige.png", "link": "search.html?kw=小米手表" },
+          { "name": "荣耀 WatchMagic", "img": "images/cats/watch_round_blue.png", "link": "search.html?kw=荣耀手表" },
+          { "name": "Redmi Watch 2", "img": "images/cats/watch_sport_ring.png", "link": "search.html?kw=redmi watch" }
+        ]
+      }
+    ],
+    "earphone": [
+      {
+        "title": "降噪耳机",
+        "items": [
+          { "name": "华为 FreeBuds 3", "img": "images/cats/buds_white_case.png", "link": "detail.html?id=208" },
+          { "name": "Apple AirPods Pro", "img": "images/cats/buds_white_case.png", "link": "search.html?kw=airpods pro" },
+          { "name": "华为 FreeBuds", "img": "images/cats/buds_gray_case.png", "link": "search.html?kw=freebuds" },
+          { "name": "华为 FreeBuds 4", "img": "images/cats/buds_blue_case.png", "link": "search.html?kw=freebuds 4" },
+          { "name": "Beats Studio Buds", "img": "images/cats/buds_square_case.png", "link": "search.html?kw=beats buds" },
+          { "name": "Beats Studio 3", "img": "images/cats/hp_black_fold.png", "link": "search.html?kw=beats studio3" }
+        ]
+      },
+      {
+        "title": "音乐耳机",
+        "items": [
+          { "name": "华为 FreeLace", "img": "images/cats/neck_black.png", "link": "search.html?kw=freelace" },
+          { "name": "Apple AirPods 二代", "img": "images/cats/buds_white_case.png", "link": "search.html?kw=airpods 2" },
+          { "name": "Beats FLEX", "img": "images/cats/buds_gray_case.png", "link": "search.html?kw=beats flex" },
+          { "name": "索尼 WF-1000X", "img": "images/cats/buds_blue_case.png", "link": "search.html?kw=wf-1000x" },
+          { "name": "Beats Solo3 Wireless", "img": "images/cats/hp_cream.png", "link": "search.html?kw=solo3" },
+          { "name": "Apple AirPods 三代", "img": "images/cats/buds_square_case.png", "link": "search.html?kw=airpods 3" }
+        ]
+      }
+    ],
+    "appliance": [
+      {
+        "title": "厨房电器",
+        "items": [
+          { "name": "空气炸锅", "img": "images/cats/air_fryer.png", "link": "search.html?kw=空气炸锅" },
+          { "name": "电磁炉", "img": "images/cats/induction_cooker.png", "link": "search.html?kw=电磁炉" },
+          { "name": "电煮锅", "img": "images/cats/cook_pot_pink.png", "link": "search.html?kw=电煮锅" },
+          { "name": "烤箱", "img": "images/cats/oven_pink.png", "link": "search.html?kw=烤箱" },
+          { "name": "养生壶", "img": "images/cats/tea_kettle.png", "link": "search.html?kw=养生壶" },
+          { "name": "破壁机", "img": "images/cats/blender.png", "link": "search.html?kw=破壁机" }
+        ]
+      },
+      {
+        "title": "生活电器",
+        "items": [
+          { "name": "吸尘器", "img": "images/cats/vacuum_stick.png", "link": "search.html?kw=吸尘器" },
+          { "name": "扫地机器人", "img": "images/cats/robot_vacuum.png", "link": "search.html?kw=扫地机器人" },
+          { "name": "电风扇", "img": "images/cats/desk_fan.png", "link": "search.html?kw=电风扇" },
+          { "name": "加湿器", "img": "images/cats/humidifier.png", "link": "search.html?kw=加湿器" },
+          { "name": "空气净化器", "img": "images/cats/air_purifier.png", "link": "search.html?kw=空气净化器" },
+          { "name": "除螨仪", "img": "images/cats/mite_remover.png", "link": "search.html?kw=除螨仪" }
+        ]
+      }
+    ],
+    "office": [
+      {
+        "title": "电脑配件",
+        "items": [
+          { "name": "索泰 RTX 3070", "img": "images/cats/gpu.png", "link": "detail.html?id=202" },
+          { "name": "技嘉 RTX 4070 Ti", "img": "images/cats/gpu.png", "link": "detail.html?id=208" },
+          { "name": "AOC 显示器", "img": "images/cats/monitor.png", "link": "detail.html?id=201" },
+          { "name": "机械键盘", "img": "images/cats/keyboard.png", "link": "search.html?kw=机械键盘" },
+          { "name": "装机主机", "img": "images/cats/pc_case_rgb.png", "link": "search.html?kw=装机" },
+          { "name": "双屏笔记本", "img": "images/cats/dual_screen.png", "link": "detail.html?id=209" }
+        ]
+      },
+      {
+        "title": "办公装备",
+        "items": [
+          { "name": "MacBook Pro 14", "img": "images/cats/laptop_silver.png", "link": "search.html?kw=macbook pro" },
+          { "name": "ThinkPad X1", "img": "images/cats/laptop_lion.png", "link": "search.html?kw=thinkpad" },
+          { "name": "27寸高刷屏", "img": "images/cats/monitor.png", "link": "search.html?kw=显示器" },
+          { "name": "无线键鼠", "img": "images/cats/keyboard.png", "link": "search.html?kw=键鼠" }
+        ]
+      }
+    ],
+    "game": [
+      {
+        "title": "掌机娱乐",
+        "items": [
+          { "name": "任天堂", "img": "images/cats/switch_neon.png", "link": "search.html?kw=switch" },
+          { "name": "索尼", "img": "images/cats/ps5_white.png", "link": "search.html?kw=ps5" },
+          { "name": "微软", "img": "images/cats/xbox_white.png", "link": "search.html?kw=xbox" },
+          { "name": "VR", "img": "images/cats/vr_headset.png", "link": "search.html?kw=vr眼镜" }
+        ]
+      },
+      {
+        "title": "游戏周边",
+        "items": [
+          { "name": "任天堂 游戏卡", "img": "images/cats/gamecase_red.png", "link": "search.html?kw=switch游戏卡" },
+          { "name": "索尼游戏卡", "img": "images/cats/gamecase_blue.png", "link": "search.html?kw=ps5游戏盘" },
+          { "name": "游戏手柄", "img": "images/cats/pad_black.png", "link": "search.html?kw=游戏手柄" },
+          { "name": "街机摇杆", "img": "images/cats/arcade_stick.png", "link": "search.html?kw=摇杆" },
+          { "name": "游戏账号", "img": "images/cats/pop_toy.png", "link": "search.html?kw=游戏账号" }
+        ]
+      }
+    ],
+    "av": [
+      {
+        "title": "影音设备",
+        "items": [
+          { "name": "蓝牙音箱", "img": "images/cats/speaker_white.png", "link": "search.html?kw=蓝牙音箱" },
+          { "name": "Hi-Fi 音响", "img": "images/cats/hp_cream.png", "link": "search.html?kw=音响" },
+          { "name": "智能投影仪", "img": "images/cats/monitor.png", "link": "search.html?kw=投影仪" }
+        ]
+      },
+      {
+        "title": "教育数码",
+        "items": [
+          { "name": "学习机", "img": "images/cats/pad_kid.png", "link": "search.html?kw=学习机" },
+          { "name": "词典笔", "img": "images/cats/keyboard.png", "link": "search.html?kw=词典笔" },
+          { "name": "早教故事机", "img": "images/cats/pop_toy.png", "link": "search.html?kw=早教机" },
+          { "name": "听力耳机", "img": "images/cats/buds_blue_case.png", "link": "search.html?kw=听力耳机" }
+        ]
+      }
+    ],
+    "camera": [
+      {
+        "title": "微单相机",
+        "items": [
+          { "name": "单电/微单机", "img": "images/cats/camera_mirrorless.png", "link": "search.html?kw=微单" },
+          { "name": "单电/微单", "img": "images/cats/camera.png", "link": "search.html?kw=单电相机" },
+          { "name": "索尼微单 A6400", "img": "images/cats/camera_mirrorless.png", "link": "search.html?kw=索尼微单" },
+          { "name": "佳能微单", "img": "images/cats/camera.png", "link": "search.html?kw=佳能微单" }
+        ]
+      },
+      {
+        "title": "数码相机",
+        "items": [
+          { "name": "CCD 相机", "img": "images/cats/camera_compact.png", "link": "search.html?kw=ccd相机" },
+          { "name": "卡片相机", "img": "images/cats/camera_compact.png", "link": "search.html?kw=卡片机" },
+          { "name": "运动相机", "img": "images/cats/camera.png", "link": "search.html?kw=大疆 osmoaction6" },
+          { "name": "拍立得", "img": "images/cats/camera.png", "link": "search.html?kw=拍立得" }
+        ]
+      },
+      {
+        "title": "相机镜头",
+        "items": [
+          { "name": "相机镜头", "img": "images/cats/camera_lens.png", "link": "search.html?kw=镜头" },
+          { "name": "长焦镜头", "img": "images/products/telephoto_lens.png", "link": "detail.html?id=206" }
+        ]
+      }
+    ],
+    "book": [
+      {
+        "title": "热销分类",
+        "items": [
+          { "name": "儿童文学", "type": "book", "bg": "#3f7fbf", "link": "search.html?kw=儿童文学" },
+          { "name": "精装绘本", "type": "book", "bg": "#e0803a", "link": "search.html?kw=绘本" },
+          { "name": "亲子教育", "type": "book", "bg": "#4ba98a", "link": "search.html?kw=亲子教育" },
+          { "name": "近现代小说", "type": "book", "bg": "#8b5cb0", "link": "search.html?kw=近现代小说" },
+          { "name": "推理悬疑", "type": "book", "bg": "#2f3a4a", "link": "search.html?kw=推理悬疑" },
+          { "name": "科幻小说", "type": "book", "bg": "#1f6f8b", "link": "search.html?kw=科幻小说" }
+        ]
+      },
+      {
+        "title": "文学作品",
+        "items": [
+          { "name": "名家随笔", "type": "book", "bg": "#b0574f", "link": "search.html?kw=名家随笔" },
+          { "name": "传记", "type": "book", "bg": "#6b7f3a", "link": "search.html?kw=传记" },
+          { "name": "外国文学", "type": "book", "bg": "#39466b", "link": "search.html?kw=外国文学" },
+          { "name": "现代诗歌", "type": "book", "bg": "#c2708f", "link": "search.html?kw=现代诗歌" },
+          { "name": "古代诗词", "type": "book", "bg": "#8a6a3f", "link": "search.html?kw=古代诗词" }
+        ]
+      }
+    ],
+    "goldwatch": [
+      {
+        "title": "女士腕表",
+        "items": [
+          { "name": "卡地亚 蓝气球", "img": "images/cats/watch_round_beige.png", "link": "search.html?kw=卡地亚" },
+          { "name": "DW 经典黑", "img": "images/cats/watch_classic_black.png", "link": "search.html?kw=dw手表" },
+          { "name": "西铁城 光动能", "img": "images/cats/watch_gold_green.png", "link": "search.html?kw=西铁城" },
+          { "name": "阿玛尼 满天星", "img": "images/cats/watch_rect_silver.png", "link": "search.html?kw=阿玛尼手表" }
+        ]
+      },
+      {
+        "title": "男士腕表",
+        "items": [
+          { "name": "劳力士 间金绿圈", "img": "images/cats/gold_watch.png", "link": "detail.html?id=212" },
+          { "name": "劳力士 水鬼", "img": "images/cats/watch_round_blue.png", "link": "search.html?kw=劳力士" },
+          { "name": "欧米茄 海马", "img": "images/cats/watch_classic_black.png", "link": "search.html?kw=欧米茄" },
+          { "name": "万国 葡萄牙人", "img": "images/cats/watch_rect_silver.png", "link": "search.html?kw=万国" },
+          { "name": "天梭 力洛克", "img": "images/cats/watch_round_steel.png", "link": "search.html?kw=天梭" },
+          { "name": "浪琴 名匠", "img": "images/cats/watch_gold_green.png", "link": "search.html?kw=浪琴" }
+        ]
+      }
+    ],
+    "bag": [
+      {
+        "title": "女士包袋",
+        "items": [
+          { "name": "LV 枕头包", "img": "images/cats/lv_bag.png", "link": "detail.html?id=211" },
+          { "name": "Prada 单肩包", "img": "images/cats/blue_bag.png", "link": "detail.html?id=213" },
+          { "name": "香奈儿 口盖包", "img": "images/cats/lv_bag.png", "link": "search.html?kw=香奈儿包" },
+          { "name": "Gucci 托特包", "img": "images/cats/blue_bag.png", "link": "search.html?kw=gucci" },
+          { "name": "包袋百元捡漏", "img": "images/cats/lv_bag.png", "link": "search.html?kw=包袋" },
+          { "name": "1折大牌包", "img": "images/cats/blue_bag.png", "link": "search.html?kw=大牌包" }
+        ]
+      },
+      {
+        "title": "钱包·卡包",
+        "items": [
+          { "name": "长款钱包", "img": "images/cats/lv_bag.png", "link": "search.html?kw=钱包" },
+          { "name": "短款卡包", "img": "images/cats/blue_bag.png", "link": "search.html?kw=卡包" },
+          { "name": "信封包", "img": "images/cats/lv_bag.png", "link": "search.html?kw=信封包" }
+        ]
+      }
+    ],
+    "jewel": [
+      {
+        "title": "黄金",
+        "items": [
+          { "name": "投资金条", "img": "images/cats/gold_bar.png", "link": "publish.html" },
+          { "name": "黄金手镯", "img": "images/cats/gold_bar.png", "link": "search.html?kw=黄金手镯" },
+          { "name": "黄金吊坠", "img": "images/cats/gold_bar.png", "link": "search.html?kw=黄金吊坠" },
+          { "name": "黄金戒指", "img": "images/cats/gold_bar.png", "link": "search.html?kw=黄金戒指" }
+        ]
+      },
+      {
+        "title": "时尚饰品",
+        "items": [
+          { "name": "珍珠项链", "img": "images/cats/pearl_necklace.png", "link": "detail.html?id=214" },
+          { "name": "翡翠手链", "img": "images/cats/pearl_necklace.png", "link": "search.html?kw=翡翠" },
+          { "name": "银饰手镯", "img": "images/cats/gold_bar.png", "link": "search.html?kw=银手镯" },
+          { "name": "名表配件", "img": "images/cats/gold_watch.png", "link": "search.html?kw=表带" }
+        ]
+      }
+    ]
+  }
+}

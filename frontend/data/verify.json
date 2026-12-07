@@ -1,0 +1,39 @@
+{
+  "hero": {
+    "title": "官方验",
+    "slogan": "一物一验 · 验成色 · 验功能 · 验真假",
+    "desc": "每件商品入库后由质检工程师逐项检测，出具专属验机报告，成色与功能以报告为准。",
+    "img": "images/store/store_ganjingzi.png"
+  },
+  "flow": [
+    { "no": "01", "name": "入库登记", "desc": "一物一码，绑定唯一质检编号" },
+    { "no": "02", "name": "专业质检", "desc": "外观、功能、真伪三大维度逐项检测" },
+    { "no": "03", "name": "实拍上架", "desc": "仓库真实拍摄，所见即所得" },
+    { "no": "04", "name": "在仓直发", "desc": "成交后由转转仓直接发出" }
+  ],
+  "checks": [
+    { "cat": "手机数码", "count": 58, "items": ["屏幕显示", "触摸采样", "面容/指纹", "电池健康", "主板维修史", "外壳成色"] },
+    { "cat": "电脑办公", "count": 42, "items": ["烤机测试", "屏幕坏点", "键盘按键", "接口通断", "电池循环", "硬盘通电"] },
+    { "cat": "奢品包袋", "count": 36, "items": ["五金氧化", "内里清洁", "走线工艺", "皮质气味", "编码核对", "附件齐全"] }
+  ],
+  "report": {
+    "code": "ZZ-YJ-2400101051",
+    "goods": { "id": 205, "img": "images/products/iphone14pm.png", "cond": "95", "grade": "S", "title": "iPhone 14 Pro Max 256G 暗紫色 国行", "desc": "电池健康92%｜支持面容ID", "price": 4280, "promo": "官方验机补贴200", "tags": ["在仓直发", "一年质保"] },
+    "rows": [
+      { "k": "成色等级", "v": "95新", "note": "边框细微使用痕迹" },
+      { "k": "功能检测", "v": "58 项全部通过", "note": "面容识别、无线充正常" },
+      { "k": "真伪鉴定", "v": "正品", "note": "序列号与官方备案一致" },
+      { "k": "电池健康", "v": "92%", "note": "循环 318 次" },
+      { "k": "维修史", "v": "无拆无修", "note": "防拆标签完好" },
+      { "k": "附件", "v": "箱说全", "note": "含原装数据线" }
+    ]
+  },
+  "goods": [
+    { "id": 201, "cat": "digital", "img": "images/products/monitor_aoc.png", "cond": "9", "grade": "B", "title": "AOC 24G2 黑红色 23.8英寸", "desc": "分辨率1920*1080｜屏幕刷新率144Hz", "price": 598, "promo": "满398减50", "tags": ["在仓直发", "IPS技术"] },
+    { "id": 202, "cat": "digital", "img": "images/products/gpu_zotac.png", "cond": "95", "grade": "C", "title": "索泰 RTX 3070 8GD6 霹雳版 HA 显卡", "desc": "TDP功耗220W｜流处理器数5888", "price": 1948, "promo": "满1998减280", "tags": ["在仓直发"] },
+    { "id": 211, "cat": "lux", "img": "images/cats/lv_bag.png", "cond": "95", "grade": "S", "title": "LV 老花 枕头包 PM 全配", "desc": "附鉴定证书｜五金无明显磨损", "price": 6980, "promo": "满5000减200", "tags": ["一物一验", "7天无理由"] },
+    { "id": 212, "cat": "lux", "img": "images/cats/gold_watch.png", "cond": "9", "grade": "A", "title": "劳力士 间金绿圈 自动机械 41mm", "desc": "表扣年份2019｜走时精准", "price": 96800, "promo": "官方验补贴500", "tags": ["一物一验"] },
+    { "id": 207, "cat": "digital", "img": "images/products/iphone17pm.png", "cond": "99", "grade": "S", "title": "iPhone 17 Pro Max 512G 星宇橙色", "desc": "箱说全｜支持以旧换新", "price": 8280, "promo": "国家贴息", "tags": ["在仓直发"] },
+    { "id": 210, "cat": "lux", "img": "images/cats/sneaker.png", "cond": "9", "grade": "A", "title": "Air Jordan 1 高帮 黑红配色 42.5码", "desc": "正品保障｜附购买凭证", "price": 1280, "promo": "满999减60", "tags": ["一物一验"] }
+  ]
+}

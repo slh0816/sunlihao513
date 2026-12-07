@@ -1,0 +1,410 @@
+/* ==========================================================================
+   24001010513 孙立豪 高级网页设计I 期末项目 —— 登录/注册页样式 auth.css
+   ========================================================================== */
+
+.sun_auth_app {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    max-width: 480px;
+    margin: 0 auto;
+    background: var(--sun-bg);
+    box-shadow: 0 0 26px rgba(15, 22, 32, .10);
+    position: relative;
+}
+
+/* 左上角返回首页按钮 */
+.sun_auth_back {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    z-index: 10;
+    display: flex;
+    width: 38px;
+    height: 38px;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, .22);
+    border-radius: 50%;
+    backdrop-filter: blur(8px);
+    color: #fff;
+    transition: background .2s ease, transform .2s ease;
+}
+.sun_auth_back:hover { background: rgba(255, 255, 255, .35); }
+.sun_auth_back:active { transform: scale(.92); }
+.sun_auth_back .sun_icon { width: 20px; height: 20px; }
+
+/* 顶部 Logo 区域 */
+.sun_auth_logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 60px 24px 32px;
+    background: linear-gradient(180deg, var(--sun-red) 0%, var(--sun-red-deep) 100%);
+    color: #fff;
+}
+
+.sun_auth_logo_icon {
+    display: flex;
+    width: 72px;
+    height: 72px;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, .2);
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    margin-bottom: 16px;
+}
+
+.sun_auth_logo_icon .sun_icon {
+    width: 38px;
+    height: 38px;
+    stroke-width: 2.2;
+}
+
+.sun_auth_logo h1 {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.sun_auth_logo p {
+    font-size: 14px;
+    opacity: .85;
+}
+
+/* 表单区域 */
+.sun_auth_form {
+    flex: 1;
+    padding: 32px 24px 24px;
+}
+
+.sun_auth_tabs {
+    display: flex;
+    gap: 32px;
+    margin-bottom: 28px;
+    border-bottom: 1px solid var(--sun-line);
+}
+
+.sun_auth_tab {
+    padding: 8px 0;
+    color: var(--sun-sub);
+    font-size: 16px;
+    font-weight: 500;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: color .2s ease, border-color .2s ease;
+}
+
+.sun_auth_tab.on {
+    color: var(--sun-ink);
+    font-weight: 700;
+    border-bottom-color: var(--sun-red);
+}
+
+/* 输入框组 */
+.sun_auth_field {
+    position: relative;
+    margin-bottom: 18px;
+}
+
+.sun_auth_field .sun_auth_icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--sun-sub);
+    pointer-events: none;
+}
+
+.sun_auth_field .sun_auth_icon .sun_icon {
+    width: 20px;
+    height: 20px;
+}
+
+.sun_auth_field input {
+    width: 100%;
+    padding: 14px 44px 14px 44px;
+    font-size: 15px;
+    background: var(--sun-card);
+    border: 1.5px solid var(--sun-line);
+    border-radius: 12px;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.sun_auth_field input:focus {
+    border-color: var(--sun-red);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(253, 17, 39, .1);
+}
+
+.sun_auth_field input::placeholder {
+    color: var(--sun-sub);
+}
+
+.sun_auth_toggle_pwd {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    display: flex;
+    width: 32px;
+    height: 32px;
+    align-items: center;
+    justify-content: center;
+    color: var(--sun-sub);
+    transform: translateY(-50%);
+}
+
+.sun_auth_toggle_pwd .sun_icon {
+    width: 20px;
+    height: 20px;
+}
+
+/* 验证码输入 */
+.sun_auth_code_row {
+    display: flex;
+    gap: 10px;
+}
+
+.sun_auth_code_row .sun_auth_field {
+    flex: 1;
+}
+
+.sun_auth_code_btn {
+    flex: none;
+    padding: 0 16px;
+    color: var(--sun-red);
+    font-size: 13px;
+    font-weight: 600;
+    background: rgba(253, 17, 39, .08);
+    border: 1px solid rgba(253, 17, 39, .25);
+    border-radius: 12px;
+    white-space: nowrap;
+    transition: opacity .2s ease;
+}
+
+.sun_auth_code_btn:disabled {
+    color: var(--sun-sub);
+    background: var(--sun-line);
+    border-color: transparent;
+    cursor: not-allowed;
+}
+
+/* 记住密码 / 忘记密码 */
+.sun_auth_row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    margin-top: 4px;
+}
+
+.sun_auth_remember {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--sun-gray);
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.sun_auth_remember input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--sun-red);
+}
+
+.sun_auth_forget {
+    color: var(--sun-red);
+    font-size: 13px;
+}
+
+/* 主按钮 */
+.sun_auth_submit {
+    width: 100%;
+    padding: 15px 0;
+    color: #fff;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    background: linear-gradient(135deg, var(--sun-red) 0%, var(--sun-red-deep) 100%);
+    border-radius: 999px;
+    box-shadow: 0 6px 20px rgba(253, 17, 39, .35);
+    transition: transform .2s ease, opacity .2s ease;
+}
+
+.sun_auth_submit:active {
+    opacity: .9;
+    transform: scale(.98);
+}
+
+/* 分割线 */
+.sun_auth_divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 28px 0 20px;
+    color: var(--sun-sub);
+    font-size: 12px;
+}
+
+.sun_auth_divider::before,
+.sun_auth_divider::after {
+    flex: 1;
+    height: 1px;
+    background: var(--sun-line);
+    content: "";
+}
+
+/* 第三方登录 */
+.sun_auth_third {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+}
+
+.sun_auth_third_btn {
+    display: flex;
+    width: 52px;
+    height: 52px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    color: var(--sun-gray);
+    background: var(--sun-card);
+    border: 1px solid var(--sun-line);
+    border-radius: 50%;
+    transition: transform .2s ease;
+}
+
+.sun_auth_third_btn:active {
+    transform: scale(.9);
+}
+
+.sun_auth_third_btn .sun_icon {
+    width: 26px;
+    height: 26px;
+}
+
+.sun_auth_third_btn span {
+    font-size: 10px;
+}
+
+/* 底部链接 */
+.sun_auth_footer {
+    padding: 16px 24px 32px;
+    text-align: center;
+    color: var(--sun-sub);
+    font-size: 13px;
+}
+
+.sun_auth_footer a {
+    color: var(--sun-red);
+    font-weight: 600;
+}
+
+/* 协议勾选 */
+.sun_auth_agree {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 20px 0;
+    color: var(--sun-sub);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.sun_auth_agree input[type="checkbox"] {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    margin-top: 2px;
+    accent-color: var(--sun-red);
+}
+
+.sun_auth_agree a {
+    color: var(--sun-red);
+}
+
+/* 注册页头像上传 */
+.sun_auth_avatar_upload {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.sun_auth_avatar_preview {
+    position: relative;
+    display: flex;
+    width: 80px;
+    height: 80px;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: var(--sun-line);
+    border: 2px dashed var(--sun-sub);
+    border-radius: 50%;
+    margin-bottom: 8px;
+}
+
+.sun_auth_avatar_preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.sun_auth_avatar_preview .sun_icon {
+    width: 28px;
+    height: 28px;
+    color: var(--sun-sub);
+}
+
+.sun_auth_avatar_preview input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.sun_auth_avatar_tip {
+    color: var(--sun-sub);
+    font-size: 12px;
+}
+
+/* 密码强度 */
+.sun_auth_pwd_strength {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+    padding-left: 2px;
+}
+
+.sun_auth_pwd_strength i {
+    flex: 1;
+    height: 4px;
+    background: var(--sun-line);
+    border-radius: 2px;
+    transition: background .25s ease;
+}
+
+.sun_auth_pwd_strength.s1 i:nth-child(1) { background: #ff4d4f; }
+.sun_auth_pwd_strength.s2 i:nth-child(-n+2) { background: #faad14; }
+.sun_auth_pwd_strength.s3 i:nth-child(-n+3) { background: #52c41a; }
+
+/* 深色模式适配 */
+html.sun_dark .sun_auth_logo {
+    background: linear-gradient(180deg, var(--sun-red-deep) 0%, #990a1e 100%);
+}
+
+html.sun_dark .sun_auth_field input {
+    background: var(--sun-card);
+    border-color: var(--sun-line);
+}
+
+html.sun_dark .sun_auth_third_btn {
+    background: var(--sun-card);
+    border-color: var(--sun-line);
+}
