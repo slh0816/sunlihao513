@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<!-- 24001010513 孙立豪 高级网页设计I 期末项目：转转APP —— 商品内容页 -->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="转转APP商品详情页 1:1 还原，实拍图集与官方验报告 - 24001010513 孙立豪">
+    <title>转转二手 · 商品详情 | 24001010513 孙立豪</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/detail.css">
+</head>
+<body>
+<div class="sun_app sun_page_dt">
+
+    <!-- 悬浮顶栏：返回 + 库存提示 + 微信/租/更多 -->
+    <header class="sun_dt_top" id="sunDtTop">
+        <a class="sun_iconbtn sun_round" href="sun.html" aria-label="返回"><svg class="sun_icon"><use href="#i-back"/></svg></a>
+        <span class="sun_stock" id="sunStock"></span>
+        <span class="sun_dt_ops">
+            <a class="sun_round sun_round_green" href="#" aria-label="微信联系"><svg class="sun_icon"><use href="#i-wechat"/></svg></a>
+            <a class="sun_round" href="#" aria-label="租"><b>租</b></a>
+            <a class="sun_round" href="#" aria-label="更多"><b>···</b></a>
+        </span>
+    </header>
+
+    <!-- 效果①：实拍图集横向轮播（指针拖拽 + 索引「实拍 1/6」） -->
+    <section class="sun_gallery" id="sunGallery" aria-label="商品实拍图集">
+        <div class="sun_gal_track" id="sunGalTrack"></div>
+        <span class="sun_gal_index" id="sunGalIndex">实拍 1/1</span>
+    </section>
+
+    <main class="sun_dt_body">
+        <!-- 价格与优惠 -->
+        <section class="sun_dt_price">
+            <div class="sun_price_row">
+                <span class="sun_price sun_price_lg" id="sunPrice">0</span>
+                <s class="sun_final" id="sunFinalLabel">到手价</s>
+                <span class="sun_price_old" id="sunOldPrice"></span>
+                <svg class="sun_icon sun_help"><use href="#i-help"/></svg>
+            </div>
+            <div class="sun_promo_row"><label>已享受：</label><span id="sunEnjoyed"></span></div>
+            <div class="sun_promo_row"><label>可再享：</label><span id="sunExtra"></span><svg class="sun_icon sun_arrow"><use href="#i-chevron"/></svg></div>
+        </section>
+
+        <!-- 标题 + 卖点标签 -->
+        <section class="sun_dt_title">
+            <h1 id="sunTitle"></h1>
+            <div class="sun_goods_tags" id="sunChips"></div>
+        </section>
+
+        <!-- 官方验通栏 -->
+        <a class="sun_dt_verify" href="verify.html" id="sunVerify"></a>
+
+        <!-- 参数四列 -->
+        <section class="sun_dt_rows">
+            <div class="sun_dt_row" id="sunParams"></div>
+            <div class="sun_dt_row" id="sunService"></div>
+            <div class="sun_dt_row" id="sunDelivery"></div>
+        </section>
+
+        <!-- 效果②：质检报告折叠面板 -->
+        <section class="sun_card sun_dt_report">
+            <button class="sun_rep_head" id="sunRepHead" type="button">
+                <span>官方质检报告（36 项）</span><svg class="sun_icon"><use href="#i-chevron-d"/></svg>
+            </button>
+            <div class="sun_rep_body" id="sunRepBody"></div>
+        </section>
+
+        <!-- 效果③：卖家卡片 + 关注 -->
+        <section class="sun_seller" id="sunSeller"></section>
+
+        <!-- 效果④：精选推荐懒加载 -->
+        <h2 class="sun_dt_sub">精选推荐</h2>
+        <div class="sun_goods_list" id="sunRecommend"></div>
+    </main>
+
+    <!-- 底部操作栏：客服 / 加购物车 / 收藏 / 领券购买 -->
+    <footer class="sun_dt_bar">
+        <a class="sun_bar_act" href="#" id="sunService2"><svg class="sun_icon"><use href="#i-headset"/></svg><span>客服</span></a>
+        <button class="sun_bar_act" id="sunAddCart" type="button"><svg class="sun_icon"><use href="#i-cart-add"/></svg><span>加购物车</span></button>
+        <button class="sun_bar_act" id="sunFav" type="button"><svg class="sun_icon"><use href="#i-star"/></svg><span>收藏</span></button>
+        <button class="sun_btn sun_btn_block sun_buy" id="sunBuy" type="button">领券购买</button>
+    </footer>
+</div>
+
+<!-- 效果⑤：领券弹层 -->
+<div class="sun_mask" id="sunCouponMask">
+    <div class="sun_sheet">
+        <h3>领券购买</h3>
+        <p class="sun_sheet_sub">领取后下单自动抵扣，有效期至 10 月 20 日</p>
+        <ul class="sun_coupon_list" id="sunCouponList"></ul>
+        <button class="sun_btn sun_btn_block" id="sunCouponOk" type="button">立即使用并下单</button>
+        <button class="sun_sheet_close" id="sunCouponClose" type="button" aria-label="关闭"><svg class="sun_icon"><use href="#i-close"/></svg></button>
+    </div>
+</div>
+
+<div class="sun_toast" id="sunToast" role="status"></div>
+
+<script src="js/api.js"></script>
+<script src="js/fallback.js"></script>
+<script src="js/base.js"></script>
+<script src="js/detail.js"></script>
+</body>
+</html>

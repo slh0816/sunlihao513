@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!-- 24001010513 孙立豪 高级网页设计I 期末项目：转转APP —— 想买清单（购物车）页（自选页面） -->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="转转APP想买清单页 - 24001010513 孙立豪">
+    <title>转转二手 · 想买清单 | 24001010513 孙立豪</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/sub.css">
+</head>
+<body>
+<div class="sun_app sun_page_no_tab">
+
+    <header class="sun_navbar">
+        <a class="sun_iconbtn" href="sun.html" aria-label="返回首页"><svg class="sun_icon"><use href="#i-back"/></svg></a>
+        <h1 class="sun_navbar_title">想买清单</h1>
+        <button class="sun_cart_mgr" type="button" id="sunCartMgr">管理</button>
+    </header>
+
+    <p class="sun_cart_tip" id="sunCartTip"></p>
+
+    <!-- 效果⑥：清单内可领的优惠券 -->
+    <div class="sun_cart_coupons" id="sunCartCoupons"></div>
+
+    <!-- 列表由 cart.js 通过 fetch 渲染 -->
+    <main id="sunCartList">
+        <p class="sun_loading_row">加载中…</p>
+    </main>
+
+    <!-- 为你推荐 -->
+    <section class="sun_cart_rec" id="sunCartRecWrap" hidden>
+        <h3>为你推荐</h3>
+        <div class="sun_goods_list" id="sunCartRec"></div>
+    </section>
+
+    <!-- 底部结算栏：效果②勾选合计 / 效果③管理态批量删除 -->
+    <div class="sun_cart_bottom" id="sunCartBar" hidden>
+        <label class="sun_cart_check" id="sunCartAllWrap">
+            <i><svg class="sun_icon"><use href="#i-check"/></svg></i>
+        </label>
+        <span class="sun_cart_alltxt" id="sunCartAllTxt">全选</span>
+        <div class="sun_cart_total">
+            <s id="sunCartCount">共 0 件</s>
+            <p>合计 <b class="sun_price sun_price_md" id="sunCartTotal">0</b></p>
+        </div>
+        <button class="sun_btn" type="button" id="sunCartPay">领券结算</button>
+        <button class="sun_btn sun_btn_plain" type="button" id="sunCartDelBtn" hidden>删除</button>
+    </div>
+</div>
+
+<div class="sun_toast" id="sunToast" role="status"></div>
+
+<script src="js/api.js"></script>
+<script src="js/fallback.js"></script>
+<script src="js/base.js"></script>
+<script src="js/cart.js"></script>
+</body>
+</html>

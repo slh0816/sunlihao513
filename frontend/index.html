@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<!--
+  姓名：孙立豪 | 学号：24001010513 |
+  时间：2026-12-07 | 大模型：Trae
+  项目入口导航门户：canvas 粒子背景动画 + 全部页面链接导航
+-->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="转转二手交易平台模仿项目 - 项目导航门户 - 24001010513 孙立豪">
+    <title>项目导航 · 转转二手 | 24001010513 孙立豪</title>
+    <style>
+        /* ========== 全局设计令牌 ========== */
+        :root {
+            --slh_bg: #0b1020;
+            --slh_bg2: #111a33;
+            --slh_card: rgba(255, 255, 255, 0.06);
+            --slh_card_hl: rgba(255, 255, 255, 0.12);
+            --slh_line: rgba(255, 255, 255, 0.14);
+            --slh_txt: #eef2ff;
+            --slh_sub: #9fb0d0;
+            --slh_main: #38e07b;
+            --slh_main2: #00c853;
+            --slh_gold: #ffd166;
+            --slh_r: 16px;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { height: 100%; }
+        body {
+            font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+            background: linear-gradient(160deg, var(--slh_bg) 0%, var(--slh_bg2) 100%);
+            color: var(--slh_txt);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        /* canvas 粒子背景层 */
+        #slhCanvas {
+            position: fixed; inset: 0;
+            width: 100%; height: 100%;
+            z-index: 0; display: block;
+        }
+        .slh_wrap {
+            position: relative; z-index: 1;
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 48px 24px 64px;
+        }
+
+        /* ========== 头部卡片 ========== */
+        .slh_hero {
+            background: var(--slh_card);
+            border: 1px solid var(--slh_line);
+            border-radius: 24px;
+            padding: 40px 36px;
+            backdrop-filter: blur(12px);
+            text-align: center;
+            box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+            animation: slhRise .7s ease both;
+        }
+        .slh_badge {
+            display: inline-block;
+            font-size: 13px; letter-spacing: 2px;
+            color: var(--slh_main);
+            border: 1px solid rgba(56, 224, 123, .45);
+            background: rgba(56, 224, 123, .1);
+            padding: 6px 16px; border-radius: 999px;
+            margin-bottom: 18px;
+        }
+        .slh_hero h1 {
+            font-size: clamp(26px, 4.5vw, 42px);
+            letter-spacing: 1px;
+            background: linear-gradient(90deg, #fff 20%, var(--slh_main) 60%, var(--slh_gold));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .slh_hero p.slh_slogan {
+            margin-top: 10px;
+            color: var(--slh_sub);
+            font-size: 15px;
+        }
+        .slh_meta {
+            display: flex; flex-wrap: wrap; justify-content: center;
+            gap: 12px; margin-top: 26px;
+        }
+        .slh_meta_item {
+            background: rgba(255, 255, 255, .07);
+            border: 1px solid var(--slh_line);
+            border-radius: 12px;
+            padding: 10px 18px;
+            font-size: 14px;
+        }
+        .slh_meta_item b { color: var(--slh_gold); margin-left: 6px; font-weight: 600; }
+        .slh_chips { margin-top: 22px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+        .slh_chip {
+            font-size: 13px; padding: 6px 14px; border-radius: 999px;
+            border: 1px solid var(--slh_line); color: var(--slh_sub);
+        }
+        .slh_chip.slh_on { color: #06281a; background: var(--slh_main); border-color: var(--slh_main); font-weight: 700; }
+
+        /* ========== 区块标题 ========== */
+        .slh_sec_title {
+            margin: 44px 0 18px;
+            display: flex; align-items: center; gap: 12px;
+        }
+        .slh_sec_title::before {
+            content: ""; width: 6px; height: 20px; border-radius: 3px;
+            background: linear-gradient(180deg, var(--slh_main), var(--slh_gold));
+        }
+        .slh_sec_title h2 { font-size: 20px; }
+        .slh_sec_title span { color: var(--slh_sub); font-size: 13px; }
+
+        /* ========== 页面链接卡片网格 ========== */
+        .slh_grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+            gap: 16px;
+        }
+        .slh_card {
+            display: flex; flex-direction: column; gap: 8px;
+            background: var(--slh_card);
+            border: 1px solid var(--slh_line);
+            border-radius: var(--slh_r);
+            padding: 20px;
+            text-decoration: none; color: var(--slh_txt);
+            transition: transform .25s ease, background .25s ease, border-color .25s ease, box-shadow .25s ease;
+            animation: slhRise .7s ease both;
+        }
+        .slh_card:nth-child(2) { animation-delay: .06s; }
+        .slh_card:nth-child(3) { animation-delay: .12s; }
+        .slh_card:nth-child(4) { animation-delay: .18s; }
+        .slh_card:nth-child(5) { animation-delay: .24s; }
+        .slh_card:hover {
+            transform: translateY(-6px);
+            background: var(--slh_card_hl);
+            border-color: rgba(56, 224, 123, .55);
+            box-shadow: 0 14px 34px rgba(0, 200, 83, .18);
+        }
+        .slh_card_top { display: flex; align-items: center; justify-content: space-between; }
+        .slh_card_icon {
+            width: 42px; height: 42px; border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 20px;
+            background: linear-gradient(135deg, rgba(56,224,123,.25), rgba(255,209,102,.2));
+        }
+        .slh_card_tag {
+            font-size: 11px; color: var(--slh_gold);
+            border: 1px solid rgba(255, 209, 102, .4);
+            padding: 2px 8px; border-radius: 999px;
+        }
+        .slh_card h3 { font-size: 16px; }
+        .slh_card p { font-size: 13px; color: var(--slh_sub); line-height: 1.6; }
+        .slh_card b.slh_go { margin-top: 6px; font-size: 13px; color: var(--slh_main); }
+
+        /* ========== 底部 ========== */
+        .slh_footer {
+            margin-top: 52px; text-align: center;
+            color: var(--slh_sub); font-size: 13px; line-height: 2;
+        }
+        .slh_footer b { color: var(--slh_txt); }
+
+        @keyframes slhRise {
+            from { opacity: 0; transform: translateY(18px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        @media (max-width: 560px) {
+            .slh_wrap { padding: 28px 14px 48px; }
+            .slh_hero { padding: 28px 18px; }
+        }
+    </style>
+</head>
+<body>
+<canvas id="slhCanvas"></canvas>
+
+<div class="slh_wrap">
+
+    <!-- ========== 头部：课程与个人信息 ========== -->
+    <header class="slh_hero">
+        <span class="slh_badge">高级网页设计 I · 期末项目</span>
+        <h1>转转二手交易平台 · 模仿与设计</h1>
+        <p class="slh_slogan">ZHUANZHUAN · 手机 APP 1:1 还原 · 原生 HTML / CSS / JavaScript 零框架</p>
+
+        <div class="slh_meta">
+            <div class="slh_meta_item">姓名<b>孙立豪</b></div>
+            <div class="slh_meta_item">学号<b>24001010513</b></div>
+            <div class="slh_meta_item">班级<b>计算机 24005</b></div>
+        </div>
+        <div class="slh_chips">
+            <span class="slh_chip slh_on">项目类别：模仿</span>
+            <span class="slh_chip">页面总数：14</span>
+            <span class="slh_chip">技术栈：HTML + CSS + JS + Node.js + MySQL</span>
+        </div>
+    </header>
+
+    <!-- ========== 主体：页面链接导航 ========== -->
+    <section aria-label="真机页面导航">
+        <div class="slh_sec_title">
+            <h2>真机核心页面</h2>
+            <span>底部主导航与转转 APP 一致：官方验 / 服务 / 卖闲置 / 收藏 / 我的</span>
+        </div>
+        <nav class="slh_grid" id="slhPageGrid"></nav>
+    </section>
+
+    <footer class="slh_footer">
+        <p>姓名 <b>孙立豪</b> ｜ 学号 <b>24001010513</b> ｜ 班级 <b>计算机 24005</b></p>
+        <p>项目名称：<b>转转二手交易平台模仿与设计</b> ｜ 项目类别：<b>模仿</b></p>
+        <p>© 2026 高级网页设计 I 期末项目 · 全部页面仅作课程学习用途</p>
+    </footer>
+</div>
+
+<script>
+/*
+  姓名：孙立豪 | 学号：24001010513 |
+  时间：2026-12-07 | 大模型：Trae
+  ① canvas 粒子连线背景动画  ② 页面链接数据驱动渲染
+*/
+(function () {
+    'use strict';
+
+    /* ---------- ① 页面导航数据（完成的全部 html 页面） ---------- */
+    var slhPages = [
+        { href: 'sun.html',      icon: '🏠', tag: '一级', title: '网站首页',   desc: '搜索栏 / 频道宫格 / 回收卡片 / 瀑布流双列商品 Feed' },
+        { href: 'verify.html',   icon: '✅', tag: '一级', title: '官方验',     desc: '质检清单切换、验机报告、流程时间轴滚动进度' },
+        { href: 'service.html',  icon: '🛠️', tag: '一级', title: '服务',       desc: '门店 / 售后 / 上门服务，scroll-spy 锚点高亮' },
+        { href: 'publish.html',  icon: '📦', tag: '一级', title: '卖闲置',     desc: '多种卖法、回收 banner、品类点选与实时估价' },
+        { href: 'favorite.html', icon: '⭐', tag: '一级', title: '收藏 / 足迹', desc: '三 Tab 滑块指示器、管理模式批量删除' },
+        { href: 'mine.html',     icon: '👤', tag: '一级', title: '我的',       desc: '个人中心、数字滚动动画、设置与深色模式' },
+        { href: 'category.html',  icon: '🗂️', tag: '二级', title: '栏目分类',   desc: '16 个一级分类 / 196 个子类，品牌与书封渲染' },
+        { href: 'search.html',   icon: '🔍', tag: '二级', title: '搜索',       desc: '搜索历史、热门榜、搜索建议防抖' },
+        { href: 'detail.html',    icon: '📄', tag: '三级', title: '商品详情',   desc: '图集轮播、成色参数折叠、领券底部弹层' },
+        { href: 'post.html',     icon: '✍️', tag: '自选', title: '我要卖',     desc: '发布表单、图片预览、定价建议、草稿自动保存' },
+        { href: 'cart.html',     icon: '🛒', tag: '自选', title: '想买清单',   desc: '购物车左滑删除、批量管理、合计金额滚动' },
+        { href: 'admin.html',    icon: '🖥️', tag: '必做', title: '后台管理',   desc: '统计数字滚动、Canvas 图表、商品上下架管理' },
+        { href: 'login.html',   icon: '🔐', tag: '必做', title: '登录',       desc: '账号密码登录、表单校验、登录态写入 localStorage' },
+        { href: 'register.html',icon: '📝', tag: '必做', title: '注册',       desc: '新用户注册、手机验证码模拟、一致性校验' }
+    ];
+
+    var slhGrid = document.getElementById('slhPageGrid');
+    slhPages.forEach(function (p) {
+        var a = document.createElement('a');
+        a.className = 'slh_card';
+        a.href = p.href;
+        a.innerHTML =
+            '<div class="slh_card_top">' +
+                '<span class="slh_card_icon">' + p.icon + '</span>' +
+                '<span class="slh_card_tag">' + p.tag + '</span>' +
+            '</div>' +
+            '<h3>' + p.title + '</h3>' +
+            '<p>' + p.desc + '</p>' +
+            '<b class="slh_go">进入页面 →</b>';
+        slhGrid.appendChild(a);
+    });
+
+    /* ---------- ② canvas 粒子连线背景动画 ---------- */
+    var canvas = document.getElementById('slhCanvas');
+    var ctx = canvas.getContext('2d');
+    var W, H, points = [];
+    var COLORS = ['56,224,123', '255,209,102', '120,170,255'];
+
+    function resize() {
+        W = canvas.width = window.innerWidth;
+        H = canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    // 根据屏幕面积决定粒子数量（30~90）
+    var count = Math.min(90, Math.max(30, Math.floor(W * H / 18000)));
+    for (var i = 0; i < count; i++) {
+        points.push({
+            x: Math.random() * W,
+            y: Math.random() * H,
+            vx: (Math.random() - 0.5) * 0.5,
+            vy: (Math.random() - 0.5) * 0.5,
+            r: Math.random() * 2 + 1.2,
+            c: COLORS[i % COLORS.length]
+        });
+    }
+
+    var mouse = { x: -9999, y: -9999 };
+    window.addEventListener('mousemove', function (e) {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+    });
+
+    function tick() {
+        ctx.clearRect(0, 0, W, H);
+
+        for (var i = 0; i < points.length; i++) {
+            var p = points[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            if (p.x < 0 || p.x > W) p.vx *= -1;
+            if (p.y < 0 || p.y > H) p.vy *= -1;
+
+            // 鼠标轻推
+            var dx = p.x - mouse.x, dy = p.y - mouse.y;
+            var d2 = dx * dx + dy * dy;
+            if (d2 < 12100) {
+                var d = Math.sqrt(d2) || 1;
+                p.x += (dx / d) * 0.6;
+                p.y += (dy / d) * 0.6;
+            }
+
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(' + p.c + ',0.85)';
+            ctx.fill();
+        }
+
+        // 邻近粒子连线
+        for (var a = 0; a < points.length; a++) {
+            for (var b = a + 1; b < points.length; b++) {
+                var pa = points[a], pb = points[b];
+                var lx = pa.x - pb.x, ly = pa.y - pb.y;
+                var dist = lx * lx + ly * ly;
+                if (dist < 12100) { // 110px
+                    var alpha = (1 - dist / 12100) * 0.35;
+                    ctx.beginPath();
+                    ctx.moveTo(pa.x, pa.y);
+                    ctx.lineTo(pb.x, pb.y);
+                    ctx.strokeStyle = 'rgba(160,190,255,' + alpha.toFixed(3) + ')';
+                    ctx.lineWidth = 1;
+                    ctx.stroke();
+                }
+            }
+        }
+        requestAnimationFrame(tick);
+    }
+    tick();
+
+    console.log('[slh] 导航门户加载完成，共 ' + slhPages.length + ' 个页面入口');
+})();
+</script>
+</body>
+</html>

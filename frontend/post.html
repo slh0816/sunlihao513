@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<!-- 24001010513 孙立豪 高级网页设计I 期末项目：转转APP —— 我要卖（发布/寄卖表单页） -->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="转转APP我要卖表单页 - 24001010513 孙立豪">
+    <title>转转二手 · 我要卖 | 24001010513 孙立豪</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/post.css">
+</head>
+<body data-tab="sell">
+<div class="sun_app sun_page">
+
+    <header class="sun_navbar">
+        <a class="sun_iconbtn" href="publish.html" aria-label="返回卖闲置"><svg class="sun_icon"><use href="#i-back"/></svg></a>
+        <h1 class="sun_navbar_title" id="sunPostTitle">我要卖</h1>
+        <span class="sun_navbar_gap"></span>
+    </header>
+
+    <form class="sun_post" id="sunPostForm" autocomplete="off">
+
+        <!-- 效果①：图片上传即时预览（FileReader → base64），最多 4 张 -->
+        <section class="sun_post_card">
+            <h3>宝贝图片<em id="sunPicNum">0/4</em></h3>
+            <div class="sun_upload" id="sunUpload">
+                <label class="sun_upload_add">
+                    <svg class="sun_icon"><use href="#i-camera"/></svg>
+                    <span>添加图片</span>
+                    <input type="file" id="sunFileInput" accept="image/*" multiple hidden>
+                </label>
+            </div>
+            <p class="sun_post_tip">实拍图更易出，建议包含正面、背面、配件细节</p>
+        </section>
+
+        <!-- 效果②：分类点选 -->
+        <section class="sun_post_card">
+            <h3>宝贝分类</h3>
+            <div class="sun_post_cats" id="sunPostCats"></div>
+        </section>
+
+        <!-- 效果③：标题实时字数 效果④：价格建议 -->
+        <section class="sun_post_card">
+            <div class="sun_post_field">
+                <label for="sunPostTitleInput">宝贝标题</label>
+                <input id="sunPostTitleInput" maxlength="30" placeholder="例：iPhone 14 Pro 256G 暗紫色 国行">
+                <span class="sun_post_counter"><b id="sunTitleLen">0</b>/30</span>
+            </div>
+            <div class="sun_post_field">
+                <label for="sunPostPrice">出售价格（元）</label>
+                <input id="sunPostPrice" type="number" min="1" placeholder="0">
+                <p class="sun_post_advice" id="sunAdvice"></p>
+            </div>
+            <div class="sun_post_field">
+                <label for="sunPostDesc">宝贝描述</label>
+                <textarea id="sunPostDesc" rows="4" placeholder="描述成色、入手渠道、转手原因，买家更放心…"></textarea>
+            </div>
+        </section>
+
+        <!-- 效果⑥：草稿自动保存 -->
+        <section class="sun_post_card sun_post_draft">
+            <span>草稿已自动保存在本地<em id="sunDraftTip"></em></span>
+            <button type="button" id="sunDraftClear">清空</button>
+        </section>
+
+        <div class="sun_post_submit">
+            <!-- 效果⑤：表单校验 + 提交跳转 -->
+            <button class="sun_btn sun_btn_block" type="submit" id="sunPostSubmit">立即发布</button>
+        </div>
+    </form>
+</div>
+
+<nav class="sun_tabbar" aria-label="底部导航">
+    <a class="sun_tab" data-tab="verify" href="verify.html"><svg class="sun_icon"><use href="#i-verify"/></svg><span>官方验</span></a>
+    <a class="sun_tab" data-tab="service" href="service.html"><svg class="sun_icon"><use href="#i-service"/></svg><span>服务</span></a>
+    <a class="sun_tab sun_tab_sell" data-tab="sell" href="publish.html" aria-label="卖闲置"><span class="sun_sell_btn"><svg class="sun_icon"><use href="#i-plus"/></svg></span><b>卖闲置</b><i class="sun_zhuan">ZHUAN</i></a>
+    <a class="sun_tab" data-tab="favorite" href="favorite.html"><svg class="sun_icon"><use href="#i-fav"/></svg><span>收藏</span></a>
+    <a class="sun_tab" data-tab="mine" href="mine.html"><svg class="sun_icon"><use href="#i-me"/></svg><span>我的</span></a>
+</nav>
+
+<div class="sun_toast" id="sunToast" role="status"></div>
+
+<script src="js/api.js"></script>
+<script src="js/fallback.js"></script>
+<script src="js/base.js"></script>
+<script src="js/post.js"></script>
+</body>
+</html>

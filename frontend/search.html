@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<!-- 24001010513 孙立豪 高级网页设计I 期末项目：转转APP —— 搜索页（1:1 还原真机搜索页） -->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="转转APP搜索页 1:1 还原，历史搜索与品类榜单 - 24001010513 孙立豪">
+    <title>转转二手 · 搜索 | 24001010513 孙立豪</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/sub.css">
+</head>
+<body>
+<div class="sun_app sun_page_no_tab">
+
+    <!-- 顶部：搜索范围下拉 + 输入框 + 取消 -->
+    <header class="sun_sbar">
+        <div class="sun_scope" id="sunScope" tabindex="0">
+            <span id="sunScopeTxt">买二手</span>
+            <svg class="sun_icon"><use href="#i-chevron-d"/></svg>
+            <ul class="sun_scope_menu" id="sunScopeMenu"></ul>
+        </div>
+        <label class="sun_sinput">
+            <input id="sunQ" type="search" autocomplete="off" placeholder="索泰 显卡">
+        </label>
+        <button class="sun_scancel" id="sunCancel" type="button">取消</button>
+    </header>
+
+    <!-- 搜索发现面板 -->
+    <main class="sun_suggest" id="sunPanel">
+        <section class="sun_sblock">
+            <div class="sun_sblock_head">
+                <h2>历史搜索</h2>
+                <button class="sun_iconbtn" id="sunClearHis" type="button" aria-label="清空历史"><svg class="sun_icon"><use href="#i-trash"/></svg></button>
+            </div>
+            <div class="sun_words" id="sunHistory"></div>
+        </section>
+
+        <section class="sun_sblock">
+            <h2 class="sun_sblock_title">推荐搜索</h2>
+            <div class="sun_words sun_words_2" id="sunRecommend"></div>
+        </section>
+
+        <div id="sunBoards"></div>
+    </main>
+
+    <!-- 搜索结果 -->
+    <section class="sun_result" id="sunResult" hidden>
+        <div class="sun_result_head" id="sunResultHead"></div>
+        <div class="sun_goods_list" id="sunResultList"></div>
+    </section>
+</div>
+
+<div class="sun_toast" id="sunToast" role="status"></div>
+
+<script src="js/api.js"></script>
+<script src="js/fallback.js"></script>
+<script src="js/base.js"></script>
+<script src="js/search.js"></script>
+</body>
+</html>

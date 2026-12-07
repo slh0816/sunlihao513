@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<!-- 24001010513 孙立豪 高级网页设计I 期末项目：转转APP 模仿与设计 —— 首页（一级页面，1:1 还原真机首页） -->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="转转APP二手交易平台首页 1:1 还原 - 24001010513 孙立豪">
+    <title>转转二手 · 首页 | 24001010513 孙立豪</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/index.css">
+</head>
+<body data-tab="reco">
+<div class="sun_app sun_page">
+
+    <!-- 顶部：搜索框（热词轮播）+ 消息入口 -->
+    <header class="sun_home_head">
+        <a class="sun_searchbar" href="search.html">
+            <svg class="sun_icon"><use href="#i-search"/></svg>
+            <span class="sun_kw_box"><b id="sunHotWord" class="sun_kw">格力 电风扇</b></span>
+            <span class="sun_kw_split"></span>
+            <span class="sun_kw_txt">搜索</span>
+        </a>
+        <a class="sun_head_msg" href="#" aria-label="消息">
+            <svg class="sun_icon"><use href="#i-msg"/></svg><i class="sun_dot"></i>
+        </a>
+    </header>
+
+    <!-- 一级频道：彩色 3D 图标 + 文字，选中带短下划线 -->
+    <nav class="sun_channel" id="sunChannel" role="tablist" aria-label="首页频道"></nav>
+
+    <!-- 分类宫格：两行六列横向滚动 -->
+    <section class="sun_cats" id="sunCats" aria-label="分类宫格"></section>
+
+    <!-- 转转回收卡片 -->
+    <section class="sun_recycle" id="sunRecycle" aria-label="转转回收"></section>
+
+    <!-- 双列瀑布流（商品卡 + 广告卡混排）+ 效果①：懒加载  效果②：上滑自动加载更多 -->
+    <main class="sun_waterfall" id="sunFeed"></main>
+    <div class="sun_feed_more" id="sunFeedMore">上拉加载更多</div>
+    <button class="sun_load_more" id="sunLoadMore" type="button">加载更多</button>
+
+    <!-- 底部标签导航（真机 5 项） -->
+    <nav class="sun_tabbar" aria-label="底部导航">
+        <a class="sun_tab" data-tab="verify" href="verify.html"><svg class="sun_icon"><use href="#i-verify"/></svg><span>官方验</span></a>
+        <a class="sun_tab" data-tab="service" href="service.html"><svg class="sun_icon"><use href="#i-service"/></svg><span>服务</span></a>
+        <a class="sun_tab sun_tab_sell" data-tab="sell" href="publish.html" aria-label="卖闲置"><span class="sun_sell_btn"><svg class="sun_icon"><use href="#i-plus"/></svg></span><b>卖闲置</b><i class="sun_zhuan">ZHUAN</i></a>
+        <a class="sun_tab" data-tab="favorite" href="favorite.html"><svg class="sun_icon"><use href="#i-fav"/></svg><span>收藏</span></a>
+        <a class="sun_tab" data-tab="mine" href="mine.html"><svg class="sun_icon"><use href="#i-me"/></svg><span>我的</span></a>
+    </nav>
+</div>
+
+<!-- AI 助手悬浮气泡（真机右下角，可拖拽吸边） -->
+<a class="sun_ai" id="sunAi" href="#" aria-label="AI助手"><i></i><span>AI助手</span></a>
+
+<!-- 效果③：返回顶部 -->
+<button class="sun_top" id="sunTop" type="button" aria-label="返回顶部"><svg class="sun_icon"><use href="#i-top"/></svg></button>
+<div class="sun_toast" id="sunToast" role="status"></div>
+
+<script src="js/api.js"></script>
+<script src="js/fallback.js"></script>
+<script src="js/base.js"></script>
+<script src="js/index.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<!-- 24001010513 孙立豪 —— 视口兼容性测试页（报告截图用，非交付页面） -->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>视口测试 · 转转APP | 24001010513 孙立豪</title>
+    <style>
+        body { margin: 0; padding: 16px; background: #dfe3e8; font: 13px/1.6 "Microsoft YaHei", sans-serif; }
+        h1 { margin: 0 0 4px; font-size: 18px; }
+        p.tip { margin: 0 0 14px; color: #555; }
+        .cell { width: max-content; margin-bottom: 14px; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 10px rgba(0, 0, 0, .12); }
+        .cell b { display: block; padding: 6px 10px; background: #1c1f24; color: #fff; font-size: 12px; }
+        iframe { display: block; border: 0; height: 430px; background: #f6f7f9; }
+    </style>
+</head>
+<body>
+    <h1>转转APP · 多视口兼容性测试</h1>
+    <p class="tip">24001010513 孙立豪 ｜ 首页在 320 / 375 / 480 视口宽度下的渲染效果（Microsoft Edge / Chrome 内核）</p>
+    <div class="cell"><b>视口 320px（小屏手机）—— 商品双列流、宫格自适应正常</b><iframe src="../index.html" width="320"></iframe></div>
+    <div class="cell"><b>视口 375px（iPhone 常用宽度）—— 布局无横向溢出</b><iframe src="../index.html" width="375"></iframe></div>
+    <div class="cell"><b>视口 480px（大屏手机）—— 内容居中、间距按比例放大</b><iframe src="../index.html" width="480"></iframe></div>
+</body>
+</html>

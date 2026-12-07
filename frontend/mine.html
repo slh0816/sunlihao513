@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<!-- 24001010513 孙立豪 高级网页设计I 期末项目：转转APP 模仿与设计 —— 我的（一级页面，真机 1:1 还原） -->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="转转APP我的页面模仿与设计 - 24001010513 孙立豪">
+    <title>转转二手 · 我的 | 24001010513 孙立豪</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/mine.css">
+</head>
+<body data-tab="mine">
+<div class="sun_app sun_page">
+
+    <!-- 顶部：头像 + 昵称 + 三个操作图标 -->
+    <header class="sun_me_head">
+        <img class="sun_me_avatar" id="sunAvatar" src="images/avatars/avatar1.png" alt="用户头像">
+        <strong class="sun_me_nick" id="sunNick">用户 6450ts</strong>
+        <div class="sun_me_ops">
+            <button class="sun_iconbtn" type="button" id="sunMeCode" aria-label="我的码"><svg class="sun_icon"><use href="#i-scan"/></svg></button>
+            <button class="sun_iconbtn" type="button" id="sunMeMsg" aria-label="消息"><svg class="sun_icon"><use href="#i-msg"/></svg></button>
+            <button class="sun_iconbtn" type="button" id="sunMeSet" aria-label="设置"><svg class="sun_icon"><use href="#i-setting"/></svg></button>
+        </div>
+    </header>
+
+    <!-- 效果①：红包/收藏/足迹/购物车/订阅 数字滚动 -->
+    <section class="sun_me_stats" id="sunMeStats" aria-label="我的数据"></section>
+
+    <!-- 购买 / 出售订单入口 -->
+    <section class="sun_card sun_me_orders">
+        <div class="sun_me_ordrow" id="sunOrdRow"></div>
+        <a class="sun_me_earn" id="sunEarn" href="publish.html"></a>
+    </section>
+
+    <!-- 我的资产 + 效果②：测一测估价 -->
+    <section class="sun_card sun_me_asset">
+        <div class="sun_me_asset_head">
+            <h2 id="sunAssetTitle">我的资产</h2>
+            <i class="sun_me_vline"></i>
+            <span id="sunAssetAsk"></span>
+        </div>
+        <div class="sun_me_quote">
+            <div class="sun_me_quote_img">
+                <img id="sunQuoteImg" src="images/products/iphone14pm.png" alt="待估商品">
+                <em id="sunQuoteCorner">热门</em>
+            </div>
+            <div class="sun_me_quote_body">
+                <p><b class="sun_price sun_price_lg" id="sunQuotePrice">0</b><s id="sunQuoteLabel">最高可卖</s></p>
+                <p class="sun_me_quote_name" id="sunQuoteName"></p>
+            </div>
+            <button class="sun_me_quote_btn" type="button" id="sunQuoteBtn">测一测</button>
+        </div>
+    </section>
+
+    <!-- 金融服务 + 绑定提示 -->
+    <section class="sun_card sun_me_fin">
+        <div class="sun_me_fin_list" id="sunFin"></div>
+        <div class="sun_me_bind" id="sunBind"></div>
+    </section>
+
+    <!-- 效果③：服务图标 scroll-snap 分页 + 指示点联动 -->
+    <section class="sun_card sun_me_serv">
+        <div class="sun_me_serv_pager" id="sunServPager"></div>
+        <div class="sun_me_dots" id="sunServDots"></div>
+    </section>
+
+    <!-- 效果④：精选推荐懒加载 + 逐卡淡入 -->
+    <h2 class="sun_me_rectitle" id="sunRecTitle">精选推荐</h2>
+    <div class="sun_goods_list" id="sunMeRec"></div>
+</div>
+
+<!-- 底部标签导航 -->
+<nav class="sun_tabbar" aria-label="底部导航">
+    <a class="sun_tab" data-tab="verify" href="verify.html"><svg class="sun_icon"><use href="#i-verify"/></svg><span>官方验</span></a>
+    <a class="sun_tab" data-tab="service" href="service.html"><svg class="sun_icon"><use href="#i-service"/></svg><span>服务</span></a>
+    <a class="sun_tab sun_tab_sell" data-tab="sell" href="publish.html" aria-label="卖闲置"><span class="sun_sell_btn"><svg class="sun_icon"><use href="#i-plus"/></svg></span><b>卖闲置</b><i class="sun_zhuan">ZHUAN</i></a>
+    <a class="sun_tab" data-tab="favorite" href="favorite.html"><svg class="sun_icon"><use href="#i-fav"/></svg><span>收藏</span></a>
+    <a class="sun_tab" data-tab="mine" href="mine.html"><svg class="sun_icon"><use href="#i-me"/></svg><span>我的</span></a>
+</nav>
+
+<!-- 效果⑤：AI 助手悬浮球拖拽吸边 -->
+<a class="sun_ai" id="sunAi" href="javascript:;"><i></i>AI助手</a>
+
+<!-- 效果⑥：设置抽屉（深色模式 / 清空缓存） -->
+<div class="sun_mask" id="sunSetMask">
+    <div class="sun_sheet">
+        <h3>账号设置</h3>
+        <p class="sun_sheet_sub">转转APP 课程复刻版 · 24001010513 孙立豪 · 计算机24005</p>
+        <button class="sun_sheet_close" type="button" id="sunSetClose" aria-label="关闭"><svg class="sun_icon"><use href="#i-close"/></svg></button>
+        <ul class="sun_set_list">
+            <li>
+                <span><svg class="sun_icon"><use href="#i-moon"/></svg>深色模式</span>
+                <button class="sun_switch" type="button" id="sunThemeSwitch" role="switch" aria-checked="false"><i></i></button>
+            </li>
+            <li>
+                <span><svg class="sun_icon"><use href="#i-bell"/></svg>消息通知</span>
+                <button class="sun_switch on" type="button" id="sunNotifySwitch" role="switch" aria-checked="true"><i></i></button>
+            </li>
+            <li><span><svg class="sun_icon"><use href="#i-trash"/></svg>清空本地缓存</span><svg class="sun_icon sun_set_arrow"><use href="#i-chevron"/></svg></li>
+            <li><span><svg class="sun_icon"><use href="#i-help"/></svg>帮助与反馈</span><svg class="sun_icon sun_set_arrow"><use href="#i-chevron"/></svg></li>
+        </ul>
+    </div>
+</div>
+
+<button class="sun_top" id="sunTop" type="button" aria-label="返回顶部"><svg class="sun_icon"><use href="#i-top"/></svg></button>
+<div class="sun_toast" id="sunToast" role="status"></div>
+
+<!-- 测一测估价弹层 -->
+<div class="sun_mask" id="sunQuoteMask">
+    <div class="sun_sheet">
+        <h3 id="sunQuoteTitle">测一测</h3>
+        <p class="sun_sheet_sub">按真机质检口径估算，最终以验机报告为准</p>
+        <button class="sun_sheet_close" type="button" id="sunQuoteClose" aria-label="关闭"><svg class="sun_icon"><use href="#i-close"/></svg></button>
+        <div id="sunQuoteForm"></div>
+        <div class="sun_quote_res">
+            <span>预估可卖</span>
+            <b class="sun_price sun_price_lg" id="sunQuoteVal">0</b>
+            <s id="sunQuoteTip"></s>
+        </div>
+        <button class="sun_btn sun_btn_block" type="button" id="sunQuoteGo">一键上门回收</button>
+    </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/fallback.js"></script>
+<script src="js/base.js"></script>
+<script src="js/mine.js"></script>
+</body>
+</html>

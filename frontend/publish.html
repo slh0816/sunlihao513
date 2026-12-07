@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<!-- 24001010513 孙立豪 高级网页设计I 期末项目：转转APP —— 卖闲置（多种卖法任你选） -->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="转转APP卖闲置页 - 24001010513 孙立豪">
+    <title>转转二手 · 卖闲置 | 24001010513 孙立豪</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/sub.css">
+</head>
+<body>
+<div class="sun_app sun_page sun_pub">
+
+    <!-- 效果①：累计卖出件数数字滚动 -->
+    <header class="sun_pub_head">
+        <h1>多种卖法任你选<i><svg class="sun_icon"><use href="#i-help"/></svg></i></h1>
+        <p>转转累计帮助卖出宝贝<b id="sunPubCount">0</b>件</p>
+    </header>
+
+    <!-- 转转回收：效果②banner 轮播 + 效果③品类点选 + 效果④在线估价 -->
+    <section class="sun_pub_card">
+        <div class="sun_pub_cardhead">
+            <div>
+                <h2>转转回收<svg class="sun_icon"><use href="#i-chevron"/></svg></h2>
+                <p class="sun_pub_sub">转转回收，当面打款</p>
+            </div>
+            <div class="sun_pub_rail">
+                <div class="sun_pub_banner" id="sunPubBanner"></div>
+                <div class="sun_pub_dots" id="sunPubDots"></div>
+            </div>
+        </div>
+        <div class="sun_pub_cats" id="sunPubCats"></div>
+        <button class="sun_btn sun_btn_block sun_btn_black" type="button" id="sunPubGo">去估价</button>
+    </section>
+
+    <!-- 平台寄卖 / 自己卖 -->
+    <div id="sunPubModes"></div>
+
+    <!-- 效果⑤：卖闲置流程步骤条进场 -->
+    <section class="sun_pub_card white">
+        <h2>卖闲置流程</h2>
+        <div class="sun_pub_steps" id="sunPubSteps"></div>
+    </section>
+</div>
+
+<!-- 效果×：关闭返回入口 -->
+<a class="sun_pub_close" href="index.html" aria-label="关闭"><svg class="sun_icon"><use href="#i-close"/></svg></a>
+
+<!-- 效果④：在线估价底部弹层 -->
+<div class="sun_mask" id="sunQuoteMask">
+    <div class="sun_sheet">
+        <h3>在线估价<span class="sun_sheet_sub" id="sunQuoteCat">手机数码</span>
+            <button class="sun_sheet_close" id="sunQuoteClose" type="button" aria-label="关闭">
+                <svg class="sun_icon"><use href="#i-close"/></svg>
+            </button>
+        </h3>
+        <div class="sun_quote" id="sunQuoteForm"></div>
+        <div class="sun_quote_res">
+            <s>官方质检后多退少补，价格仅供参考</s>
+            <p>预计可回收 <b class="sun_price sun_price_lg" id="sunQuoteVal">0</b></p>
+        </div>
+        <button class="sun_btn sun_btn_block" type="button" id="sunQuoteOk">预约上门 · 当面打款</button>
+    </div>
+</div>
+
+<div class="sun_toast" id="sunToast" role="status"></div>
+
+<script src="js/api.js"></script>
+<script src="js/fallback.js"></script>
+<script src="js/base.js"></script>
+<script src="js/publish.js"></script>
+</body>
+</html>

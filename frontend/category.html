@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<!-- 24001010513 孙立豪 高级网页设计I 期末项目：转转APP —— 全部分类页（1:1 还原真机分类页） -->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="转转APP全部分类页 1:1 还原，左右联动导航 - 24001010513 孙立豪">
+    <title>转转二手 · 全部分类 | 24001010513 孙立豪</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/category.css">
+</head>
+<body>
+<div class="sun_app sun_page_no_tab">
+
+    <!-- 顶部：返回 + 标题 + 搜索 -->
+    <header class="sun_navbar">
+        <a class="sun_iconbtn" href="sun.html" aria-label="返回首页"><svg class="sun_icon"><use href="#i-back"/></svg></a>
+        <h1 class="sun_navbar_title">全部分类</h1>
+        <a class="sun_iconbtn" href="search.html" aria-label="搜索"><svg class="sun_icon"><use href="#i-search"/></svg></a>
+    </header>
+
+    <!-- 黑色一物一验通栏 -->
+    <a class="sun_cat_banner" href="verify.html" id="sunCatBanner"></a>
+
+    <div class="sun_cat_body">
+        <!-- 左侧一级分类 -->
+        <nav class="sun_cat_side" id="sunCatSide" aria-label="一级分类"></nav>
+        <!-- 右侧分组内容（滚动联动左侧高亮） -->
+        <main class="sun_cat_main" id="sunCatMain"></main>
+    </div>
+
+    <!-- 悬浮「闲置换钱」入口（真机右下角珊瑚红 + 加价角标） -->
+    <a class="sun_float_sell" href="publish.html">
+        <span class="sun_sell_btn"><svg class="sun_icon"><use href="#i-plus"/></svg><em>加价</em></span>
+        <b>闲置换钱</b>
+    </a>
+</div>
+
+<div class="sun_toast" id="sunToast" role="status"></div>
+
+<script src="js/api.js"></script>
+<script src="js/fallback.js"></script>
+<script src="js/base.js"></script>
+<script src="js/category.js"></script>
+</body>
+</html>

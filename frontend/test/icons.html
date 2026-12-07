@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=1080">
+    <title>转转二手 · 图标库总览 | 24001010513 孙立豪</title>
+    <meta name="description" content="24001010513 孙立豪 计算机24005 转转APP 内联 SVG 图标库总览">
+    <link rel="stylesheet" href="../css/base.css">
+    <style>
+        body { background: #fff; padding: 18px 22px 30px; }
+        .sun_ic_head { font-size: 17px; font-weight: 700; color: #111214; margin-bottom: 4px; }
+        .sun_ic_sub { font-size: 12px; color: #8a9099; margin-bottom: 16px; }
+        .sun_ic_grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 10px; }
+        .sun_ic_cell {
+            border: 1px solid #eceef1; border-radius: 8px; padding: 12px 4px 8px;
+            display: flex; flex-direction: column; align-items: center; gap: 8px; background: #fff;
+        }
+        .sun_ic_cell svg { width: 26px; height: 26px; color: #111214; }
+        .sun_ic_cell.red svg { color: #fd1127; }
+        .sun_ic_cell code { font: 11px / 1.2 Consolas, monospace; color: #8a9099; }
+    </style>
+</head>
+<body>
+    <p class="sun_ic_head">转转 APP · 内联 SVG 图标库（共 <b id="sunIcN">0</b> 个）</p>
+    <p class="sun_ic_sub">由 js/base.js 以 &lt;symbol&gt; 注入，页面用 &lt;use href="#i-xxx"&gt; 复用；红色为选中/主操作态</p>
+    <div class="sun_ic_grid" id="sunIcGrid"></div>
+    <script src="../js/base.js"></script>
+    <script>
+        (function () {
+            var syms = Array.prototype.slice.call(document.querySelectorAll('symbol'));
+            document.getElementById('sunIcN').textContent = syms.length;
+            document.getElementById('sunIcGrid').innerHTML = syms.map(function (s, i) {
+                var red = i % 7 === 3 ? ' red' : '';
+                return '<div class="sun_ic_cell' + red + '"><svg class="sun_icon"><use href="#' +
+                    s.id + '"/></svg><code>' + s.id + '</code></div>';
+            }).join('');
+        })();
+    </script>
+</body>
+</html>

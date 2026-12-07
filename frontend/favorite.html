@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<!-- 24001010513 孙立豪 高级网页设计I 期末项目：转转APP 模仿与设计 —— 收藏页（订阅/收藏/足迹三 Tab） -->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="转转APP收藏订阅与足迹页面模仿与设计 - 24001010513 孙立豪">
+    <title>转转二手 · 收藏 | 24001010513 孙立豪</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/favorite.css">
+</head>
+<body data-tab="favorite">
+<div class="sun_app sun_page">
+
+    <!-- 效果①：订阅 / 收藏 / 足迹三 Tab（红色下划线滑块跟随） -->
+    <header class="sun_fav_head">
+        <nav class="sun_fav_tabs" id="sunFavTabs" role="tablist"></nav>
+        <button class="sun_fav_mgr" id="sunMgrBtn" type="button">管理</button>
+        <i class="sun_fav_slider" id="sunFavSlider"></i>
+    </header>
+
+    <p class="sun_fav_tip" id="sunFavTip"></p>
+
+    <!-- 当前 Tab 内容（含足迹品类筛选与日期分组） -->
+    <main id="sunFavPane"></main>
+
+    <h2 class="sun_fav_rectitle">精选推荐</h2>
+    <div class="sun_goods_list" id="sunFavRec"></div>
+</div>
+
+<!-- 底部标签导航 -->
+<nav class="sun_tabbar" aria-label="底部导航">
+    <a class="sun_tab" data-tab="verify" href="verify.html"><svg class="sun_icon"><use href="#i-verify"/></svg><span>官方验</span></a>
+    <a class="sun_tab" data-tab="service" href="service.html"><svg class="sun_icon"><use href="#i-service"/></svg><span>服务</span></a>
+    <a class="sun_tab sun_tab_sell" data-tab="sell" href="publish.html" aria-label="卖闲置"><span class="sun_sell_btn"><svg class="sun_icon"><use href="#i-plus"/></svg></span><b>卖闲置</b><i class="sun_zhuan">ZHUAN</i></a>
+    <a class="sun_tab" data-tab="favorite" href="favorite.html"><svg class="sun_icon"><use href="#i-fav"/></svg><span>收藏</span></a>
+    <a class="sun_tab" data-tab="mine" href="mine.html"><svg class="sun_icon"><use href="#i-me"/></svg><span>我的</span></a>
+</nav>
+
+<a class="sun_ai" id="sunAi" href="javascript:;"><i></i>AI助手</a>
+
+<!-- 效果③：管理模式底部批量删除条 -->
+<div class="sun_fav_bar" id="sunFavBar">
+    <span>已选 <b id="sunFavSelCount">0</b> 件</span>
+    <button class="sun_btn sun_fav_del" type="button" id="sunFavDel">删除</button>
+</div>
+
+<!-- 效果⑤：领券弹层 -->
+<div class="sun_mask" id="sunCouponMask">
+    <div class="sun_sheet">
+        <h3>领券购买</h3>
+        <p class="sun_sheet_sub" id="sunCouponSub"></p>
+        <button class="sun_sheet_close" type="button" id="sunCouponClose" aria-label="关闭"><svg class="sun_icon"><use href="#i-close"/></svg></button>
+        <ul class="sun_coupon_list" id="sunCouponList"></ul>
+        <button class="sun_btn sun_btn_block" type="button" id="sunCouponOk">立即下单</button>
+    </div>
+</div>
+
+<button class="sun_top" id="sunTop" type="button" aria-label="返回顶部"><svg class="sun_icon"><use href="#i-top"/></svg></button>
+<div class="sun_toast" id="sunToast" role="status"></div>
+
+<script src="js/api.js"></script>
+<script src="js/fallback.js"></script>
+<script src="js/base.js"></script>
+<script src="js/favorite.js"></script>
+</body>
+</html>
