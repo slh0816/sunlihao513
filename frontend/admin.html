@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<!-- 24001010513 孙立豪 高级网页设计I 期末项目：转转APP —— 后台管理页 -->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="转转APP后台管理页 - 24001010513 孙立豪">
+    <title>转转二手 · 后台管理 | 24001010513 孙立豪</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+<div class="sun_app sun_page_no_tab">
+
+    <header class="sun_navbar">
+        <a class="sun_iconbtn" href="mine.html" aria-label="返回我的"><svg class="sun_icon"><use href="#i-back"/></svg></a>
+        <h1 class="sun_navbar_title">后台管理</h1>
+        <span class="sun_admin_time" id="sunAdminTime"></span>
+    </header>
+
+    <main id="sunAdminBody">
+        <!-- 效果①：统计数字滚动 -->
+        <div class="sun_stat_grid">
+            <div class="sun_stat_card">
+                <svg class="sun_icon"><use href="#i-eye"/></svg>
+                <p class="sun_stat_num" id="sunStatVisitors">0</p>
+                <p class="sun_stat_label">今日访客</p>
+            </div>
+            <div class="sun_stat_card">
+                <svg class="sun_icon"><use href="#i-box"/></svg>
+                <p class="sun_stat_num" id="sunStatGoods">0</p>
+                <p class="sun_stat_label">在售商品</p>
+            </div>
+            <div class="sun_stat_card">
+                <svg class="sun_icon"><use href="#i-order"/></svg>
+                <p class="sun_stat_num" id="sunStatOrders">0</p>
+                <p class="sun_stat_label">今日订单</p>
+            </div>
+            <div class="sun_stat_card">
+                <svg class="sun_icon"><use href="#i-wallet"/></svg>
+                <p class="sun_stat_num sun_price" id="sunStatTurnover">0</p>
+                <p class="sun_stat_label">今日成交额</p>
+            </div>
+        </div>
+
+        <!-- 效果②：Canvas 柱状图 -->
+        <section class="sun_card sun_chart_card">
+            <h3>近 7 日流量与成交</h3>
+            <p>浏览量 / 成交量对比</p>
+            <div class="sun_chart_box"><canvas id="sunBarChart"></canvas></div>
+            <div class="sun_chart_legend">
+                <span><i style="background:#f03b2f"></i>浏览量</span>
+                <span><i style="background:#ffcf3f"></i>成交量</span>
+            </div>
+        </section>
+
+        <!-- 效果③：Canvas 环形图 -->
+        <section class="sun_card sun_chart_card">
+            <h3>分类成交占比</h3>
+            <div class="sun_chart_box"><canvas id="sunPieChart"></canvas></div>
+            <div class="sun_chart_legend" id="sunPieLegend"></div>
+        </section>
+
+        <!-- 效果④：商品上下架 / 删除（CSS Grid 行，不使用表格布局） -->
+        <section class="sun_admin_table_wrap">
+            <div class="sun_admin_grid sun_admin_thead">
+                <span>图片</span><span>商品</span><span>价格</span><span>库存</span><span>状态</span><span>操作</span>
+            </div>
+            <div class="sun_admin_rows" id="sunAdminTbody"></div>
+        </section>
+    </main>
+</div>
+
+<div class="sun_toast" id="sunToast" role="status"></div>
+
+<script src="js/api.js"></script>
+<script src="js/fallback.js"></script>
+<script src="js/base.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>
