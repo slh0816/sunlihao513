@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<!-- 24001010513 孙立豪 高级网页设计I 期末项目：转转APP 模仿与设计 —— 注册页 -->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="转转APP注册页面模仿与设计 - 24001010513 孙立豪">
+    <title>转转二手 · 注册 | 24001010513 孙立豪</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+<div class="sun_auth_app">
+
+    <!-- 返回首页 -->
+    <a class="sun_auth_back" href="sun.html" aria-label="返回首页">
+        <svg class="sun_icon"><use href="#i-back"/></svg>
+    </a>
+
+    <!-- 顶部 Logo 区域 -->
+    <header class="sun_auth_logo">
+        <div class="sun_auth_logo_icon">
+            <svg class="sun_icon"><use href="#i-shop"/></svg>
+        </div>
+        <h1>创建账号</h1>
+        <p>加入转转，开启闲置新生活</p>
+    </header>
+
+    <!-- 表单区域 -->
+    <main class="sun_auth_form">
+
+        <!-- 头像上传 -->
+        <div class="sun_auth_avatar_upload">
+            <div class="sun_auth_avatar_preview" id="sunAvatarPreview">
+                <svg class="sun_icon"><use href="#i-user"/></svg>
+                <input type="file" id="sunAvatarInput" accept="image/*">
+            </div>
+            <span class="sun_auth_avatar_tip">点击上传头像（可选）</span>
+        </div>
+
+        <form id="sunRegisterForm" novalidate>
+            <div class="sun_auth_field">
+                <span class="sun_auth_icon"><svg class="sun_icon"><use href="#i-phone"/></svg></span>
+                <input type="tel" id="sunRegPhone" placeholder="请输入手机号" maxlength="11">
+            </div>
+            <div class="sun_auth_code_row">
+                <div class="sun_auth_field">
+                    <span class="sun_auth_icon"><svg class="sun_icon"><use href="#i-shield"/></svg></span>
+                    <input type="text" id="sunRegCode" placeholder="请输入验证码" maxlength="6">
+                </div>
+                <button type="button" class="sun_auth_code_btn" id="sunRegSendCode">获取验证码</button>
+            </div>
+            <div class="sun_auth_field">
+                <span class="sun_auth_icon"><svg class="sun_icon"><use href="#i-user"/></svg></span>
+                <input type="text" id="sunRegNick" placeholder="设置昵称（2-12个字符）" maxlength="12">
+            </div>
+            <div class="sun_auth_field">
+                <span class="sun_auth_icon"><svg class="sun_icon"><use href="#i-lock"/></svg></span>
+                <input type="password" id="sunRegPassword" placeholder="设置密码（6-20位）" autocomplete="new-password">
+                <button type="button" class="sun_auth_toggle_pwd" id="sunRegTogglePwd" aria-label="显示密码">
+                    <svg class="sun_icon"><use href="#i-eye"/></svg>
+                </button>
+            </div>
+            <div class="sun_auth_pwd_strength" id="sunPwdStrength">
+                <i></i><i></i><i></i>
+            </div>
+            <div class="sun_auth_field" style="margin-top:14px;">
+                <span class="sun_auth_icon"><svg class="sun_icon"><use href="#i-lock"/></svg></span>
+                <input type="password" id="sunRegPassword2" placeholder="再次确认密码" autocomplete="new-password">
+            </div>
+
+            <div class="sun_auth_agree">
+                <input type="checkbox" id="sunAgreeRegister">
+                <span>我已阅读并同意<a href="javascript:;">《用户协议》</a>和<a href="javascript:;">《隐私政策》</a></span>
+            </div>
+
+            <button type="submit" class="sun_auth_submit">注 册</button>
+        </form>
+    </main>
+
+    <!-- 底部登录入口 -->
+    <footer class="sun_auth_footer">
+        已有账号？<a href="login.html">直接登录</a>
+    </footer>
+</div>
+
+<div class="sun_toast" id="sunToast" role="status"></div>
+
+<script src="js/api.js"></script>
+<script src="js/fallback.js"></script>
+<script src="js/base.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

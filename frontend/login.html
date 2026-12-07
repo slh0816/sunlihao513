@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<!-- 24001010513 孙立豪 高级网页设计I 期末项目：转转APP 模仿与设计 —— 登录页 -->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="转转APP登录页面模仿与设计 - 24001010513 孙立豪">
+    <title>转转二手 · 登录 | 24001010513 孙立豪</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+<div class="sun_auth_app">
+
+    <!-- 返回首页 -->
+    <a class="sun_auth_back" href="sun.html" aria-label="返回首页">
+        <svg class="sun_icon"><use href="#i-back"/></svg>
+    </a>
+
+    <!-- 顶部 Logo 区域 -->
+    <header class="sun_auth_logo">
+        <div class="sun_auth_logo_icon">
+            <svg class="sun_icon"><use href="#i-shop"/></svg>
+        </div>
+        <h1>转转二手</h1>
+        <p>闲置好物 · 轻松买卖</p>
+    </header>
+
+    <!-- 表单区域 -->
+    <main class="sun_auth_form">
+
+        <!-- Tab 切换 -->
+        <div class="sun_auth_tabs">
+            <button class="sun_auth_tab on" type="button" data-tab="pwd">密码登录</button>
+            <button class="sun_auth_tab" type="button" data-tab="code">验证码登录</button>
+        </div>
+
+        <!-- 密码登录表单 -->
+        <form id="sunPwdForm" novalidate>
+            <div class="sun_auth_field">
+                <span class="sun_auth_icon"><svg class="sun_icon"><use href="#i-user"/></svg></span>
+                <input type="text" id="sunPwdPhone" placeholder="请输入手机号/用户名" autocomplete="username">
+            </div>
+            <div class="sun_auth_field">
+                <span class="sun_auth_icon"><svg class="sun_icon"><use href="#i-lock"/></svg></span>
+                <input type="password" id="sunPwdPassword" placeholder="请输入密码" autocomplete="current-password">
+                <button type="button" class="sun_auth_toggle_pwd" id="sunTogglePwd" aria-label="显示密码">
+                    <svg class="sun_icon"><use href="#i-eye"/></svg>
+                </button>
+            </div>
+            <div class="sun_auth_row">
+                <label class="sun_auth_remember">
+                    <input type="checkbox" id="sunRemember" checked>
+                    <span>记住我</span>
+                </label>
+                <a class="sun_auth_forget" href="javascript:;" id="sunForgetLink">忘记密码？</a>
+            </div>
+            <button type="submit" class="sun_auth_submit">登 录</button>
+        </form>
+
+        <!-- 验证码登录表单（默认隐藏） -->
+        <form id="sunCodeForm" hidden novalidate>
+            <div class="sun_auth_field">
+                <span class="sun_auth_icon"><svg class="sun_icon"><use href="#i-phone"/></svg></span>
+                <input type="tel" id="sunCodePhone" placeholder="请输入手机号" maxlength="11">
+            </div>
+            <div class="sun_auth_code_row">
+                <div class="sun_auth_field">
+                    <span class="sun_auth_icon"><svg class="sun_icon"><use href="#i-shield"/></svg></span>
+                    <input type="text" id="sunCodeInput" placeholder="请输入验证码" maxlength="6">
+                </div>
+                <button type="button" class="sun_auth_code_btn" id="sunSendCode">获取验证码</button>
+            </div>
+            <button type="submit" class="sun_auth_submit">登 录</button>
+        </form>
+
+        <!-- 协议 -->
+        <div class="sun_auth_agree">
+            <input type="checkbox" id="sunAgreeLogin" checked>
+            <span>我已阅读并同意<a href="javascript:;">《用户协议》</a>和<a href="javascript:;">《隐私政策》</a></span>
+        </div>
+
+        <!-- 分割线 -->
+        <div class="sun_auth_divider">其他登录方式</div>
+
+        <!-- 第三方登录 -->
+        <div class="sun_auth_third">
+            <button class="sun_auth_third_btn" type="button" id="sunWechatLogin">
+                <svg class="sun_icon"><use href="#i-wechat"/></svg>
+                <span>微信</span>
+            </button>
+            <button class="sun_auth_third_btn" type="button" id="sunQqLogin">
+                <svg class="sun_icon"><use href="#i-msg"/></svg>
+                <span>QQ</span>
+            </button>
+            <button class="sun_auth_third_btn" type="button" id="sunAppleLogin">
+                <svg class="sun_icon"><use href="#i-phone"/></svg>
+                <span>Apple</span>
+            </button>
+        </div>
+    </main>
+
+    <!-- 底部注册入口 -->
+    <footer class="sun_auth_footer">
+        还没有账号？<a href="register.html">立即注册</a>
+    </footer>
+</div>
+
+<div class="sun_toast" id="sunToast" role="status"></div>
+
+<script src="js/api.js"></script>
+<script src="js/fallback.js"></script>
+<script src="js/base.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>
