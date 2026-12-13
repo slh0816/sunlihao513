@@ -1,11 +1,11 @@
-﻿<!DOCTYPE html>
-<!-- 24001010513 孙立豪 高级网页设计I 期末项目：转转APP —— 后台管理页 -->  |  时间：2026-12-07
+﻿﻿<!DOCTYPE html>
+<!-- 24001010513 孙立豪 高级网页设计I 期末项目：转转APP —— 后台管理页 -->
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="转转APP后台管理页 - 24001010513 孙立豪">  |  时间：2026-12-07
-    <title>转转二手 · 后台管理 | 24001010513 孙立豪</title>  |  时间：2026-12-07
+    <meta name="description" content="转转APP后台管理页 - 24001010513 孙立豪">
+    <title>转转二手 · 后台管理 | 24001010513 孙立豪</title>
     <link rel="stylesheet" href="css/sunlihao.css">
     <link rel="stylesheet" href="css/admin.css">
 </head>
@@ -19,69 +19,70 @@
     </header>
 
     <main id="sunAdminBody">
-        <!-- 效果①：统计数字滚动 -->
+        <!-- 统计数字滚动 -->
         <div class="sun_stat_grid">
             <div class="sun_stat_card">
-                <svg class="sun_icon"><use href="#i-eye"/></svg>
-                <p class="sun_stat_num" id="sunStatVisitors">0</p>
-                <p class="sun_stat_label">今日访客</p>
-            </div>
-            <div class="sun_stat_card">
-                <svg class="sun_icon"><use href="#i-box"/></svg>
                 <p class="sun_stat_num" id="sunStatGoods">0</p>
                 <p class="sun_stat_label">在售商品</p>
             </div>
             <div class="sun_stat_card">
-                <svg class="sun_icon"><use href="#i-order"/></svg>
                 <p class="sun_stat_num" id="sunStatOrders">0</p>
-                <p class="sun_stat_label">今日订单</p>
+                <p class="sun_stat_label">注册用户</p>
             </div>
             <div class="sun_stat_card">
-                <svg class="sun_icon"><use href="#i-wallet"/></svg>
+                <p class="sun_stat_num" id="sunStatCats">0</p>
+                <p class="sun_stat_label">分类数</p>
+            </div>
+            <div class="sun_stat_card">
                 <p class="sun_stat_num sun_price" id="sunStatTurnover">0</p>
-                <p class="sun_stat_label">今日成交额</p>
+                <p class="sun_stat_label">总货值（元）</p>
             </div>
         </div>
 
-        <!-- 效果②：Canvas 柱状图 -->
+        <!-- 柱状图 -->
         <section class="sun_card sun_chart_card">
-            <h3>近 7 日流量与成交</h3>
-            <p>浏览量 / 成交量对比</p>
+            <h3>商品价格分布</h3>
             <div class="sun_chart_box"><canvas id="sunBarChart"></canvas></div>
-            <div class="sun_chart_legend">
-                <span><i style="background:#f03b2f"></i>浏览量</span>
-                <span><i style="background:#ffcf3f"></i>成交量</span>
-            </div>
         </section>
 
-        <!-- 效果③：Canvas 环形图 -->
+        <!-- 环形图 -->
         <section class="sun_card sun_chart_card">
             <h3>分类成交占比</h3>
             <div class="sun_chart_box"><canvas id="sunPieChart"></canvas></div>
             <div class="sun_chart_legend" id="sunPieLegend"></div>
         </section>
 
-        <!-- 效果④：商品管理（真实 MySQL 数据，支持删除） -->
+        <!-- 商品管理（真实 MySQL 数据，标准表格） -->
         <section class="sun_card">
-            <h3 style="padding:12px 16px 0">商品管理（真实数据）</h3>
-            <div class="sun_admin_table_wrap">
-                <div class="sun_admin_grid sun_admin_thead">
-                    <span>图片</span><span>商品</span><span>价格</span><span>库存</span><span>状态</span><span>操作</span>
-                </div>
-                <div class="sun_admin_rows" id="sunAdminTbody"></div>
-            </div>
+            <h3 class="sun_block_title">商品管理</h3>
+            <table class="sun_real_table">
+                <thead>
+                    <tr><th>图片</th><th>商品标题</th><th>价格</th><th>成色</th><th>操作</th></tr>
+                </thead>
+                <tbody id="sunAdminTbody"></tbody>
+            </table>
         </section>
 
-        <!-- 用户管理（真实数据，支持删除） -->
+        <!-- 用户管理 -->
         <section class="sun_card">
-            <h3 style="padding:12px 16px 0">用户管理（真实数据）</h3>
-            <div class="sun_admin_table_wrap" id="sunAdminUserTable"></div>
+            <h3 class="sun_block_title">用户管理</h3>
+            <table class="sun_real_table">
+                <thead>
+                    <tr><th>用户名</th><th>手机号</th><th>注册时间</th><th>操作</th></tr>
+                </thead>
+                <tbody id="sunAdminUserTbody"></tbody>
+            </table>
         </section>
 
-        <!-- 分类管理（真实数据只读） -->
+        <!-- 分类管理 -->
         <section class="sun_card">
-            <h3 style="padding:12px 16px 0">分类管理（真实数据）</h3>
-            <div class="sun_admin_table_wrap" id="sunAdminCatTable"></div>
+            <h3 class="sun_block_title">分类管理</h3>
+            <table class="sun_real_table">
+                <thead>
+                    <tr><th>标识</th><th>分类名</th><th>排序</th></tr>
+                </thead>
+                <tbody id="sunAdminCatTbody"></tbody>
+            </table>
         </section>
     </main>
 </div>
