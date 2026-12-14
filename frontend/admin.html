@@ -54,7 +54,10 @@
 
         <!-- 商品管理（真实 MySQL 数据，标准表格） -->
         <section class="sun_card">
-            <h3 class="sun_block_title">商品管理</h3>
+            <div class="sun_block_title_row">
+                <h3 class="sun_block_title">商品管理</h3>
+                <button class="btn_add_goods" id="sunAddBtn" type="button">➕ 添加商品</button>
+            </div>
             <table class="sun_real_table">
                 <thead>
                     <tr><th>图片</th><th>商品标题</th><th>价格</th><th>成色</th><th>操作</th></tr>
@@ -85,6 +88,82 @@
             </table>
         </section>
     </main>
+</div>
+
+<!-- 商品编辑弹窗 -->
+<div class="sun_modal_mask" id="sunEditMask" hidden>
+    <div class="sun_modal">
+        <h3 class="sun_modal_title">编辑商品</h3>
+        <label class="sun_modal_label">商品标题
+            <input type="text" id="sunEditTitle" class="sun_modal_input">
+        </label>
+        <label class="sun_modal_label">价格（元）
+            <input type="number" id="sunEditPrice" class="sun_modal_input">
+        </label>
+        <label class="sun_modal_label">成色（%）
+            <input type="number" id="sunEditCond" class="sun_modal_input" min="0" max="100">
+        </label>
+        <label class="sun_modal_label">描述
+            <textarea id="sunEditDesc" class="sun_modal_input sun_modal_textarea"></textarea>
+        </label>
+        <div class="sun_modal_btns">
+            <button class="btn_del" id="sunEditCancel" type="button">取消</button>
+            <button class="btn_save" id="sunEditSave" type="button">保存</button>
+        </div>
+    </div>
+</div>
+
+<!-- 新增商品弹窗 -->
+<div class="sun_modal_mask" id="sunAddMask" hidden>
+    <div class="sun_modal sun_modal_wide">
+        <h3 class="sun_modal_title">添加商品</h3>
+        <label class="sun_modal_label">商品标题 *
+            <input type="text" id="sunAddTitle" class="sun_modal_input" placeholder="如：iPhone 15 Pro 256G 原色钛金属">
+        </label>
+        <div class="sun_modal_row2">
+            <label class="sun_modal_label">价格（元） *
+                <input type="number" id="sunAddPrice" class="sun_modal_input" placeholder="如：6800">
+            </label>
+            <label class="sun_modal_label">成色（%）
+                <input type="number" id="sunAddCond" class="sun_modal_input" min="0" max="100" value="95">
+            </label>
+        </div>
+        <div class="sun_modal_row2">
+            <label class="sun_modal_label">商品分类
+                <select id="sunAddCat" class="sun_modal_input">
+                    <option value="reco">推荐</option>
+                    <option value="lux">奢品馆</option>
+                    <option value="digital">电子城</option>
+                    <option value="fun">玩乐好物</option>
+                    <option value="phone">手机</option>
+                    <option value="notebook">笔记本</option>
+                    <option value="watch">智能手表</option>
+                    <option value="bag">包袋</option>
+                </select>
+            </label>
+            <label class="sun_modal_label">促销标签
+                <input type="text" id="sunAddPromo" class="sun_modal_input" placeholder="如：新品上架">
+            </label>
+        </div>
+        <label class="sun_modal_label">商品图片（点选已有，或上传新图）
+            <div class="sun_upload_row">
+                <label class="sun_upload_btn">
+                    📤 上传新图片
+                    <input type="file" id="sunUploadInput" accept="image/*" hidden>
+                </label>
+                <span class="sun_upload_tip" id="sunUploadTip">支持 JPG/PNG，≤5MB</span>
+            </div>
+            <div class="sun_img_preview" id="sunImgPreview" hidden></div>
+            <div class="sun_img_picker" id="sunImgPicker"></div>
+        </label>
+        <label class="sun_modal_label">描述
+            <textarea id="sunAddDesc" class="sun_modal_input sun_modal_textarea" placeholder="商品描述..."></textarea>
+        </label>
+        <div class="sun_modal_btns">
+            <button class="btn_del" id="sunAddCancel" type="button">取消</button>
+            <button class="btn_save" id="sunAddSave" type="button">发布</button>
+        </div>
+    </div>
 </div>
 
 <div class="sun_toast" id="sunToast" role="status"></div>

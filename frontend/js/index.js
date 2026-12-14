@@ -172,8 +172,10 @@
 
     // 后端商品列表（MySQL slh_product）成功后，用其覆盖首页商品瀑布流
     function hydrateFromBackend() {
-        return slhApi('slh_products').then(function (goods) {
-            if (Array.isArray(goods) && goods.length) {
+        return slhApi('slh_products?size=50').then(function (resp) {
+            // 接口返回 { list: [...], total, page, size }
+            var goods = Array.isArray(resp) ? resp : (resp.list || []);
+            if (goods.length) {
                 console.log('[首页] 已使用后端 MySQL 商品数据，共', goods.length, '条');
                 state.all = goods;
                 return true;

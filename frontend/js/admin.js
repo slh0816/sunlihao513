@@ -167,6 +167,7 @@
                 '<td>¥' + p.price + '</td>' +
                 '<td>' + p.cond + '%</td>' +
                 '<td class="sun_op">' +
+                '<button class="btn_edit" data-role="edit" type="button">编辑</button> ' +
                 '<button class="btn_del" data-role="del" type="button">删除</button>' +
                 '</td></tr>';
         }).join('');
@@ -177,13 +178,188 @@
             var tr = btnDel.closest('tr');
             var i = Number(tr.getAttribute('data-i'));
             var p = sunProducts[i];
-            if (!confirm('确定删除「' + p.title + '」？')) return;
+            if (!confirm('确定删除「' + p.title + '」？删除后前台首页将下架该商品')) return;
             slhAdmin('slh_admin/products/' + p.id, { method: 'DELETE' }).then(function () {
-                sunToast('商品已删除');
+                sunToast('商品已删除，前台已下架');
                 sunProducts.splice(i, 1);
                 renderProductTable(sunProducts);
+                // 刷新统计
+                slhAdmin('slh_admin/stats').then(function (stats) {
+                    sunCountUp($sun('#sunStatGoods'), sunProducts.length, 500);
+                    sunCountUp($sun('#sunStatTurnover'), stats.turnover, 500);
+                });
             }).catch(function (err) { sunToast('删除失败：' + err.message); });
         }
+
+        // 编辑按钮
+        var btnEdit = e.target.closest('[data-role="edit"]');
+        if (btnEdit && btnEdit.closest('#sunAdminTbody')) {
+            var tr2 = btnEdit.closest('tr');
+            var i2 = Number(tr2.getAttribute('data-i'));
+            var p2 = sunProducts[i2];
+            openEditModal(p2);
+        }
+    });
+
+    /* ---------- 编辑弹窗 ---------- */
+    var slhEditingId = null;
+    function openEditModal(p) {
+        slhEditingId = p.id;
+        $sun('#sunEditTitle').value = p.title;
+        $sun('#sunEditPrice').value = p.price;
+        $sun('#sunEditCond').value = p.cond;
+        $sun('#sunEditDesc').value = p.desc || '';
+        $sun('#sunEditMask').hidden = false;
+    }
+    function closeEditModal() {
+        $sun('#sunEditMask').hidden = true;
+        slhEditingId = null;
+    }
+    $sun('#sunEditCancel').addEventListener('click', closeEditModal);
+    $sun('#sunEditSave').addEventListener('click', function () {
+        if (!slhEditingId) return;
+        var body = {
+            title: $sun('#sunEditTitle').value.trim(),
+            price: Number($sun('#sunEditPrice').value) || 0,
+            grade: (Number($sun('#sunEditCond').value) >= 95 ? 'A' : Number($sun('#sunEditCond').value) >= 90 ? 'B' : 'C'),
+            desc: $sun('#sunEditDesc').value.trim(),
+            cat: 'reco'
+        };
+        if (!body.title) { sunToast('标题不能为空'); return; }
+        slhAdmin('slh_admin/products/' + slhEditingId, { method: 'PUT', body: body }).then(function () {
+            sunToast('已保存，前台刷新后同步更新');
+            closeEditModal();
+            // 本地更新表格
+            var idx = sunProducts.findIndex(function (x) { return x.id === slhEditingId; });
+            if (idx >= 0) {
+                sunProducts[idx].title = body.title;
+                sunProducts[idx].price = body.price;
+                sunProducts[idx].cond = Number($sun('#sunEditCond').value);
+                sunProducts[idx].desc = body.desc;
+                renderProductTable(sunProducts);
+            }
+        }).catch(function (err) { sunToast('保存失败：' + err.message); });
+    });
+
+    /* ---------- 新增商品弹窗 ---------- */
+    // 可用商品图（来自 images/products 和 images/cats）
+    var SUN_GOODS_IMGS = [
+        'images/products/iphone17pm.png',
+        'images/products/iphone14pm.png',
+        'images/products/watch.png',
+        'images/products/laptop.png',
+        'images/products/tablet.png',
+        'images/products/headphones.png',
+        'images/products/keyboard.png',
+        'images/products/monitor_aoc.png',
+        'images/products/sneakers.png',
+        'images/products/camera.png',
+        'images/products/bike.png',
+        'images/products/guitar.png',
+        'images/products/telephoto_lens.png',
+        'images/products/gpu_zotac.png',
+        'images/cats/lv_bag.png',
+        'images/cats/gold_watch.png',
+        'images/cats/smart_watch.png',
+        'images/cats/sneaker_bw.png',
+        'images/cats/pop_toy.png',
+        'images/cats/pool_cue.png'
+    ];
+    var sunPickedImg = SUN_GOODS_IMGS[0];
+
+    // 渲染图片选择器
+    function renderImgPicker() {
+        var box = $sun('#sunImgPicker');
+        if (!box) return;
+        box.innerHTML = SUN_GOODS_IMGS.map(function (src, i) {
+            var picked = (src === sunPickedImg) ? ' sun_picked' : '';
+            return '<img src="' + src + '" data-img="' + src + '" class="' + picked + '" alt="">';
+        }).join('');
+    }
+    document.addEventListener('click', function (e) {
+        var img = e.target.closest('#sunImgPicker img');
+        if (!img) return;
+        sunPickedImg = img.getAttribute('data-img');
+        var all = $sun('#sunImgPicker').querySelectorAll('img');
+        all.forEach(function (x) { x.classList.remove('sun_picked'); });
+        img.classList.add('sun_picked');
+        // 选了已有图就隐藏上传预览
+        $sun('#sunImgPreview').hidden = true;
+    });
+
+    // 上传新图片
+    $sun('#sunUploadInput').addEventListener('change', function () {
+        var file = this.files[0];
+        if (!file) return;
+        if (file.size > 5 * 1024 * 1024) { sunToast('图片不能超过 5MB'); return; }
+        var fd = new FormData();
+        fd.append('img', file);
+        $sun('#sunUploadTip').textContent = '上传中...';
+        fetch('http://localhost:8513/api/slh_upload', { method: 'POST', body: fd })
+            .then(function (r) { return r.json(); })
+            .then(function (json) {
+                if (json.code !== 0) throw new Error(json.msg);
+                sunPickedImg = json.data.url;
+                $sun('#sunUploadTip').textContent = '✅ 已上传：' + file.name;
+                $sun('#sunImgPreview').hidden = false;
+                $sun('#sunImgPreview').innerHTML = '<img src="' + json.data.url + '" alt=""><span>已选中此图</span>';
+                // 取消已有缩略图的高亮
+                var all = $sun('#sunImgPicker').querySelectorAll('img');
+                all.forEach(function (x) { x.classList.remove('sun_picked'); });
+            })
+            .catch(function (err) {
+                sunToast('上传失败：' + err.message);
+                $sun('#sunUploadTip').textContent = '上传失败，请重试';
+            });
+        this.value = '';
+    });
+
+    $sun('#sunAddBtn').addEventListener('click', function () {
+        $sun('#sunAddTitle').value = '';
+        $sun('#sunAddPrice').value = '';
+        $sun('#sunAddCond').value = 95;
+        $sun('#sunAddCat').value = 'reco';
+        $sun('#sunAddPromo').value = '';
+        $sun('#sunAddDesc').value = '';
+        $sun('#sunUploadTip').textContent = '支持 JPG/PNG，≤5MB';
+        $sun('#sunImgPreview').hidden = true;
+        sunPickedImg = SUN_GOODS_IMGS[0];
+        renderImgPicker();
+        $sun('#sunAddMask').hidden = false;
+    });
+    $sun('#sunAddCancel').addEventListener('click', function () {
+        $sun('#sunAddMask').hidden = true;
+    });
+    $sun('#sunAddSave').addEventListener('click', function () {
+        var title = $sun('#sunAddTitle').value.trim();
+        var price = Number($sun('#sunAddPrice').value) || 0;
+        var cond = Number($sun('#sunAddCond').value) || 95;
+        var body = {
+            title: title,
+            price: price,
+            cond: cond,
+            grade: cond >= 95 ? 'A' : cond >= 90 ? 'B' : 'C',
+            cat: $sun('#sunAddCat').value,
+            desc: $sun('#sunAddDesc').value.trim(),
+            img: sunPickedImg,
+            promo: $sun('#sunAddPromo').value.trim() || '新品上架',
+            hot: '刚刚发布'
+        };
+        if (!body.title) { sunToast('请输入商品标题'); return; }
+        if (!body.price) { sunToast('请输入商品价格'); return; }
+        slhAdmin('slh_admin/products', { method: 'POST', body: body }).then(function (data) {
+            sunToast('商品已添加，前台刷新后可见');
+            $sun('#sunAddMask').hidden = true;
+            // 重新拉一遍商品列表（不刷新页面）
+            return slhAdmin('slh_admin/products?size=50').then(function (res) {
+                renderProductTable(res.list);
+                slhAdmin('slh_admin/stats').then(function (stats) {
+                    sunCountUp($sun('#sunStatGoods'), res.list.length, 500);
+                    sunCountUp($sun('#sunStatTurnover'), stats.turnover, 500);
+                    renderBar(res.list);
+                });
+            });
+        }).catch(function (err) { sunToast('添加失败：' + err.message); });
     });
 
     /* ---------- ④b 用户表格 ---------- */

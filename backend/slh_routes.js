@@ -174,11 +174,14 @@ router.post('/slh_admin/products', async (req, res) => {
     try {
         const b = req.body || {};
         if (!b.title) return res.json({ code: 1, msg: '商品标题必填', data: {} });
-        const [ret] = await pool.query(
+        // 自动生成新 id：取当前最大 id + 1
+        const [maxRow] = await pool.query('SELECT IFNULL(MAX(slh_id), 200) AS maxId FROM slh_product');
+        const newId = maxRow[0].maxId + 1;
+        await pool.query(
             'INSERT INTO slh_product (slh_id, slh_cat, slh_img, slh_cond, slh_grade, slh_title, slh_desc, slh_price, slh_promo, slh_tags, slh_hot) VALUES (?,?,?,?,?,?,?,?,?,?,?)',
-            [b.id || null, b.cat || 'reco', b.img || '', b.cond || 95, b.grade || 'B', b.title, b.desc || '', b.price || 0, b.promo || '', (b.tags || []).join(','), b.hot || '']
+            [newId, b.cat || 'reco', b.img || '', b.cond || 95, b.grade || 'B', b.title, b.desc || '', b.price || 0, b.promo || '', (b.tags || []).join(','), b.hot || '']
         );
-        res.json({ code: 0, msg: '新增成功', data: { id: ret.insertId || b.id } });
+        res.json({ code: 0, msg: '新增成功', data: { id: newId } });
     } catch (e) {
         res.json({ code: 1, msg: '新增失败：' + e.message, data: {} });
     }
